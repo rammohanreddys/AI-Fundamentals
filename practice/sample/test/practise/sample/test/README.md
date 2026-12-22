@@ -91,4 +91,6 @@ This program prepares learners for the **Claude Certified Architect Foundations*
   * **Summary:** Covers context windows, compaction, prompt caching, token counting, batch processing, embeddings, citations, search results, and reliability engineering.
   * **Detailed Discussion:** [Domain 5: Context Management and Reliability | Concept and terminology brief](https://rammohanreddys.github.io/AI-Fundamentals/practice/sample/test/practise/sample/test/html/Domain-5-Context-Management-and-Reliability-Section-2.html)
 
+### Assignment
 
+* **Discussion:** [Assignment - CCAR-F](https://rammohanreddys.github.io/AI-Fundamentals/practice/sample/test/practise/sample/test/html/Assignment-1.html)

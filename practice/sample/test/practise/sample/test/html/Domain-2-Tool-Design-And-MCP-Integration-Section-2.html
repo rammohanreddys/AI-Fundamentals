@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Domain 2 - Tool Design &amp; MCP Integration | CCA-F Certification</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:12px}
+body{font-family:Arial,Helvetica,sans-serif;background:#eef2f5;color:#24343a;line-height:1.5}
+code{font-family:Consolas,"Courier New",monospace;font-size:.88em;background:#e3f1f1;color:#0b5560;padding:1px 6px;border-radius:4px}
+pre{font-family:Consolas,"Courier New",monospace}
+
+/* ---------- Sidebar ---------- */
+.sidebar{position:fixed;top:0;left:0;z-index:30;width:315px;height:100vh;background:#003b4b;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#237083 #003b4b;color:#d0e0e6;transition:transform .25s ease}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:#267286;border-radius:5px}
+.side-header{padding:19px 18px 14px;border-bottom:1px solid #0b5568}
+.brand{color:#a6bec6;font-size:12px;font-weight:bold;letter-spacing:.4px;margin-bottom:9px}
+.domain-title{color:#f1f7fa;font-size:16px;line-height:21px;font-weight:bold;margin-bottom:9px}
+.badge{display:inline-block;padding:5px 13px;border-radius:20px;font-size:12px;font-weight:bold;white-space:nowrap;background:#00a5b2;color:#e9ffff}
+.overview{margin-top:20px;padding:12px 18px;color:#91abb5;font-size:12px;font-weight:bold;letter-spacing:.8px}
+.section{padding-top:17px}
+.section:last-child{padding-bottom:25px}
+.section-title{padding:0 18px;margin-bottom:10px;color:#91aeb8;font-size:12px;font-weight:bold;letter-spacing:.7px;text-transform:uppercase}
+.nav-item{display:flex;align-items:center;gap:12px;min-height:35px;padding:8px 24px 8px 33px;border-left:3px solid transparent;color:#c3d7df;font-size:13px;line-height:18px;text-decoration:none;transition:background .2s}
+.nav-item:hover{background:#075263;color:#fff}
+.nav-item.active{background:#07596a;border-left-color:#00a9b8;color:#f1f7fa;font-weight:bold}
+.nav-icon{width:14px;min-width:14px;text-align:center;font-size:12px}
+.overview-link{padding-left:18px}
+
+/* ---------- Content ---------- */
+.content{margin-left:315px;min-height:100vh}
+.menu-btn{display:none;position:fixed;top:10px;left:10px;z-index:40;border:0;border-radius:8px;background:#003b4b;color:#fff;font-size:20px;width:42px;height:42px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.overlay{display:none;position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45)}
+.course-header{background:#003b4b;color:#fff;padding:34px max(4vw,24px) 30px}
+.eyebrow{color:#a6bec6;font-size:12px;font-weight:bold;letter-spacing:.8px;margin-bottom:10px}
+.course-header h1{font-size:clamp(24px,3.4vw,36px);line-height:1.2;margin-bottom:14px}
+.page-label{max-width:1050px;margin:0 auto;padding:22px 18px 0;display:flex;align-items:center;gap:12px;color:#5d7780;font-size:12px;font-weight:bold;letter-spacing:.06em;text-transform:uppercase}
+.page-label span{background:#dbe7ec;color:#0b4a5d;padding:4px 12px;border-radius:999px;white-space:nowrap}
+.page-label em{font-style:normal;font-weight:600;text-transform:none;letter-spacing:0;font-size:13px}
+.page-label:after{content:"";flex:1;height:1px;background:#cfdde3}
+.page-body{max-width:1050px;margin:0 auto;padding:14px 18px 8px}
+.page-next{max-width:1050px;margin:0 auto;padding:6px 18px 26px;text-align:right}
+.btn{display:inline-block;border:0;border-radius:8px;background:#00707a;color:#fff;font:bold 14px Arial,sans-serif;padding:12px 24px;cursor:pointer;text-decoration:none}
+.btn:hover{background:#005a63}
+.btn.ghost{background:#e9e9df;color:#333;font-weight:normal;padding:9px 18px;font-size:13px}
+.btn.ghost:hover{background:#dcdcd0}
+.btn.green{background:#0fae7a}
+.end-note{text-align:center;padding:26px 16px 40px;color:#64767b;font-size:13px}
+
+/* ---------- Typography / cards ---------- */
+h1.pt{font-size:28px;color:#003b4b;margin:6px 0 6px;line-height:1.25}
+.sub{color:#0e9aa7;font-weight:bold;font-size:14px;margin-bottom:18px}
+.card{background:#fff;border-radius:16px;padding:26px 28px;margin-bottom:18px;box-shadow:0 1px 3px rgba(0,59,75,.06)}
+.card h2,.sec-h{font-size:18px;color:#006872;margin-bottom:12px}
+.card p{margin-bottom:12px;font-size:15px}
+.card p:last-child{margin-bottom:0}
+.hero{text-align:center;background:linear-gradient(135deg,#f3fbfb,#fff);padding:32px 28px}
+.pill{display:inline-block;background:linear-gradient(90deg,#006672,#00a0ae);color:#fff;font-weight:bold;font-size:13px;padding:10px 24px;border-radius:999px;margin-bottom:22px}
+.hero h1{font-size:30px;color:#003b4b;margin-bottom:8px}
+.hero .sub{margin-bottom:24px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:left}
+.mini{border:1px solid #d6e0e5;border-radius:10px;padding:14px 16px;font-size:14px;background:#fff}
+.mini b{color:#006872}
+.callout{border-left:4px solid #1565c0;background:linear-gradient(90deg,#e6f1fc,#f2f8fe);border-radius:0 12px 12px 0;padding:18px 22px;margin-bottom:16px}
+.callout h3{color:#1565c0;font-size:16px;margin-bottom:8px}
+.callout p{font-size:14.5px;margin:0}
+.note{border-left:4px solid #1e6fc2;background:#e2f0fb;border-radius:0 10px 10px 0;padding:14px 18px;margin:12px 0;font-size:14px}
+.note b.l{color:#1456a8}
+.trap{border-left:4px solid #e0564a;background:#ffeeeb;border-radius:0 10px 10px 0;padding:14px 18px;margin:12px 0;font-size:14px}
+.trap b.l{color:#c0392b}
+.warn{border-left:4px solid #f5a623;background:#fffbe6;border-radius:0 10px 10px 0;padding:14px 18px;margin:14px 0 4px;font-size:14px}
+.warn b.l{color:#d4560a}
+.fix{border-left:4px solid #10b981;background:#e1f7ea;border-radius:0 10px 10px 0;padding:14px 18px;margin:12px 0;font-size:14px}
+.fix b.l{color:#0a7d58}
+table{width:100%;border-collapse:collapse;margin:12px 0 4px;font-size:14px}
+thead th{background:#003b4b;color:#fff;text-align:left;font-size:12px;letter-spacing:.4px;text-transform:uppercase;padding:12px 14px}
+tbody td{padding:12px 14px;border-bottom:1px solid #dfe6ea;vertical-align:top}
+tbody tr:nth-child(odd){background:#f7f9fa}
+.tscroll{overflow-x:auto}
+ul.pts{margin:8px 0 4px 22px;font-size:14.5px}
+ul.pts li{margin-bottom:7px}
+.code{background:#0d1b2a;color:#e8f0f6;border-radius:10px;padding:18px 22px;overflow-x:auto;font-size:13px;line-height:1.55;margin:12px 0;white-space:pre}
+.code .c{color:#c9d6e0;font-weight:bold}
+.code select{font:inherit;background:#0d1b2a;color:#5ee6e6;border:0;border-bottom:2px dashed #3ac6c6;padding:2px 4px;max-width:340px}
+.code select.ok{border-bottom:2px solid #34d399;color:#34d399}
+.code select.bad{border-bottom:2px solid #f87171;color:#f87171}
+
+/* before/after */
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:6px}
+.ba>div{border-radius:12px;padding:22px}
+.ba .bad{background:#ffeeeb;border:2px solid #f26d5b}
+.ba .good{background:#e0f7ea;border:2px solid #17b37a}
+.ba h3{font-size:15px;margin-bottom:12px}
+.ba .bad h3{color:#e0564a}.ba .good h3{color:#0e9d6c}
+.ba .code{margin:0 0 10px;font-size:12.5px}
+.ba .bad .code{background:#1d0000}.ba .good .code{background:#001d10}
+.ba .code mark{background:#0d3b2b;color:#9ef0c9;padding:0 3px;border-radius:3px}
+.ba p{font-size:13px}
+
+/* activities */
+.act{border:1px solid #d6dfe4;border-radius:12px;padding:16px 18px;margin-bottom:12px;background:#fff}
+.act .q-t{font-size:14.5px;font-weight:bold;color:#0b3a49;margin-bottom:10px}
+.err{font-family:Consolas,monospace;font-size:13px;color:#e0564a;background:#f6f8f9;padding:10px 12px;border-radius:6px;margin-bottom:12px}
+.opts{display:flex;gap:10px;flex-wrap:wrap}
+.opts.two>.opt{flex:1 1 40%}
+.opts.three>.opt{flex:1 1 28%}
+.opt{border:2px solid #d3d9de;background:#fff;border-radius:8px;padding:9px 16px;font:bold 13px Arial,sans-serif;cursor:pointer;text-align:center;color:#000}
+.opt:hover:not(:disabled){border-color:#00a0ae;background:#f2fbfc}
+.opt.ok{border-color:#17b37a;background:#e0f7ea}
+.opt.bad{border-color:#e0564a;background:#ffeeeb}
+.opt.sel{border-color:#00707a;background:#e6f6f7}
+.opt:disabled{cursor:default}
+.opts.col{flex-direction:column}
+.opts.col .opt{text-align:left;font-weight:normal;padding:12px 16px;font-size:14px}
+.fb{font-size:13px;margin-top:10px;padding:9px 12px;border-radius:6px;display:none}
+.fb.show{display:block}
+.fb.ok{background:#e0f7ea;color:#0a6a49}.fb.bad{background:#ffeeeb;color:#a52a1f}
+.result{display:none;margin-top:14px;padding:14px 18px;border-radius:10px;font-weight:bold;font-size:14.5px;background:#e6f6f7;color:#0b4a5d}
+.result.show{display:block}
+.case{background:#fffbe6;border:2px solid #f5a623;border-radius:12px;padding:18px 22px;margin:14px 0 10px}
+.case h4{color:#d4560a;font-size:14.5px;margin-bottom:8px}
+.case p{font-size:14px}
+.stem{border-left:4px solid #00a0ae;background:#f4f7f8;padding:14px 18px;border-radius:0 10px 10px 0;font-size:14px;margin:8px 0 16px}
+.qmeta{font-size:11.5px;letter-spacing:.7px;text-transform:uppercase;color:#0e8f9c;margin-bottom:10px}
+.qask{font-weight:bold;color:#0b3a49;font-size:15.5px;margin-bottom:12px}
+
+/* builder + sorter */
+.dnd{display:grid;grid-template-columns:1.6fr 1fr;gap:26px;align-items:start}
+.slot{border:2px dashed #cfd4d8;background:#fafafa;border-radius:10px;padding:14px 16px;margin-bottom:6px;min-height:56px;display:flex;align-items:center;gap:12px;font-size:13px;cursor:pointer}
+.slot .n{width:28px;height:28px;min-width:28px;border-radius:50%;background:#cdd3d8;color:#333;font-weight:bold;display:flex;align-items:center;justify-content:center;font-size:13px}
+.slot .lab{font-style:italic;color:#555}
+.slot.over{border-color:#00a0ae;background:#effafb}
+.slot.filled{border-style:solid;border-color:#00a0ae;background:#fff}
+.slot.filled .lab{font-style:normal;color:#222}
+.slot.ok{border-color:#17b37a;background:#e0f7ea}.slot.bad{border-color:#e0564a;background:#ffeeeb}
+.plus{text-align:center;color:#aaa;font-size:13px;margin:2px 0 8px}
+.bank-h{font-size:12px;font-weight:bold;letter-spacing:.8px;color:#4a5b62;margin-bottom:10px}
+.chip{border:2px solid #cfd4d8;border-radius:8px;background:#fff;padding:11px 14px;margin-bottom:8px;font-size:13px;cursor:grab}
+.chip:hover{border-color:#00a0ae}
+.chip.sel{border-color:#00707a;background:#e6f6f7}
+.chip.used{display:none}
+.buckets{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.bucket{border:2px dashed #cfd4d8;background:#f2f3f5;border-radius:10px;min-height:170px;padding:12px;cursor:pointer}
+.bucket h4{font-size:12px;letter-spacing:.8px;color:#4a5b62;text-align:center;padding-bottom:10px;border-bottom:1px solid #d5d9dd;margin-bottom:10px}
+.bucket.over{border-color:#00a0ae;background:#effafb}
+.bucket .chip{cursor:pointer;font-size:12.5px;padding:8px 10px}
+.bucket .chip.ok{border-color:#17b37a;background:#e0f7ea}
+.bucket .chip.bad{border-color:#e0564a;background:#ffeeeb}
+.item-pool .chip{display:block;font-size:13.5px}
+.item-pool .chip b{background:#111;color:#fff;border-radius:3px;font-size:10px;padding:1px 4px;margin-right:8px}
+.actions{margin-top:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .sidebar{transform:translateX(-100%);width:min(315px,86vw)}
+  body.nav-open .sidebar{transform:none}
+  body.nav-open .overlay{display:block}
+  .content{margin-left:0}
+  .menu-btn{display:block}
+  .course-header{padding-left:64px}
+  .grid2,.ba,.dnd,.buckets{grid-template-columns:1fr}
+  .card{padding:20px 16px}
+}
+@media print{
+  .sidebar,.menu-btn,.overlay,.page-next,.actions{display:none!important}
+  .content{margin:0}
+  body{background:#fff}
+  .doc-page{break-after:page;page-break-after:always}
+  .page-label{display:none}
+  .card{box-shadow:none;border:1px solid #ddd;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<button class="menu-btn" id="menuBtn" aria-label="Open navigation">&#9776;</button>
+<div class="overlay" id="overlay"></div>
+
+<aside class="sidebar" id="sidebar" aria-label="Course navigation">
+  <div class="side-header">
+    <div class="brand">CCA-F CERTIFICATION</div>
+    <div class="domain-title">Domain 2: Tool Design &amp; MCP Integration</div>
+    <span class="badge">18% · ~11 Questions</span>
+  </div>
+  <div class="overview">OVERVIEW</div>
+  <a class="nav-item overview-link" href="#lo"><span class="nav-icon">📋</span><span>Learning Outcomes</span></a>
+
+  <div class="section"><div class="section-title">1 · Tool Description Design</div>
+    <a class="nav-item" href="#t-def"><span class="nav-icon">📘</span><span>Definition &amp; Principles</span></a>
+    <a class="nav-item" href="#t-deep"><span class="nav-icon">⚙️</span><span>Technical Deep-Dive</span></a>
+    <a class="nav-item" href="#t-cert"><span class="nav-icon">🎯</span><span>Certification Focus</span></a>
+    <a class="nav-item" href="#t-fix"><span class="nav-icon">🔬</span><span>Before/After Fixer</span></a>
+    <a class="nav-item" href="#t-build"><span class="nav-icon">🧩</span><span>Apply: Description Builder</span></a>
+  </div>
+  <div class="section"><div class="section-title">2 · Error Handling &amp; isError</div>
+    <a class="nav-item" href="#e-def"><span class="nav-icon">📘</span><span>Definition &amp; Principles</span></a>
+    <a class="nav-item" href="#e-deep"><span class="nav-icon">⚙️</span><span>Technical Deep-Dive</span></a>
+    <a class="nav-item" href="#e-cert"><span class="nav-icon">🎯</span><span>Certification Focus</span></a>
+    <a class="nav-item" href="#e-triage"><span class="nav-icon">🔬</span><span>Error Triage Console</span></a>
+    <a class="nav-item" href="#e-code"><span class="nav-icon">🧩</span><span>Apply: Code Completion</span></a>
+  </div>
+  <div class="section"><div class="section-title">3 · MCP Architecture</div>
+    <a class="nav-item" href="#m-def"><span class="nav-icon">📘</span><span>Definition &amp; Principles</span></a>
+    <a class="nav-item" href="#m-deep"><span class="nav-icon">⚙️</span><span>Technical Deep-Dive</span></a>
+    <a class="nav-item" href="#m-cert"><span class="nav-icon">🎯</span><span>Certification Focus</span></a>
+    <a class="nav-item" href="#m-matrix"><span class="nav-icon">🔬</span><span>Config Decision Matrix</span></a>
+    <a class="nav-item" href="#m-sorter"><span class="nav-icon">🧩</span><span>Apply: Config Sorter</span></a>
+  </div>
+  <div class="section"><div class="section-title">4 · Built-in Tools &amp; Schema</div>
+    <a class="nav-item" href="#b-def"><span class="nav-icon">📘</span><span>Definition &amp; Principles</span></a>
+    <a class="nav-item" href="#b-deep"><span class="nav-icon">⚙️</span><span>Technical Deep-Dive</span></a>
+    <a class="nav-item" href="#b-cert"><span class="nav-icon">🎯</span><span>Certification Focus</span></a>
+    <a class="nav-item" href="#b-quiz"><span class="nav-icon">🔬</span><span>Tool Selection Quiz</span></a>
+    <a class="nav-item" href="#b-invest"><span class="nav-icon">🧩</span><span>Apply: Schema Investigator</span></a>
+  </div>
+  <div class="section"><div class="section-title">Assessment</div>
+    <a class="nav-item" href="#assess"><span class="nav-icon">📝</span><span>Scenario-Based Assessment</span></a>
+  </div>
+</aside>
+
+<main class="content">
+<header class="course-header">
+  <div class="eyebrow">CCA-F CERTIFICATION · MODULE 2 · SECTION 2</div>
+  <h1>Domain 2 - Tool Design &amp; MCP Integration</h1>
+  <span class="badge">18% of Exam · ~11 of 60 Questions</span>
+</header>
+
+<!-- ============ PAGE 1 ============ -->
+<section class="doc-page" id="page-1">
+<div class="page-label"><span>Page 1 of 10</span><em>Learning Outcomes</em></div>
+<div class="page-body" id="lo">
+  <div class="card hero">
+    <div class="pill">Domain 2 · 18% of Exam · ~11 of 60 Questions</div>
+    <h1>Tool Design &amp; MCP Integration</h1>
+    <div class="sub">How to define tools Claude can select accurately, handle errors correctly, and integrate via MCP</div>
+    <div class="grid2">
+      <div class="mini"><b>Tool Descriptions</b> — Understand that descriptions are the PRIMARY tool-selection mechanism, and that expanding descriptions (not adding classifiers) fixes misrouting</div>
+      <div class="mini"><b>Error Handling</b> — Classify errors into 4 categories (transient/validation/business/permission) and use the <code>is_error</code> flag correctly in tool results</div>
+      <div class="mini"><b>MCP Architecture</b> — Configure MCP servers via <code>.mcp.json</code> (project) vs <code>~/.claude.json</code> (user), manage <code>tool_choice</code> modes, and expose resources</div>
+      <div class="mini"><b>Built-in Tools &amp; Schema</b> — Select correct Claude Code tools (Grep vs Glob, Read vs Edit) and design JSON schemas that eliminate syntax errors while handling semantic edge cases</div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>How This Module Works</h2>
+    <p>Each concept block follows: <b>Definition</b> → <b>Technical Deep-Dive</b> → <b>Certification Focus</b> → <b>Live Simulation</b> → <b>Apply</b>. The assessment at the end contains 6 scenario-based questions at CCA-F difficulty. You need 70% (4/6) to pass.</p>
+  </div>
+</div>
+<div class="page-next"><a class="btn" href="#t-def">Begin: Tool Description Design →</a></div>
+</section>
+
+<!-- ============ PAGE 2 ============ -->
+<section class="doc-page" id="page-2">
+<div class="page-label"><span>Page 2 of 10</span><em>Tool Description Design — Definition &amp; Technical Deep-Dive</em></div>
+<div class="page-body">
+  <div id="t-def">
+    <h1 class="pt">Tool Description Design</h1>
+    <div class="sub">The description field is how Claude decides which tool to call — it is the primary selection mechanism</div>
+    <div class="callout"><h3>Tool Description</h3><p>The <code>description</code> string in a tool definition is <b>Claude's primary mechanism for deciding which tool to call</b>. Claude reads descriptions like documentation — it matches the user's intent to the description that best fits. A vague or misleading description causes misrouting; a precise, well-structured description enables accurate selection even among many similar tools.</p></div>
+    <div class="callout"><h3>Input Schema</h3><p>The <code>input_schema</code> object defines the parameters a tool accepts, using <b>JSON Schema</b>. It specifies parameter names, types, descriptions, required fields, and constraints (enums, patterns, min/max). Claude uses the schema to construct valid input — but it uses the <i>description</i> to decide whether to call the tool at all.</p></div>
+  </div>
+
+  <div class="card" id="t-deep">
+    <h2>The 5 Elements of a Production-Grade Description</h2>
+    <p>A production-grade tool description includes five elements. The exam tests whether you know all five:</p>
+    <div class="tscroll"><table>
+      <thead><tr><th>#</th><th>Element</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><b>What it does</b> — primary purpose, stated unambiguously</td><td>"Look up a customer's order status by order ID or email"</td></tr>
+        <tr><td>2</td><td><b>What inputs it expects</b> — data types, formats, required vs optional</td><td>"Accepts order ID (format: ORD-XXXX) or customer email"</td></tr>
+        <tr><td>3</td><td><b>Example queries it handles</b> — concrete use cases that anchor understanding</td><td>"Use when customer asks about shipping, delivery, or tracking"</td></tr>
+        <tr><td>4</td><td><b>Edge cases and limitations</b> — what it does NOT do</td><td>"Cannot process refunds or modify orders"</td></tr>
+        <tr><td>5</td><td><b>Explicit boundaries</b> — when to use THIS tool vs similar tools</td><td>"Do NOT use for refunds — use initiate_refund instead"</td></tr>
+      </tbody>
+    </table></div>
+    <div class="warn"><b class="l">The "Do NOT use for X — use Y instead" pattern is surprisingly effective.</b> Telling the model when NOT to use a tool kills routing ambiguity. The exam favours the simplest fix that works — and that fix is almost always better descriptions, not classifiers or routing layers.</div>
+  </div>
+
+  <div class="card">
+    <h2>Complete Tool Definition Example</h2>
+<pre class="code">{
+  "name": "lookup_order",
+  "description": "Look up a customer's order status, shipping info, and return
+    eligibility by order ID or customer email. Use when the customer
+    asks about order tracking, delivery status, or return eligibility.
+    Do NOT use for processing refunds — use initiate_refund instead.
+    Returns: {status, tracking_number, estimated_delivery, returnable}",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "order_id": {
+        "type": "string",
+        "description": "The order ID (format: ORD-XXXX)"
+      },
+      "customer_email": {
+        "type": "string",
+        "description": "Customer email as alternative lookup key"
+      }
+    },
+    "required": []  <span class="c">// Either order_id OR email — neither strictly required</span>
+  }
+}</pre>
+    <p>Key structural points: the <code>name</code> is a machine identifier (snake_case, no spaces). The <code>description</code> is for Claude's reasoning. The <code>input_schema</code> uses JSON Schema to define and validate parameters.</p>
+  </div>
+
+  <div class="card">
+    <h2>Parameter Description Best Practices</h2>
+    <p>Each property in <code>input_schema</code> should have its own <code>description</code> field. Claude uses these to understand what value to provide:</p>
+    <ul class="pts">
+      <li><b>Format hints</b> — "The order ID in format ORD-XXXX" helps Claude extract the right value from conversation</li>
+      <li><b>Enum constraints</b> — <code>"enum": ["billing","shipping","technical"]</code> restricts values to valid categories</li>
+      <li><b>Default values</b> — Document defaults in the description: "Currency code (default: USD)"</li>
+      <li><b>Relationships</b> — "Required when action is 'refund'. Ignored for status inquiries."</li>
+    </ul>
+  </div>
+</div>
+<div class="page-next"><a class="btn" href="#t-cert">Next: Certification Focus →</a></div>
+</section>
+
+<!-- ============ PAGE 3 ============ -->
+<section class="doc-page" id="page-3">
+<div class="page-label"><span>Page 3 of 10</span><em>Tool Descriptions — Exam Patterns, Before/After &amp; Builder</em></div>
+<div class="page-body">
+  <div id="t-cert">
+    <h1 class="pt">Tool Descriptions — Exam Patterns</h1>
+    <div class="card">
+      <h2>The Description-First Fix</h2>
+      <div class="note"><b class="l">Pattern:</b> The exam presents a scenario where Claude keeps calling the wrong tool. The distractors offer complex architectural solutions (ML classifier, routing layer, vector similarity matching). The correct answer is almost always: <i>improve the tool description</i> to clarify when this tool should and shouldn't be used.</div>
+      <div class="trap"><b class="l">Trap — Expanding to 500+ words:</b> While descriptions should be precise, making them excessively long (500+ words with comprehensive usage examples) clutters the context and can actually degrade selection accuracy. The exam tests 2-4 sentence descriptions as the optimal range.</div>
+      <h2 style="margin-top:20px">Tool Count Thresholds (D2 × D1 Crossover)</h2>
+      <p>Tool descriptions interact with tool count from D1:</p>
+      <ul class="pts">
+        <li><b>4-5 tools</b> — Claude can reliably distinguish tools from descriptions alone</li>
+        <li><b>6-12 tools</b> — Descriptions must be more precise with explicit "do NOT use for" disambiguation</li>
+        <li><b>13+ tools</b> — Descriptions alone may not suffice; consider distributing across subagents (D1 architecture solution)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="t-fix">
+    <h1 class="pt">Before/After — Fixing a Misrouting Bug</h1>
+    <div class="sub">A customer support system has 4 tools. Claude keeps calling <code>lookup_order</code> when customers ask for refunds. Compare the broken vs fixed descriptions.</div>
+    <div class="card">
+      <div class="ba">
+        <div class="bad">
+          <h3>✗ Before (Misroutes)</h3>
+<pre class="code">lookup_order:
+  "Handles customer orders"
+
+initiate_refund:
+  "Processes returns"
+
+search_knowledge_base:
+  "Searches docs"
+
+transfer_to_agent:
+  "Transfers"</pre>
+          <p>❌ Descriptions are too vague. "Handles customer orders" could mean lookup OR refund. Claude can't distinguish them.</p>
+        </div>
+        <div class="good">
+          <h3>✓ After (Fixed)</h3>
+<pre class="code">lookup_order:
+  "Look up order status and shipping
+   by order ID or email.
+   <mark>Do NOT use for refunds.</mark>"
+
+initiate_refund:
+  "Process a refund for a verified
+   customer. <mark>Use when customer
+   requests return or money back.</mark>"
+
+search_knowledge_base:
+  "Search product troubleshooting
+   guides. Use for technical issues."
+
+transfer_to_agent:
+  "Escalate to human support.
+   Use when customer explicitly asks
+   or agent cannot resolve."</pre>
+          <p>✓ Each description states purpose, when to use, and disambiguation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="t-build">
+    <h1 class="pt">Tool Description Builder</h1>
+    <div class="sub">Goal: Build an effective tool description for <code>initiate_refund</code> by placing the correct components into the description template slots.</div>
+    <div class="card">
+      <p><b>Context:</b> You've seen how vague descriptions cause misrouting. Now build a description that follows best practices: purpose, when to use, when NOT to use, return format.</p>
+      <div class="dnd" id="builder">
+        <div>
+          <div class="slot" data-slot="1"><span class="n">1</span><span class="lab">PURPOSE — What the tool does</span></div><div class="plus">+</div>
+          <div class="slot" data-slot="2"><span class="n">2</span><span class="lab">WHEN TO USE — Trigger conditions</span></div><div class="plus">+</div>
+          <div class="slot" data-slot="3"><span class="n">3</span><span class="lab">WHEN NOT TO USE — Disambiguation</span></div><div class="plus">+</div>
+          <div class="slot" data-slot="4"><span class="n">4</span><span class="lab">RETURNS — Output format</span></div>
+        </div>
+        <div>
+          <div class="bank-h">COMPONENT BANK</div>
+          <div id="bank">
+            <div class="chip" draggable="true" data-slot="3">Do NOT use for order status — use lookup_order instead</div>
+            <div class="chip" draggable="true" data-slot="1">Process a refund for a verified customer's order</div>
+            <div class="chip" draggable="true" data-slot="4">Returns: {refund_id, status, amount, estimated_credit}</div>
+            <div class="chip" draggable="true" data-slot="2">Use when customer requests a return, refund, or money back</div>
+          </div>
+        </div>
+      </div>
+      <div class="actions"><button class="btn" id="bCheck">Check My Description</button><button class="btn ghost" id="bReset">Reset</button></div>
+      <div class="result" id="bRes"></div>
+      <p style="font-size:12.5px;color:#68797f;margin-top:10px">Tip: drag a component into a slot, or click a component and then a slot (clicking a filled slot returns it to the bank).</p>
+    </div>
+  </div>
+</div>
+<div class="page-next"><a class="btn" href="#e-def">Next: Error Handling &amp; isError →</a></div>
+</section>
+
+<!-- ============ PAGE 4 ============ -->
+<section class="doc-page" id="page-4">
+<div class="page-label"><span>Page 4 of 10</span><em>Error Handling &amp; the is_error Flag — Definition &amp; Deep-Dive</em></div>
+<div class="page-body">
+  <div id="e-def">
+    <h1 class="pt">Error Handling &amp; the <code>is_error</code> Flag</h1>
+    <div class="sub">How to classify tool errors and signal them correctly so Claude can reason about recovery</div>
+    <div class="callout"><h3>is_error Flag</h3><p>A boolean field in the <code>tool_result</code> message that tells Claude the tool call <b>failed</b>. When <code>is_error: true</code>, Claude knows the content is an error message (not a successful result) and can reason about recovery — retry, try a different approach, or inform the user. Without this flag, Claude may treat error text as a valid result and produce incorrect output.</p></div>
+    <div class="card">
+      <h2>The Four Error Categories</h2>
+      <p>The CCA-F exam tests these four categories as the framework for error handling in tool-using systems:</p>
+      <div class="tscroll"><table>
+        <thead><tr><th>Category</th><th>Description</th><th>Correct Response</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td><b>Transient</b></td><td>Temporary infrastructure failure</td><td>Retry with exponential backoff</td><td>API timeout, rate limit hit, network error</td></tr>
+          <tr><td><b>Validation</b></td><td>Invalid input format or type</td><td>Return error to Claude for self-correction — it can fix its own input</td><td>Wrong date format, missing required field, invalid email</td></tr>
+          <tr><td><b>Business</b></td><td>Valid input but business rule prevents action</td><td>Return structured error explaining the rule — Claude informs user</td><td>Refund window expired, item not returnable, credit limit exceeded</td></tr>
+          <tr><td><b>Permission</b></td><td>Caller lacks authorisation</td><td>Block immediately — do NOT retry, escalate to human</td><td>Accessing restricted account, admin-only action, identity not verified</td></tr>
+        </tbody>
+      </table></div>
+      <div class="warn"><b class="l">Why Categories Matter:</b> The exam tests whether you retry when you should (transient), return errors for self-correction (validation), explain business rules (business), or escalate without retry (permission). Each category has a different correct response.</div>
+    </div>
+  </div>
+
+  <div id="e-deep">
+    <h1 class="pt">Error Handling — API Mechanics</h1>
+    <div class="card">
+      <h2>Structured Error Response Format</h2>
+<pre class="code"><span class="c">// Successful result — is_error omitted (defaults to false)</span>
+{
+  "type": "tool_result",
+  "tool_use_id": "toolu_01abc",
+  "content": "{\"status\":\"shipped\",\"tracking\":\"1Z999\"}"
+}
+
+<span class="c">// Error result — is_error: true tells Claude this failed</span>
+{
+  "type": "tool_result",
+  "tool_use_id": "toolu_01abc",
+  "is_error": true,
+  "content": "Order ORD-9999 not found. The order ID may be invalid
+    or the order may have been cancelled. Suggest asking the
+    customer to verify their order number."
+}</pre>
+      <p>Notice the error content is descriptive — it tells Claude what happened, why, and what to do next. Claude uses this to generate a helpful response to the user.</p>
+    </div>
+    <div class="card">
+      <h2>Error Handling in the Agentic Loop</h2>
+<pre class="code">for (const block of response.content) {
+  if (block.type === "tool_use") {
+    try {
+      const result = await executeTool(block.name, block.input);
+      toolResults.push({
+        type: "tool_result",
+        tool_use_id: block.id,
+        content: JSON.stringify(result)
+      });
+    } catch (error) {
+      if (error.type === "transient") {
+        <span class="c">// Retry with backoff — don't return to Claude yet</span>
+        result = await retryWithBackoff(block, 3);
+      } else {
+        <span class="c">// Return error to Claude — it can reason about recovery</span>
+        toolResults.push({
+          type: "tool_result",
+          tool_use_id: block.id,
+          is_error: true,
+          content: formatError(error)
+        });
+      }
+    }
+  }
+}</pre>
+    </div>
+  </div>
+</div>
+<div class="page-next"><a class="btn" href="#e-cert">Next: Certification Focus →</a></div>
+</section>
+
+<!-- ============ PAGE 5 ============ -->
+<section class="doc-page" id="page-5">
+<div class="page-label"><span>Page 5 of 10</span><em>Error Handling — Exam Patterns, Triage Console &amp; Code Completion</em></div>
+<div class="page-body">
+  <div id="e-cert">
+    <h1 class="pt">Error Handling — Exam Patterns</h1>
+    <div class="card">
+      <div class="note"><b class="l">#1 — Missing is_error:</b> The exam presents a scenario where a tool fails, the error message is returned as a normal <code>tool_result</code> (without <code>is_error: true</code>), and Claude treats the error text as valid data. The correct fix: set <code>is_error: true</code> so Claude knows it's an error.</div>
+      <div class="note"><b class="l">#2 — Wrong Recovery Strategy:</b> A question describes a permission error (identity not verified) and asks what to do. Distractors include "retry 3 times" and "return error for Claude to fix." The correct answer: block immediately and escalate — permission errors cannot be resolved by retrying or self-correction.</div>
+      <div class="note"><b class="l">#3 — Validation Self-Correction:</b> A question describes Claude sending a date in "MM/DD/YYYY" format when the API requires "YYYY-MM-DD." Distractors include "add a date conversion layer" and "reject and escalate." The correct answer: return the validation error to Claude with <code>is_error: true</code> — Claude can self-correct its input format.</div>
+    </div>
+  </div>
+
+  <div id="e-triage">
+    <h1 class="pt">Error Triage Console</h1>
+    <div class="sub">4 tool errors arrive from the customer support agent. Classify each into the correct error category. You'll complete the error handling code in the next activity.</div>
+    <div class="card">
+      <div class="instant" data-result="triRes" data-total="4">
+        <div class="act q" data-correct="Business-skip">
+          <div class="err">ERROR: Connection to order database timed out after 5000ms. Server returned HTTP 503.</div>
+          <div class="q-t">What type of error is this?</div>
+          <div class="opts"><button class="opt" data-v="Transient">Transient</button><button class="opt" data-v="Validation">Validation</button><button class="opt" data-v="Business">Business</button><button class="opt" data-v="Permission">Permission</button></div>
+          <div class="fb" data-ok="Correct — temporary infrastructure failure. Retry with exponential backoff." data-bad="Not quite — a timeout / HTTP 503 is a transient infrastructure failure. Retry with exponential backoff."></div>
+        </div>
+        <div class="act q">
+          <div class="err">ERROR: Invalid date format "12/25/2025". Expected format: YYYY-MM-DD.</div>
+          <div class="q-t">What type of error is this?</div>
+          <div class="opts"><button class="opt" data-v="Transient">Transient</button><button class="opt" data-v="Validation">Validation</button><button class="opt" data-v="Business">Business</button><button class="opt" data-v="Permission">Permission</button></div>
+          <div class="fb" data-ok="Correct — invalid input format. Return it to Claude with is_error: true so it can self-correct." data-bad="Not quite — a wrong input format is a validation error. Return it to Claude so it can fix its own input."></div>
+        </div>
+        <div class="act q">
+          <div class="err">ERROR: Refund window expired. Order ORD-4521 was delivered 45 days ago. Refund policy allows returns within 30 days.</div>
+          <div class="q-t">What type of error is this?</div>
+          <div class="opts"><button class="opt" data-v="Transient">Transient</button><button class="opt" data-v="Validation">Validation</button><button class="opt" data-v="Business">Business</button><button class="opt" data-v="Permission">Permission</button></div>
+          <div class="fb" data-ok="Correct — valid input, but a business rule blocks the action. Return a structured explanation so Claude can inform the user." data-bad="Not quite — the input is valid but a business rule (30-day window) prevents the action."></div>
+        </div>
+        <div class="act q">
+          <div class="err">ERROR: Access denied. Customer identity not verified. 2FA required before refund processing.</div>
+          <div class="q-t">What type of error is this?</div>
+          <div class="opts"><button class="opt" data-v="Transient">Transient</button><button class="opt" data-v="Validation">Validation</button><button class="opt" data-v="Business">Business</button><button class="opt" data-v="Permission">Permission</button></div>
+          <div class="fb" data-ok="Correct — the caller lacks authorisation. Block immediately, do NOT retry, escalate to a human." data-bad="Not quite — the caller lacks authorisation, so this is a permission error. Block and escalate; don't retry."></div>
+        </div>
+        <div class="result" id="triRes"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="e-code">
+    <h1 class="pt">Error Handling — Code Completion</h1>
+    <div class="sub">Goal: Complete the error handling switch statement by clicking each blank to select the correct response for each error category.</div>
+    <div class="card">
+<pre class="code" id="codeBox">switch (error.category) {
+  case "transient":   <span class="c">// HTTP 503, timeout, rate limit</span>
+    <select data-a="retry"></select>; break;
+  case "validation":  <span class="c">// Wrong date format, missing field</span>
+    <select data-a="selfcorrect"></select>; break;
+  case "business":    <span class="c">// Refund window expired, item not returnable</span>
+    <select data-a="explain"></select>; break;
+  case "permission":  <span class="c">// Identity not verified, admin-only action</span>
+    <select data-a="escalate"></select>; break;
+}</pre>
+      <div class="actions"><button class="btn" id="cCheck">Check My Code</button><button class="btn ghost" id="cReset">Reset</button></div>
+      <div class="result" id="cRes"></div>
+    </div>
+  </div>
+</div>
+<div class="page-next"><a class="btn" href="#m-def">Next: MCP Architecture →</a></div>
+</section>
+
+<!-- ============ PAGE 6 ============ -->
+<section class="doc-page" id="page-6">
+<div class="page-label"><span>Page 6 of 10</span><em>MCP Architecture &amp; Configuration — Definition &amp; Deep-Dive</em></div>
+<div class="page-body">
+  <div id="m-def">
+    <h1 class="pt">MCP Architecture &amp; Configuration</h1>
+    <div class="sub">Model Context Protocol — the standard for connecting Claude to external tools, data sources, and services</div>
+    <div class="callout"><h3>Model Context Protocol (MCP)</h3><p>An <b>open protocol</b> that standardises how AI applications connect to external data sources and tools. MCP follows a client-server architecture: the <b>MCP client</b> (Claude Code, Claude Desktop) connects to <b>MCP servers</b> that expose tools, resources, and prompts. This replaces bespoke API integrations with a universal standard.</p></div>
+    <div class="callout"><h3>MCP Resources</h3><p>A mechanism for MCP servers to <b>expose read-only data</b> to the client — like a catalog, schema, or file listing. Unlike tools (which perform actions), resources provide context that helps Claude understand what's available. The exam tests resources as the way to <i>expose catalogs</i> to a coordinator or subagent.</p></div>
+    <div class="card">
+      <h2>MCP Transport Types</h2>
+      <div class="tscroll"><table>
+        <thead><tr><th>Transport</th><th>How It Works</th><th>When to Use</th></tr></thead>
+        <tbody>
+          <tr><td><b>stdio</b></td><td>Server runs as a subprocess. Communication via stdin/stdout.</td><td>Local tools, development, Claude Code extensions. Default for <code>.mcp.json</code>.</td></tr>
+          <tr><td><b>SSE (Server-Sent Events)</b></td><td>Server runs as HTTP endpoint. Client connects via SSE stream.</td><td>Remote servers, shared infrastructure, team-wide tools.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <div id="m-deep">
+    <h1 class="pt">MCP Configuration — Project vs User Level</h1>
+    <div class="card">
+      <h2>Two Configuration Locations</h2>
+      <div class="tscroll"><table>
+        <thead><tr><th>File</th><th>Location</th><th>Scope</th><th>Version Control</th></tr></thead>
+        <tbody>
+          <tr><td><code>.mcp.json</code></td><td>Project root (<code>./.mcp.json</code>)</td><td>Project-level — shared with all team members who clone the repo</td><td><b>Yes</b> — committed to git, version-controlled</td></tr>
+          <tr><td><code>~/.claude.json</code></td><td>User home directory</td><td>User-level — personal tools available in every project</td><td><b>No</b> — personal, not shared</td></tr>
+        </tbody>
+      </table></div>
+      <h2 style="margin-top:22px">Configuration Structure</h2>
+<pre class="code"><span class="c">// .mcp.json (project-level, in repo root)</span>
+{
+  "mcpServers": {
+    "github": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_TOKEN": "${GITHUB_TOKEN}"  <span class="c">// env-var substitution</span>
+      }
+    }
+  }
+}</pre>
+      <div class="warn"><b class="l">Secrets Handling:</b> Never hardcode tokens in <code>.mcp.json</code> (it's version-controlled!). Use <code>${ENV_VAR}</code> substitution. The actual secret lives in the user's environment or <code>~/.claude.json</code>. The exam specifically tests this pattern.</div>
+    </div>
+
+    <div class="card">
+      <h2><code>tool_choice</code> Parameter</h2>
+      <div class="tscroll"><table>
+        <thead><tr><th>Value</th><th>Behaviour</th><th>When to Use</th></tr></thead>
+        <tbody>
+          <tr><td><code>"auto"</code></td><td>Claude MAY call a tool OR return text</td><td>Default — conversational agents where Claude decides</td></tr>
+          <tr><td><code>"any"</code></td><td>Claude MUST call a tool (guaranteed <code>stop_reason: tool_use</code>)</td><td>When you need a tool call on every turn (e.g., extraction pipelines)</td></tr>
+          <tr><td><code>{"type":"tool","name":"X"}</code></td><td>Claude MUST call the specific tool X</td><td>Forced extraction or when only one tool is relevant</td></tr>
+        </tbody>
+      </table></div>
+      <h2 style="margin-top:22px">Scoped Cross-Role Tools</h2>
+      <p>A synthesis agent frequently needs to verify simple facts during report generation. The naive design routes all verification requests through the coordinator to the search subagent — adding 2-3 extra round-trip hops per request. For the 85% of verifications that are simple lookups, this overhead is wasteful.</p>
+      <div class="fix"><b class="l">The Fix:</b> Give the synthesis agent a scoped <code>verify_fact</code> tool that handles simple lookups directly. Complex verifications still route through the coordinator. This cuts latency by up to 40% for the common case. The exam tests this pattern specifically.</div>
+      <h2 style="margin-top:22px">Principle of Least Privilege</h2>
+      <p>Instead of giving a subagent a generic <code>fetch_url</code> (which can fetch anything from anywhere), give it a <code>load_document</code> that validates URLs against a trusted domain list and rejects non-document resources. This prevents the agent from fetching arbitrary resources — applying the same least-privilege principle used in security architecture.</p>
+    </div>
+  </div>
+</div>
+<div class="page-next"><a class="btn" href="#m-cert">Next: Certification Focus →</a></div>
+</section>
+
+<!-- ============ PAGE 7 ============ -->
+<section class="doc-page" id="page-7">
+<div class="page-label"><span>Page 7 of 10</span><em>MCP — Exam Patterns, Config Decision Matrix &amp; Config Sorter</em></div>
+<div class="page-body">
+  <div id="m-cert">
+    <h1 class="pt">MCP — Exam Patterns</h1>
+    <div class="card">
+      <div class="note"><b class="l">#1 — Project vs User Config:</b> A new developer joins a team and their Claude Code doesn't connect to the project's GitHub MCP server. Distractors: "reinstall Claude Code," "update Node.js." Correct: The MCP config is in <code>.mcp.json</code> (project root) — they need to <code>git pull</code> and set their <code>GITHUB_TOKEN</code> env var.</div>
+      <div class="note"><b class="l">#2 — Hardcoded Secrets:</b> A team commits <code>.mcp.json</code> with a hardcoded API key. Correct fix: replace with <code>${API_KEY}</code> substitution and rotate the exposed key. The exam tests env-var substitution as the only correct pattern for secrets in version-controlled config.</div>
+      <div class="note"><b class="l">#3 — tool_choice for Extraction:</b> A data extraction pipeline needs to guarantee every API call returns structured data (not text). The correct setting: <code>tool_choice: "any"</code> (forces a tool call). <code>"auto"</code> would allow Claude to return text, breaking the extraction pipeline.</div>
+      <h2 style="margin-top:20px">MCP Resources for Catalogs</h2>
+      <p>When a coordinator needs to know what data sources are available before dispatching subagents, the exam expects <b>MCP resources</b> — not hardcoded lists. Resources expose dynamic catalogs (database schemas, available APIs, file listings) that the coordinator reads before planning.</p>
+    </div>
+  </div>
+
+  <div id="m-matrix">
+    <h1 class="pt">Config Decision Matrix</h1>
+    <div class="sub">6 configuration items need to be placed. For each one, decide: does it go in .mcp.json (project, shared) or ~/.claude.json (user, personal)?</div>
+    <div class="card">
+      <div class="instant" data-result="matRes" data-total="6">
+        <div class="act q" data-correct="P"><div class="q-t">1/6: A GitHub MCP server that the entire team needs for PR reviews</div><div class="opts two"><button class="opt" data-v="P">.mcp.json (Project)</button><button class="opt" data-v="U">~/.claude.json (User)</button></div><div class="fb" data-ok="Correct — shared by the whole team, so it lives in version-controlled .mcp.json." data-bad="Not quite — a team-wide server belongs in .mcp.json (project) so everyone gets it on clone."></div></div>
+        <div class="act q" data-correct="U"><div class="q-t">2/6: Your personal Spotify MCP server for ambient music during coding</div><div class="opts two"><button class="opt" data-v="P">.mcp.json (Project)</button><button class="opt" data-v="U">~/.claude.json (User)</button></div><div class="fb" data-ok="Correct — personal tooling goes in user-level config." data-bad="Not quite — this is personal, so it belongs in ~/.claude.json (user), not the shared repo."></div></div>
+        <div class="act q" data-correct="P"><div class="q-t">3/6: A database MCP server with connection string using ${DB_PASSWORD}</div><div class="opts two"><button class="opt" data-v="P">.mcp.json (Project)</button><button class="opt" data-v="U">~/.claude.json (User)</button></div><div class="fb" data-ok="Correct — the server config is shared; the secret stays in each user's environment via ${} substitution." data-bad="Not quite — the server definition is shared (.mcp.json); ${DB_PASSWORD} keeps the secret out of git."></div></div>
+        <div class="act q" data-correct="U"><div class="q-t">4/6: Your personal GITHUB_TOKEN value (the actual secret, not the ${} reference)</div><div class="opts two"><button class="opt" data-v="P">.mcp.json (Project)</button><button class="opt" data-v="U">~/.claude.json (User)</button></div><div class="fb" data-ok="Correct — actual secrets never go in version-controlled config; keep them in the user's environment / user config." data-bad="Not quite — never commit a real secret. It lives in the user's environment or ~/.claude.json."></div></div>
+        <div class="act q" data-correct="P"><div class="q-t">5/6: A Jira MCP server that connects to the team's shared project board</div><div class="opts two"><button class="opt" data-v="P">.mcp.json (Project)</button><button class="opt" data-v="U">~/.claude.json (User)</button></div><div class="fb" data-ok="Correct — a shared team resource belongs in project config." data-bad="Not quite — the team's shared board is a project-level concern (.mcp.json)."></div></div>
+        <div class="act q" data-correct="U"><div class="q-t">6/6: A personal note-taking MCP server only you use across all your projects</div><div class="opts two"><button class="opt" data-v="P">.mcp.json (Project)</button><button class="opt" data-v="U">~/.claude.json (User)</button></div><div class="fb" data-ok="Correct — personal and cross-project, so user-level." data-bad="Not quite — personal tools available in every project belong in ~/.claude.json."></div></div>
+        <div class="result" id="matRes"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="m-sorter">
+    <h1 class="pt">MCP Config Sorter</h1>
+    <div class="sub">Goal: Sort 6 configuration items into the correct bucket — .mcp.json (project), ~/.claude.json (user), or MCP Resource (dynamic catalog).</div>
+    <div class="card" id="sorter">
+      <div class="bank-h">ITEMS TO SORT</div>
+      <div class="item-pool" id="pool">
+        <div class="chip" draggable="true" data-b="P"><b>A</b>Team's shared Slack MCP server config</div>
+        <div class="chip" draggable="true" data-b="U"><b>B</b>Your personal API key value for GitHub</div>
+        <div class="chip" draggable="true" data-b="R"><b>C</b>Available database schemas for coordinator planning</div>
+        <div class="chip" draggable="true" data-b="P"><b>D</b>CI/CD pipeline's MCP server for automated review</div>
+        <div class="chip" draggable="true" data-b="U"><b>E</b>Your personal note-taking tool config</div>
+        <div class="chip" draggable="true" data-b="R"><b>F</b>Dynamic file listing exposed to search subagent</div>
+      </div>
+      <div class="buckets">
+        <div class="bucket" data-b="P"><h4>📁 .MCP.JSON (PROJECT)</h4><div class="drop"></div></div>
+        <div class="bucket" data-b="U"><h4>👤 ~/.CLAUDE.JSON (USER)</h4><div class="drop"></div></div>
+        <div class="bucket" data-b="R"><h4>🔌 MCP RESOURCE</h4><div class="drop"></div></div>
+      </div>
+      <div class="actions"><button class="btn" id="sCheck">Check My Sort</button><button class="btn ghost" id="sReset">Reset</button></div>
+      <div class="result" id="sRes"></div>
+      <p style="font-size:12.5px;color:#68797f;margin-top:10px">Tip: drag an item into a bucket, or click an item and then a bucket (click a sorted item to send it back).</p>
+    </div>
+  </div>
+</div>
+<div class="page-next"><a class="btn" href="#b-def">Next: Built-in Tools &amp; Schema →</a></div>
+</section>
+
+<!-- ============ PAGE 8 ============ -->
+<section class="doc-page" id="page-8">
+<div class="page-label"><span>Page 8 of 10</span><em>Built-in Tools &amp; JSON Schema Design</em></div>
+<div class="page-body">
+  <div id="b-def">
+    <h1 class="pt">Claude Code Built-in Tools &amp; JSON Schema Design</h1>
+    <div class="sub">Selecting the right built-in tool and designing schemas that prevent fabrication</div>
+    <div class="callout"><h3>Built-in Tools</h3><p>Claude Code provides built-in tools that should be used <b>instead of Bash</b> for their respective tasks. The exam tests your knowledge of which tool handles which task and explicitly tests the rule: <i>never use Bash when a built-in tool exists for the operation</i>.</p></div>
+    <div class="card">
+      <h2>Claude Code Built-in Tool Reference</h2>
+      <div class="tscroll"><table>
+        <thead><tr><th>Tool</th><th>Purpose</th><th>Key Detail</th></tr></thead>
+        <tbody>
+          <tr><td><b>Grep</b></td><td>Search file <i>contents</i> for a pattern</td><td>Content search — finds text inside files. Use for "find all usages of X"</td></tr>
+          <tr><td><b>Glob</b></td><td>Find files by <i>path pattern</i></td><td>Path matching — finds files by name/extension. Use for "find all .tsx files"</td></tr>
+          <tr><td><b>Read</b></td><td>Read entire file contents</td><td>Full file read — for viewing, understanding, or initial analysis</td></tr>
+          <tr><td><b>Write</b></td><td>Create new files or fully overwrite</td><td>Creates or replaces — for new files or complete rewrites</td></tr>
+          <tr><td><b>Edit</b></td><td>Make targeted changes to existing files</td><td>Uses <b>unique-text matching</b> — finds a unique string and replaces it. For surgical changes to existing code.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="trap"><b class="l">Anti-Pattern:</b> Using <code>bash("grep -r 'pattern' .")</code> when the built-in Grep tool exists, or <code>bash("find . -name '*.tsx'")</code> when Glob exists. The built-in tools are optimised for Claude's context — Bash output may be unstructured and harder for Claude to parse.</div>
+    </div>
+  </div>
+
+  <div id="b-deep">
+    <h1 class="pt">JSON Schema for Structured Extraction</h1>
+    <div class="card">
+      <h2>Syntax vs Semantic Errors</h2>
+      <p>This is a critical distinction the exam draws:</p>
+      <div class="tscroll"><table>
+        <thead><tr><th>Error Type</th><th>What It Means</th><th>How JSON Schema Helps</th></tr></thead>
+        <tbody>
+          <tr><td><b>Syntax Error</b></td><td>Output has wrong structure — missing fields, wrong types, malformed JSON</td><td><b>Eliminated</b> by <code>tool_use</code> + JSON schema. Claude is forced to match the schema exactly.</td></tr>
+          <tr><td><b>Semantic Error</b></td><td>Output has correct structure but wrong <i>values</i> — stated_total ≠ sum of line_items, wrong date extracted</td><td><b>NOT eliminated</b> by schema. Schema validates structure, not meaning. Requires validation logic.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="warn"><b class="l">The Exam's Key Distinction:</b> <code>tool_use</code> + JSON schema guarantees syntactically valid output. It does NOT guarantee semantically correct output. The exam presents scenarios where extracted values are structurally valid but logically wrong (e.g., stated_total is $5,000 but line_items sum to $4,200).</div>
+    </div>
+    <div class="card">
+      <h2>Schema Design for Extraction</h2>
+<pre class="code"><span class="c">// Schema that handles optional fields and prevents fabrication</span>
+{
+  "type": "object",
+  "properties": {
+    "invoice_number": { "type": "string" },
+    "vendor_name":    { "type": "string" },
+    "total_amount":   { "type": "number" },
+    "purchase_order": {
+      "type": ["string", "null"]  <span class="c">// ← Optional: may be absent</span>
+    },
+    "payment_method": {
+      "type": "string",
+      "enum": ["credit_card", "wire_transfer",
+               "check", "other", "unclear"]  <span class="c">// ← Prevents fabrication</span>
+    }
+  },
+  "required": ["invoice_number", "vendor_name", "total_amount"]
+}</pre>
+      <p>Three key patterns: (1) <code>type: ["string", "null"]</code> for fields that may not exist — prevents Claude from fabricating a value. (2) <code>"unclear"</code> and <code>"other"</code> enum values — gives Claude an honest "I don't know" option. (3) Only mark fields as <code>required</code> if they are guaranteed to be present in every document.</p>
+    </div>
+  </div>
+
+  <div id="b-cert">
+    <h1 class="pt">Built-in Tools &amp; Schema — Exam Patterns</h1>
+    <div class="card">
+      <h2>Grep vs Glob — The Classic Trap</h2>
+      <div class="note"><b class="l">Pattern:</b> "Find all files containing the string 'processPayment'." Distractors include Glob (wrong — Glob matches paths) and Bash grep (wrong — use the built-in). Correct: <b>Grep</b> — it searches file contents.</div>
+      <div class="note"><b class="l">Pattern:</b> "Find all TypeScript test files in the project." Distractors include Grep (wrong — Grep searches content) and Bash find (wrong — use the built-in). Correct: <b>Glob</b> with pattern <code>**/*.test.tsx</code>.</div>
+      <h2 style="margin-top:20px">Read vs Write vs Edit</h2>
+      <div class="note"><b class="l">Edit uses unique-text matching:</b> The Edit tool finds a unique string in the file and replaces it. This is important — the string must be unique within the file, or Edit will fail or replace the wrong occurrence. For non-unique replacements, use Read + Write.</div>
+      <h2 style="margin-top:20px">CI/CD Output Patterns</h2>
+      <p>The exam tests structured output for CI/CD pipelines:</p>
+      <ul class="pts">
+        <li><code>--output-format json</code> — Machine-parseable output for pipeline tools</li>
+        <li><code>--json-schema</code> — Enforce specific output structure</li>
+        <li><b>Delta-only reports:</b> Include prior review findings in context so Claude reports only NEW issues, not re-flagging already-known findings</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<div class="page-next"><a class="btn" href="#b-quiz">Next: Tool Selection Quiz →</a></div>
+</section>
+
+<!-- ============ PAGE 9 ============ -->
+<section class="doc-page" id="page-9">
+<div class="page-label"><span>Page 9 of 10</span><em>Tool Selection Quiz &amp; Schema Error Investigator</em></div>
+<div class="page-body">
+  <div id="b-quiz">
+    <h1 class="pt">Quick-Fire Tool Selection</h1>
+    <div class="sub">5 developer tasks — for each, select the correct Claude Code built-in tool. See your score at the end.</div>
+    <div class="card">
+      <div class="instant" data-result="qfRes" data-total="5">
+        <div class="act q" data-correct="Grep"><div class="q-t">1/5: "Search the codebase for all usages of the deprecated <code>oldAuthMiddleware</code> function"</div><div class="opts three"><button class="opt" data-v="Grep">Grep</button><button class="opt" data-v="Glob">Glob</button><button class="opt" data-v="Bash">Bash</button></div><div class="fb" data-ok="Correct — Grep searches file contents." data-bad="Not quite — searching inside files for a name is Grep's job."></div></div>
+        <div class="act q" data-correct="Glob"><div class="q-t">2/5: "Find all <code>.env</code> files in the project to check for hardcoded secrets"</div><div class="opts three"><button class="opt" data-v="Grep">Grep</button><button class="opt" data-v="Glob">Glob</button><button class="opt" data-v="Bash">Bash</button></div><div class="fb" data-ok="Correct — finding files by name/path pattern is Glob." data-bad="Not quite — locating files by name is path matching, which is Glob."></div></div>
+        <div class="act q" data-correct="Edit"><div class="q-t">3/5: "Replace the string <code>API_V1_URL</code> with <code>API_V2_URL</code> in the config file (it appears only once)"</div><div class="opts three"><button class="opt" data-v="Read">Read</button><button class="opt" data-v="Edit">Edit</button><button class="opt" data-v="Write">Write</button></div><div class="fb" data-ok="Correct — a unique string, targeted change: Edit." data-bad="Not quite — a targeted replacement of a unique string is Edit."></div></div>
+        <div class="act q" data-correct="Write"><div class="q-t">4/5: "Create a brand new <code>utils/helpers.ts</code> file with boilerplate code"</div><div class="opts three"><button class="opt" data-v="Edit">Edit</button><button class="opt" data-v="Write">Write</button><button class="opt" data-v="Bash">Bash</button></div><div class="fb" data-ok="Correct — creating a new file is Write." data-bad="Not quite — Write creates new files; Edit modifies existing ones."></div></div>
+        <div class="act q" data-correct="Bash"><div class="q-t">5/5: "Run the test suite and capture the output for analysis"</div><div class="opts three"><button class="opt" data-v="Grep">Grep</button><button class="opt" data-v="Edit">Edit</button><button class="opt" data-v="Bash">Bash</button></div><div class="fb" data-ok="Correct — running a command is what Bash is for (no built-in tool does this)." data-bad="Not quite — executing the test suite is a command execution task: Bash."></div></div>
+        <div class="result" id="qfRes"></div>
+      </div>
+    </div>
+    <div class="callout"><h3>Carry This Forward</h3><p>Now diagnose schema design errors in the next activity — distinguishing syntax from semantic failures.</p></div>
+  </div>
+
+  <div id="b-invest">
+    <h1 class="pt">Schema Error Investigator</h1>
+    <div class="sub">Goal: 3 extraction systems are producing errors. Diagnose whether each is a syntax error (schema can fix) or semantic error (needs validation logic).</div>
+    <div class="card" id="invest">
+      <div class="case"><h4>Case 1: Missing Field</h4><p>An invoice extraction system returns <code>{"vendor": "Acme", "total": 5000}</code> but the downstream system crashes because it expects an <code>invoice_number</code> field. The schema does not list <code>invoice_number</code> in the <code>required</code> array.</p></div>
+      <div class="q" data-correct="B"><div class="opts col"><button class="opt" data-v="A">A) Semantic error — the value is wrong</button><button class="opt" data-v="B">B) Syntax error — add invoice_number to required array and schema will enforce it</button><button class="opt" data-v="C">C) Neither — this is a downstream system bug</button></div></div>
+
+      <div class="case"><h4>Case 2: Fabricated PO Number</h4><p>An invoice extraction system correctly outputs <code>{"purchase_order": "PO-12345"}</code> for most invoices. But for a category of invoices that have NO purchase order printed on them, it returns <code>{"purchase_order": "PO-00000"}</code> — a fabricated value. The schema defines <code>purchase_order</code> as <code>{"type": "string"}</code>.</p></div>
+      <div class="q" data-correct="B"><div class="opts col"><button class="opt" data-v="A">A) Syntax error — the schema type is wrong</button><button class="opt" data-v="B">B) Semantic error — structurally valid but fabricated. Fix: change type to ["string", "null"] so Claude can return null for absent fields</button><button class="opt" data-v="C">C) Validation error — add a regex pattern to the schema</button></div></div>
+
+      <div class="case"><h4>Case 3: Total Mismatch</h4><p>An invoice extraction returns <code>{"total": 5000, "line_items": [{"amount": 2000}, {"amount": 1800}, {"amount": 400}]}</code>. The stated total is $5,000 but the line items sum to $4,200. The JSON is valid and matches the schema perfectly.</p></div>
+      <div class="q" data-correct="B"><div class="opts col"><button class="opt" data-v="A">A) Syntax error — schema should enforce sum constraint</button><button class="opt" data-v="B">B) Semantic error — structurally valid but logically wrong. Schema cannot fix this — needs programmatic validation comparing total to sum(line_items)</button><button class="opt" data-v="C">C) Transient error — retry extraction with more specific instructions</button></div></div>
+
+      <div class="actions"><button class="btn" id="iCheck">Check All Diagnoses</button></div>
+      <div class="result" id="iRes"></div>
+    </div>
+  </div>
+</div>
+<div class="page-next"><a class="btn" href="#assess">Next: Scenario-Based Assessment →</a></div>
+</section>
+
+<!-- ============ PAGE 10 ============ -->
+<section class="doc-page" id="page-10">
+<div class="page-label"><span>Page 10 of 10</span><em>Scenario-Based Assessment</em></div>
+<div class="page-body" id="assess">
+  <h1 class="pt">Scenario-Based Assessment</h1>
+  <div class="sub">6 questions at CCA-F certification difficulty · 70% to pass · Select the best answer</div>
+
+  <div class="card q" data-correct="B" data-why="Correct: the description-first fix. Vague descriptions cause misrouting; expanding the check_warranty description with purpose and use-when guidance is the simplest fix — not a classifier, merging tools, or forcing tool_choice.">
+    <div class="qmeta">Question 1 of 6 · D2 × Customer Support</div>
+    <div class="stem">A customer support agent has 8 tools including <code>lookup_order</code> and <code>check_warranty</code>. When customers ask about warranty status, Claude calls <code>lookup_order</code> 60% of the time instead of <code>check_warranty</code>. The <code>lookup_order</code> description says "Look up customer orders." The <code>check_warranty</code> description says "Check things."</div>
+    <div class="qask">What should the architect do FIRST to fix the misrouting?</div>
+    <div class="opts col">
+      <button class="opt" data-v="A">A) Add a machine learning routing classifier that pre-selects the correct tool</button>
+      <button class="opt" data-v="B">B) Expand the <code>check_warranty</code> description to: "Check warranty status and coverage for a customer's product. Use when customer asks about warranty, guarantee, or product coverage."</button>
+      <button class="opt" data-v="C">C) Reduce the number of tools from 8 to 4 by merging <code>lookup_order</code> and <code>check_warranty</code></button>
+      <button class="opt" data-v="D">D) Set <code>tool_choice: {"type":"tool","name":"check_warranty"}</code> to force the correct tool</button>
+    </div>
+    <div class="fb"></div>
+  </div>
+
+  <div class="card q" data-correct="A" data-why="Correct: use the built-in Grep tool instead of Bash — it returns structured results optimised for Claude's context. Glob matches paths, not content; --no-color is still Bash; Read per file is inefficient.">
+    <div class="qmeta">Question 2 of 6 · D2 × Code Generation</div>
+    <div class="stem">A developer asks Claude Code to "find all files in the project that import the <code>AuthContext</code> module." Claude executes <code>bash("grep -r 'AuthContext' . --include='*.ts'")</code> and returns raw terminal output with ANSI escape codes and line numbers.</div>
+    <div class="qask">What should the developer configure differently?</div>
+    <div class="opts col">
+      <button class="opt" data-v="A">A) Use the built-in <b>Grep</b> tool instead of Bash — it returns structured results optimised for Claude's context</button>
+      <button class="opt" data-v="B">B) Use the built-in <b>Glob</b> tool with pattern <code>**/AuthContext*</code></button>
+      <button class="opt" data-v="C">C) Add <code>--no-color</code> flag to the bash grep command to remove ANSI codes</button>
+      <button class="opt" data-v="D">D) Use the <b>Read</b> tool on each file individually to search for the import</button>
+    </div>
+    <div class="fb"></div>
+  </div>
+
+  <div class="card q" data-correct="B" data-why='Correct: tool_choice "any" forces a tool call on every request. "auto" allows text-only replies, "none" disables tools, and a prompt instruction is not a guarantee.'>
+    <div class="qmeta">Question 3 of 6 · D2 × Multi-Agent Research</div>
+    <div class="stem">A multi-agent research system's coordinator needs to guarantee that every API call to subagents produces structured tool output (not freeform text). Currently, subagents sometimes return text-only responses without calling their assigned tools.</div>
+    <div class="qask">What <code>tool_choice</code> setting should the coordinator use when calling subagents?</div>
+    <div class="opts col">
+      <button class="opt" data-v="A">A) <code>tool_choice: "auto"</code> — let subagents decide whether to call tools</button>
+      <button class="opt" data-v="B">B) <code>tool_choice: "any"</code> — force subagents to always call a tool</button>
+      <button class="opt" data-v="C">C) <code>tool_choice: "none"</code> — disable tools and use text-only responses</button>
+      <button class="opt" data-v="D">D) Add "You MUST call a tool" to the system prompt instead</button>
+    </div>
+    <div class="fb"></div>
+  </div>
+
+  <div class="card q" data-correct="B" data-why="Correct: replace the hardcoded token with ${GITHUB_TOKEN} substitution, rotate the exposed key (it is already public), and keep the real token in the user's environment. Moving config, gitignoring after the fact, or encrypting do not fix the leak.">
+    <div class="qmeta">Question 4 of 6 · D2 × Developer Productivity</div>
+    <div class="stem">A team's <code>.mcp.json</code> file contains: <code>{"env": {"GITHUB_TOKEN": "ghp_abc123xyz789..."}}</code>. The file is committed to the public GitHub repository. A security audit flags this as a critical vulnerability.</div>
+    <div class="qask">What is the correct remediation?</div>
+    <div class="opts col">
+      <button class="opt" data-v="A">A) Move the entire MCP configuration to <code>~/.claude.json</code> so it's not in the repo</button>
+      <button class="opt" data-v="B">B) Replace the hardcoded token with <code>"${GITHUB_TOKEN}"</code> env-var substitution in <code>.mcp.json</code>, rotate the exposed key, and store the actual token in the user's environment</button>
+      <button class="opt" data-v="C">C) Add <code>.mcp.json</code> to <code>.gitignore</code> and re-commit</button>
+      <button class="opt" data-v="D">D) Encrypt the token value using AES-256 before storing in <code>.mcp.json</code></button>
+    </div>
+    <div class="fb"></div>
+  </div>
+
+  <div class="card q" data-correct="B" data-why="Correct: include prior review findings in context so Claude produces delta-only reports. Severity thresholds, post-filtering scripts and a second classifier instance are cruder or add unnecessary complexity.">
+    <div class="qmeta">Question 5 of 6 · D2 × CI/CD</div>
+    <div class="stem">A CI/CD pipeline runs Claude Code to review PRs. The review reports flag the same 12 known issues on every run — issues the team has already accepted as tech debt. The noise makes it impossible to spot genuine new findings.</div>
+    <div class="qask">How should the pipeline be configured to report only NEW issues?</div>
+    <div class="opts col">
+      <button class="opt" data-v="A">A) Increase the severity threshold to only report critical issues</button>
+      <button class="opt" data-v="B">B) Include prior review findings in the context so Claude produces delta-only reports with only new issues</button>
+      <button class="opt" data-v="C">C) Post-filter the output with a bash script that removes known issue patterns</button>
+      <button class="opt" data-v="D">D) Use a separate Claude instance that classifies each finding as new or known</button>
+    </div>
+    <div class="fb"></div>
+  </div>
+
+  <div class="card q" data-correct="B" data-why='Correct: add "other" and "unclear" enum values so Claude has honest "I don&apos;t know" options. Removing the enum loses validation, a nullable type does not fix an enum mismatch, and a confidence instruction in a description is not enforced.'>
+    <div class="qmeta">Question 6 of 6 · D2 × Structured Data Extraction</div>
+    <div class="stem">An invoice extraction system uses <code>tool_use</code> with a strict JSON schema. The schema defines <code>payment_method</code> as <code>{"type":"string","enum":["credit_card","wire_transfer","check"]}</code>. For invoices paid by "bank draft" (not in the enum), the system returns <code>"payment_method":"check"</code> — the closest available option but incorrect.</div>
+    <div class="qask">What schema change prevents this fabrication?</div>
+    <div class="opts col">
+      <button class="opt" data-v="A">A) Remove the enum constraint entirely and let Claude return any string</button>
+      <button class="opt" data-v="B">B) Add <code>"other"</code> and <code>"unclear"</code> to the enum values so Claude has honest "I don't know" options</button>
+      <button class="opt" data-v="C">C) Change the type to <code>["string", "null"]</code> to allow null values</button>
+      <button class="opt" data-v="D">D) Add a description saying "Only select values you are 100% confident about"</button>
+    </div>
+    <div class="fb"></div>
+  </div>
+
+  <div style="text-align:center;margin:8px 0 6px"><button class="btn green" id="aSubmit">Submit Assessment</button> <button class="btn ghost" id="aReset" style="display:none">Retake</button></div>
+  <div class="result" id="aRes" style="text-align:center;font-size:16px"></div>
+</div>
+</section>
+
+<div class="end-note">End of Domain 2 · Tool Design &amp; MCP Integration — Section 2</div>
+</main>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+  /* ---------- Navigation ---------- */
+  var body=document.body;
+  $('#menuBtn').onclick=function(){body.classList.toggle('nav-open')};
+  $('#overlay').onclick=function(){body.classList.remove('nav-open')};
+  var links=$$('.nav-item');
+  links.forEach(function(a){a.addEventListener('click',function(){body.classList.remove('nav-open')})});
+  var map=links.map(function(a){return {a:a,el:document.getElementById(a.getAttribute('href').slice(1))}}).filter(function(x){return x.el});
+  function setActive(){
+    var y=window.scrollY+140,cur=map[0];
+    map.forEach(function(x){if(x.el.getBoundingClientRect().top+window.scrollY<=y)cur=x});
+    links.forEach(function(a){a.classList.toggle('active',a===cur.a)});
+    var ca=cur.a;if(ca&&ca.scrollIntoView){var s=$('#sidebar'),r=ca.getBoundingClientRect();if(r.top<80||r.bottom>window.innerHeight-20){s.scrollTop+=r.top-window.innerHeight/2}}
+  }
+  var tick=false;window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){setActive();tick=false})}});
+  setActive();
+
+  function show(el,cls,txt){el.className='result show'+(cls?' '+cls:'');el.textContent=txt}
+
+  /* ---------- Instant-feedback groups (triage, matrix, quick-fire) ---------- */
+  var triageAns=['Transient','Validation','Business','Permission'];
+  $$('.instant').forEach(function(g){
+    var qs=$$('.q',g),res=document.getElementById(g.dataset.result),total=+g.dataset.total,score=0,done=0;
+    var isTri=g.dataset.result==='triRes';
+    qs.forEach(function(q,i){
+      var correct=q.dataset.correct; if(isTri) correct=triageAns[i];
+      $$('.opt',q).forEach(function(b){
+        b.onclick=function(){
+          var ok=b.dataset.v===correct;
+          $$('.opt',q).forEach(function(x){x.disabled=true;if(x.dataset.v===correct)x.classList.add('ok')});
+          if(!ok)b.classList.add('bad');
+          var fb=$('.fb',q);fb.className='fb show '+(ok?'ok':'bad');fb.textContent=ok?fb.dataset.ok:fb.dataset.bad;
+          if(ok)score++;done++;
+          if(done===total){show(res,'','Score: '+score+' / '+total+(score===total?' — perfect!':' — review the explanations above and try to spot the pattern.'))}
+        };
+      });
+    });
+  });
+
+  /* ---------- Click/drag helpers ---------- */
+  var dragged=null;
+  document.addEventListener('dragstart',function(e){var c=e.target.closest&&e.target.closest('.chip');if(c){dragged=c;try{e.dataTransfer.setData('text/plain','x')}catch(_){}}});
+  document.addEventListener('dragend',function(){dragged=null;$$('.over').forEach(function(x){x.classList.remove('over')})});
+
+  /* ---------- Description Builder ---------- */
+  (function(){
+    var root=$('#builder'),bank=$('#bank'),slots=$$('.slot',root),sel=null,res=$('#bRes');
+    var labels={1:'PURPOSE — What the tool does',2:'WHEN TO USE — Trigger conditions',3:'WHEN NOT TO USE — Disambiguation',4:'RETURNS — Output format'};
+    function place(chip,slot){
+      if(slot.chip){return}
+      slot.chip=chip;chip.classList.add('used');slot.classList.add('filled');
+      $('.lab',slot).textContent=chip.textContent;
+    }
+    function clear(slot){
+      if(!slot.chip)return;slot.chip.classList.remove('used');slot.chip=null;
+      slot.className='slot';$('.lab',slot).textContent=labels[slot.dataset.slot];
+    }
+    $$('.chip',bank).forEach(function(c){
+      c.onclick=function(){
+        $$('.chip',bank).forEach(function(x){x.classList.remove('sel')});
+        if(sel===c){sel=null;return}
+        sel=c;c.classList.add('sel');
+      };
+    });
+    slots.forEach(function(s){
+      s.onclick=function(){
+        if(s.chip){clear(s);res.className='result';return}
+        if(sel){place(sel,s);sel.classList.remove('sel');sel=null;res.className='result'}
+      };
+      s.addEventListener('dragover',function(e){e.preventDefault();s.classList.add('over')});
+      s.addEventListener('dragleave',function(){s.classList.remove('over')});
+      s.addEventListener('drop',function(e){e.preventDefault();s.classList.remove('over');if(dragged&&bank.contains(dragged)){place(dragged,s)}});
+    });
+    $('#bCheck').onclick=function(){
+      var filled=slots.every(function(s){return s.chip});
+      if(!filled){show(res,'','Fill all 4 slots first.');return}
+      var n=0;
+      slots.forEach(function(s){var ok=s.chip.dataset.slot===s.dataset.slot;s.classList.remove('ok','bad');s.classList.add(ok?'ok':'bad');if(ok)n++});
+      show(res,'',n===4?'✓ Excellent! Purpose → When to use → When NOT to use → Returns: the structure of a production-grade description.':n+' / 4 slots correct. Check which component matches each slot (e.g. the "Do NOT use…" line is the disambiguation).');
+    };
+    $('#bReset').onclick=function(){slots.forEach(clear);slots.forEach(function(s){s.classList.remove('ok','bad')});$$('.chip',bank).forEach(function(c){c.classList.remove('sel')});sel=null;res.className='result'};
+  })();
+
+  /* ---------- Code Completion ---------- */
+  (function(){
+    var opts={retry:'Retry with exponential backoff',selfcorrect:'Return is_error: true so Claude can self-correct',explain:'Return structured error explaining the rule',escalate:'Block immediately and escalate to human (no retry)'};
+    var keys=['retry','selfcorrect','explain','escalate'];
+    var sels=$$('#codeBox select'),res=$('#cRes');
+    function fill(){sels.forEach(function(s){s.innerHTML='<option value="">⊕ select …</option>'+keys.map(function(k){return '<option value="'+k+'">'+opts[k]+'</option>'}).join('');s.className=''})}
+    fill();
+    $('#cCheck').onclick=function(){
+      var n=0,empty=false;
+      sels.forEach(function(s){if(!s.value){empty=true;return}var ok=s.value===s.dataset.a;s.className=ok?'ok':'bad';if(ok)n++});
+      if(empty){show(res,'','Select a response for every blank first.');return}
+      show(res,'',n===4?'✓ All correct! Retry transient, self-correct validation, explain business rules, escalate permission errors.':n+' / 4 correct. Red blanks are wrong — recall which categories Claude can fix itself and which need escalation.');
+    };
+    $('#cReset').onclick=function(){fill();res.className='result'};
+  })();
+
+  /* ---------- Config Sorter ---------- */
+  (function(){
+    var root=$('#sorter'),pool=$('#pool'),buckets=$$('.bucket',root),sel=null,res=$('#sRes');
+    function toPool(c){pool.appendChild(c);c.classList.remove('ok','bad')}
+    function toBucket(c,b){$('.drop',b).appendChild(c);c.classList.remove('ok','bad','sel')}
+    $$('.chip',root).forEach(function(c){
+      c.onclick=function(){
+        if(!pool.contains(c)){toPool(c);res.className='result';return}
+        $$('.chip',pool).forEach(function(x){x.classList.remove('sel')});
+        if(sel===c){sel=null;return}
+        sel=c;c.classList.add('sel');
+      };
+    });
+    buckets.forEach(function(b){
+      b.onclick=function(e){if(e.target.closest('.chip'))return;if(sel){toBucket(sel,b);sel=null;res.className='result'}};
+      b.addEventListener('dragover',function(e){e.preventDefault();b.classList.add('over')});
+      b.addEventListener('dragleave',function(){b.classList.remove('over')});
+      b.addEventListener('drop',function(e){e.preventDefault();b.classList.remove('over');if(dragged&&root.contains(dragged)){toBucket(dragged,b)}});
+    });
+    pool.addEventListener('dragover',function(e){e.preventDefault()});
+    pool.addEventListener('drop',function(e){e.preventDefault();if(dragged&&root.contains(dragged))toPool(dragged)});
+    $('#sCheck').onclick=function(){
+      if($$('.chip',pool).length){show(res,'','Sort all 6 items first.');return}
+      var n=0;
+      buckets.forEach(function(b){$$('.chip',b).forEach(function(c){var ok=c.dataset.b===b.dataset.b;c.classList.add(ok?'ok':'bad');if(ok)n++})});
+      show(res,'',n===6?'✓ Perfect sort! Shared server configs → project; personal items & secrets → user; dynamic catalogs → MCP resources.':n+' / 6 correct. Remember: shared team configs go in .mcp.json, personal items in ~/.claude.json, and dynamic catalogs are exposed as MCP resources.');
+    };
+    $('#sReset').onclick=function(){$$('.chip',root).forEach(function(c){toPool(c);c.classList.remove('sel')});sel=null;res.className='result'};
+  })();
+
+  /* ---------- Schema Error Investigator ---------- */
+  (function(){
+    var root=$('#invest'),qs=$$('.q',root),res=$('#iRes');
+    qs.forEach(function(q){$$('.opt',q).forEach(function(b){b.onclick=function(){if(b.disabled)return;$$('.opt',q).forEach(function(x){x.classList.remove('sel')});b.classList.add('sel')}})});
+    $('#iCheck').onclick=function(){
+      var n=0,missing=false;
+      qs.forEach(function(q){if(!$('.opt.sel',q))missing=true});
+      if(missing){show(res,'','Answer all 3 cases first.');return}
+      qs.forEach(function(q){
+        $$('.opt',q).forEach(function(x){x.disabled=true;if(x.dataset.v===q.dataset.correct)x.classList.add('ok')});
+        var s=$('.opt.sel',q);if(s.dataset.v===q.dataset.correct)n++;else{s.classList.remove('sel');s.classList.add('bad')}
+      });
+      show(res,'',n+' / 3 correct. Missing required field → syntax (schema can enforce). Fabricated or logically wrong values → semantic (nullable types / validation logic needed).');
+    };
+  })();
+
+  /* ---------- Final Assessment ---------- */
+  (function(){
+    var qs=$$('#assess .q'),res=$('#aRes'),sub=$('#aSubmit'),rst=$('#aReset');
+    qs.forEach(function(q){$$('.opt',q).forEach(function(b){b.onclick=function(){if(b.disabled)return;$$('.opt',q).forEach(function(x){x.classList.remove('sel')});b.classList.add('sel')}})});
+    sub.onclick=function(){
+      var n=0;
+      if(qs.some(function(q){return !$('.opt.sel',q)})){show(res,'','Please answer all 6 questions before submitting.');return}
+      qs.forEach(function(q){
+        $$('.opt',q).forEach(function(x){x.disabled=true;if(x.dataset.v===q.dataset.correct)x.classList.add('ok')});
+        var s=$('.opt.sel',q),ok=s.dataset.v===q.dataset.correct;
+        if(ok)n++;else{s.classList.remove('sel');s.classList.add('bad')}
+        var fb=$('.fb',q);fb.className='fb show '+(ok?'ok':'bad');fb.textContent=(ok?'':'Not quite. ')+q.dataset.why;
+      });
+      var pass=n>=4;
+      show(res,'',(pass?'🎉 Passed — ':'Not yet — ')+n+' / 6 ('+Math.round(n/6*100)+'%). You need 70% (4/6) to pass.'+(pass?'':' Review the exam-pattern sections and retake.'));
+      sub.style.display='none';rst.style.display='';
+      res.scrollIntoView({behavior:'smooth',block:'center'});
+    };
+    rst.onclick=function(){
+      qs.forEach(function(q){$$('.opt',q).forEach(function(x){x.disabled=false;x.classList.remove('ok','bad','sel')});$('.fb',q).className='fb'});
+      res.className='result';sub.style.display='';rst.style.display='none';
+      document.getElementById('assess').scrollIntoView({behavior:'smooth'});
+    };
+  })();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Domain 5: Context Management &amp; Reliability | CCAR-F Certification</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#eef2f5;color:#24343a;line-height:1.6}
+
+  /* ---------- Sidebar ---------- */
+  .sidebar{position:fixed;top:0;left:0;z-index:30;width:315px;height:100vh;background:#003b4b;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#237083 #003b4b;color:#d0e0e6;transition:transform .25s ease}
+  .sidebar::-webkit-scrollbar{width:4px}
+  .sidebar::-webkit-scrollbar-track{background:#003b4b}
+  .sidebar::-webkit-scrollbar-thumb{background:#267286;border-radius:5px}
+  .side-header{padding:19px 18px 14px;background:#003b4b}
+  .brand{color:#a6bec6;font-size:12px;font-weight:700;letter-spacing:.4px;margin-bottom:9px}
+  .domain-title{color:#f1f7fa;font-size:16px;line-height:21px;font-weight:700;margin-bottom:10px}
+  .badges{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .badge{padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+  .badge-reading{background:#464bc1;color:#fff}
+  .badge-progress{background:#00a5b2;color:#e9ffff}
+  .overview{margin-top:22px;padding:11px 18px;background:#034657;color:#91abb5;font-size:12px;font-weight:700;letter-spacing:.8px}
+  .nav-top,.nav-item{text-decoration:none;display:flex;align-items:center;cursor:pointer;transition:background .2s}
+  .nav-top{gap:12px;padding:11px 18px;border-left:3px solid transparent;color:#c3d7df;font-size:13px;font-weight:700}
+  .nav-top.active{background:#07596a;border-left-color:#00a9b8;color:#f1f7fa}
+  .section-group{padding-top:16px}
+  .section-group:last-child{padding-bottom:26px}
+  .section-title{padding:0 18px;margin-bottom:10px;color:#91aeb8;font-size:12px;font-weight:700;letter-spacing:.7px;text-transform:uppercase}
+  .nav-item{gap:12px;min-height:34px;padding:7px 24px 7px 30px;border-left:3px solid transparent;color:#c3d7df;font-size:13px;line-height:18px}
+  .nav-item:hover,.nav-top:hover{background:#075263;color:#fff}
+  .nav-item.active{background:#07596a;border-left-color:#00a9b8;color:#f1f7fa;font-weight:700}
+  .nav-icon{width:16px;min-width:16px;text-align:center;font-size:13px}
+
+  /* ---------- Layout & Header ---------- */
+  .content{margin-left:315px;min-height:100vh}
+  .menu-btn{display:none;position:fixed;top:12px;left:12px;z-index:40;border:0;border-radius:8px;background:#003b4b;color:#fff;font-size:20px;line-height:1;width:42px;height:42px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+  .overlay{display:none;position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45)}
+  .course-header{background:#003b4b;color:#fff;padding:34px max(4vw,24px) 30px}
+  .course-header .eyebrow{color:#a6bec6;font-size:12px;font-weight:700;letter-spacing:.8px;margin-bottom:10px}
+  .course-header h1{font-size:clamp(24px,3.4vw,36px);line-height:1.2;margin-bottom:14px}
+
+  /* ---------- Page Labels & Containers ---------- */
+  .doc-page{padding-bottom:12px}
+  .page-label{max-width:960px;margin:0 auto;padding:24px 20px 6px;display:flex;align-items:center;gap:12px;color:#5d7780;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .page-label span{background:#dbe7ec;color:#0b4a5d;padding:4px 12px;border-radius:999px;white-space:nowrap}
+  .page-label em{font-style:normal;font-weight:600;text-transform:none;letter-spacing:0;font-size:13px}
+  .page-label:after{content:"";flex:1;height:1px;background:#cfdde3}
+  .container{max-width:960px;margin:0 auto;padding:10px 20px 20px}
+
+  /* ---------- Cards & Typography ---------- */
+  .card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:28px 32px;margin-bottom:22px;box-shadow:0 1px 4px rgba(15,23,42,.05);scroll-margin-top:20px}
+  .hero-card{background:linear-gradient(180deg,#e7f6f7 0%,#f5fcfc 60%,#ffffff 100%);text-align:center;border:1px solid #cde5e8}
+  .hero-card .badge-row{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+  .hero-card h2{font-size:clamp(24px,3.2vw,32px);color:#003b4b;margin-bottom:8px;letter-spacing:-.01em}
+  .hero-card .hero-sub{color:#007b8a;font-size:15px;font-weight:600;max-width:680px;margin:0 auto 24px}
+
+  .task-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;text-align:left}
+  .task-item{background:#ffffff;border:1px solid #dce6ea;border-radius:10px;padding:14px 16px;font-size:14px;color:#334155;box-shadow:0 1px 2px rgba(15,23,42,.03)}
+  .task-item strong{color:#006978}
+
+  .concept-header{margin:26px 0 14px;scroll-margin-top:20px}
+  .concept-pill{display:inline-block;padding:4px 12px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+  .pill-focus{background:#fff3cd;color:#9a5d00;border:1px solid #f7dc8d}
+  .pill-resource{background:#f3e8ff;color:#7e22ce;border:1px solid #e9d5ff}
+  .pill-def{background:#e0e7ff;color:#3730a3;border:1px solid #c7d2fe}
+  .pill-tech{background:#e0f2fe;color:#0369a1;border:1px solid #bae6fd}
+  .pill-case{background:#dbeafe;color:#1d4ed8;border:1px solid #bfdbfe}
+  .pill-assess{background:#fee2e2;color:#b91c1c;border:1px solid #fecaca}
+
+  h2.section-h{font-size:26px;color:#003b4b;line-height:1.25;margin-bottom:4px}
+  h3.card-h{font-size:18px;color:#005f73;margin:18px 0 10px}
+  h3.card-h:first-child{margin-top:0}
+  .subtitle{color:#008c9e;font-size:14px;font-weight:600;margin-bottom:10px}
+  .freq-badge{display:inline-flex;align-items:center;gap:6px;background:#fef3c7;border:1px solid #fde68a;color:#92400e;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:14px}
+  p{margin-bottom:12px;font-size:15px;color:#334155}
+  p:last-child{margin-bottom:0}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;background:#e2eef2;color:#004d5c;padding:2px 6px;border-radius:4px;font-size:13px}
+
+  /* ---------- Tables ---------- */
+  .table-wrap{overflow-x:auto;border:1px solid #dce4e8;border-radius:8px;margin:14px 0 18px}
+  table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+  thead{background:#003b4b;color:#fff}
+  th{text-align:left;padding:11px 14px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+  td{padding:11px 14px;border-bottom:1px solid #e2e8f0;vertical-align:top}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:#f8fafc}
+  .heat{white-space:nowrap;font-weight:600}
+
+  /* ---------- Code Blocks ---------- */
+  pre.code{background:#071923;color:#e2edf2;border-radius:10px;padding:18px 20px;overflow-x:auto;font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;margin:14px 0;white-space:pre}
+  pre.code code{background:none;color:inherit;padding:0;font-size:inherit}
+  .cm{color:#7895a3}
+  .kw{color:#ff7ab0}
+  .st{color:#b8e994}
+  .fn{color:#70e1d1}
+  .hl{background:rgba(0,165,178,.2);display:inline-block;padding:0 4px;border-radius:3px}
+
+  /* ---------- Callouts ---------- */
+  .callout{border-radius:8px;padding:14px 18px;margin:16px 0;font-size:14px;border-left:4px solid}
+  .callout p{font-size:14px;margin-bottom:6px}
+  .callout p:last-child{margin-bottom:0}
+  .core{background:#fff8e1;border-color:#f59e0b;color:#4a3500}
+  .core strong.lead{color:#b45309}
+  .tip{background:#eaf4fd;border-color:#2563eb;color:#1e3a5f}
+  .tip strong.lead{color:#1d4ed8}
+  .anti{background:#fef2f2;border-color:#dc2626;color:#450a0a}
+  .anti strong.lead{color:#b91c1c}
+  .best{background:#ecfdf5;border-color:#10b981;color:#064e3b}
+  .best strong.lead{color:#047857}
+  .connect{background:#eef2ff;border-color:#6366f1;color:#1e1b4b;margin:16px 0 22px}
+  .connect .ct-label{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#4f46e5;margin-bottom:4px;display:block}
+  .notebook{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:18px 20px 16px;margin:20px 0 8px;position:relative}
+  .notebook .nb-tag{position:absolute;top:-11px;left:16px;background:#f59e0b;color:#fff;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 10px;border-radius:999px}
+  .scenario{position:relative;background:linear-gradient(135deg,#e9f7f8,#e4f4f6);border:1px solid #0097a7;border-radius:12px;padding:22px 20px 16px;margin:18px 0 14px}
+  .scenario .sc-tag{position:absolute;top:-11px;left:16px;background:#00838f;color:#fff;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 12px;border-radius:999px}
+  .scenario p{font-size:14px;color:#1e353d;margin-bottom:8px}
+  .scenario p:last-child{margin-bottom:0}
+
+  .compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid #d5e1e6;border-radius:10px;overflow:hidden;margin:16px 0}
+  .compare-box{padding:16px 18px;font-size:14px}
+  .compare-box h4{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+  .compare-common{background:#fef2f2;border-right:1px solid #fecaca}
+  .compare-common h4{color:#dc2626}
+  .compare-exam{background:#ecfdf5}
+  .compare-exam h4{color:#059669}
+
+  /* ---------- Accordions ---------- */
+  details.acc{background:#fff;border:1px solid #d8e2e7;border-radius:10px;margin:12px 0;padding:0 18px;transition:border-color .2s}
+  details.acc[open]{border-color:#00a5b2}
+  details.acc summary{cursor:pointer;list-style:none;padding:15px 28px 15px 0;font-weight:700;font-size:15px;color:#003b4b;position:relative}
+  details.acc summary::-webkit-details-marker{display:none}
+  details.acc summary:after{content:"▸";position:absolute;right:4px;top:15px;color:#003b4b;font-size:16px;transition:transform .2s}
+  details.acc[open] summary:after{transform:rotate(90deg)}
+  details.acc .acc-body{padding:0 0 16px;border-top:1px solid #eef2f5;margin-top:2px;padding-top:12px;font-size:14px;color:#334155}
+
+  /* ---------- Resource Cards ---------- */
+  .res-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:14px 0}
+  .video-card{display:flex;flex-direction:column;border:1px solid #dbe4e8;border-radius:10px;overflow:hidden;background:#fff;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+  .video-card:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,59,75,.12)}
+  .video-thumb{height:94px;background:#0d1f33;display:flex;align-items:center;justify-content:center;position:relative}
+  .play-btn{width:40px;height:40px;border-radius:50%;background:#fff;color:#0d1f33;display:flex;align-items:center;justify-content:center;font-size:16px;padding-left:3px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+  .duration{position:absolute;right:10px;bottom:8px;background:rgba(0,0,0,.85);color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:4px}
+  .video-info{padding:12px 14px}
+  .video-info strong{display:block;color:#003b4b;font-size:14px;margin-bottom:3px}
+  .video-info span{display:block;color:#64748b;font-size:12px}
+
+  .read-card{display:flex;align-items:flex-start;gap:12px;border:1px solid #dbe4e8;border-radius:10px;padding:13px 15px;background:#fff;text-decoration:none;color:inherit;transition:border-color .15s,background .15s}
+  .read-card:hover{border-color:#00a5b2;background:#f7fcfc}
+  .read-icon{font-size:20px;line-height:1.2;flex-shrink:0}
+  .read-info strong{display:block;color:#003b4b;font-size:14px;margin-bottom:2px}
+  .read-info span{display:block;color:#64748b;font-size:12px}
+
+  .checkpoint{background:#e8f8f0;border:1px solid #a7f3d0;border-radius:10px;padding:16px 20px;text-align:center;margin-top:18px}
+  .checkpoint strong{display:block;color:#065f46;font-size:15px;margin-bottom:4px}
+  .checkpoint p{color:#047857;font-size:14px;margin:0}
+
+  /* ---------- Interactive Quiz ---------- */
+  .quiz-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:24px 28px;margin-bottom:18px;box-shadow:0 1px 4px rgba(15,23,42,.04)}
+  .q-meta{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#008c9e;margin-bottom:8px}
+  .q-stem{background:#f1f6f8;border-left:4px solid #0097a7;padding:13px 16px;border-radius:0 8px 8px 0;font-size:14px;color:#1e353d;margin-bottom:14px}
+  .q-prompt{font-weight:700;color:#003b4b;font-size:15px;margin-bottom:12px}
+  .q-options{display:flex;flex-direction:column;gap:9px}
+  .q-opt{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;padding:12px 15px;border:1px solid #cbd7db;border-radius:8px;background:#fff;color:#24343a;font:inherit;font-size:14px;cursor:pointer;transition:border-color .15s,background .15s}
+  .q-opt:hover{border-color:#00a5b2;background:#f4fbfc}
+  .q-opt.selected{border-color:#006978;background:#e6f5f7;font-weight:600}
+  .q-opt.correct{border-color:#059669;background:#dcfce7;color:#064e3b;font-weight:600}
+  .q-opt.wrong{border-color:#dc2626;background:#fee2e2;color:#7f1d1d;font-weight:600}
+  .q-feedback{display:none;margin-top:12px;padding:11px 14px;border-radius:8px;font-size:13px}
+  .q-feedback.show{display:block}
+  .q-feedback.ok{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46}
+  .q-feedback.no{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+
+  .quiz-actions{display:flex;flex-direction:column;align-items:center;gap:14px;margin:24px 0 10px}
+  .btn-submit{background:#05b075;color:#fff;border:0;border-radius:8px;padding:13px 34px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 3px 10px rgba(5,176,117,.25);transition:background .15s}
+  .btn-submit:hover{background:#049663}
+  .btn-reset{background:#fff;color:#003b4b;border:1px solid #cbd7db;border-radius:8px;padding:9px 22px;font-size:13px;font-weight:700;cursor:pointer}
+  .btn-reset:hover{background:#f1f5f9}
+  .score-banner{display:none;width:100%;max-width:600px;text-align:center;padding:16px 20px;border-radius:10px;font-size:15px;font-weight:700}
+  .score-banner.show{display:block}
+  .score-banner.pass{background:#dcfce7;border:1px solid #86efac;color:#065f46}
+  .score-banner.fail{background:#fee2e2;border:1px solid #fca5a5;color:#991b1b}
+
+  .end-note{text-align:center;padding:24px 16px 40px;color:#64767b;font-size:13px}
+
+  @media (max-width:900px){
+    .sidebar{transform:translateX(-100%);width:min(315px,86vw)}
+    body.nav-open .sidebar{transform:none}
+    body.nav-open .overlay{display:block}
+    .content{margin-left:0}
+    .menu-btn{display:block}
+    .course-header{padding-left:66px}
+  }
+  @media (max-width:680px){
+    .card,.quiz-card{padding:20px 18px}
+    .task-grid,.res-grid,.compare-grid{grid-template-columns:1fr}
+    .compare-common{border-right:0;border-bottom:1px solid #fecaca}
+  }
+  @media print{
+    .sidebar,.menu-btn,.overlay,.quiz-actions{display:none!important}
+    .content{margin:0}
+    body{background:#fff}
+    .doc-page{break-after:page;page-break-after:always}
+    .page-label{display:none}
+    .card,.quiz-card{box-shadow:none;break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<button class="menu-btn" id="menuBtn" aria-label="Open navigation">&#9776;</button>
+<div class="overlay" id="overlay"></div>
+
+<!-- ==================== SIDEBAR ==================== -->
+<aside class="sidebar" id="sidebar" aria-label="Course navigation">
+  <div class="side-header">
+    <div class="brand">CCAR-F CERTIFICATION</div>
+    <div class="domain-title">Domain 5: Context Management &amp; Reliability</div>
+    <div class="badges">
+      <span class="badge badge-reading">📖 Deep Reading</span>
+      <span class="badge badge-progress">15% · ~9 Qs</span>
+    </div>
+  </div>
+
+  <div class="overview">OVERVIEW</div>
+  <a class="nav-top active" href="#reading-guide"><span class="nav-icon">📋</span><span>Reading Guide</span></a>
+
+  <div class="section-group">
+    <div class="section-title">1 · Context Preservation</div>
+    <a class="nav-item" href="#case-facts"><span class="nav-icon">📘</span><span>Case Facts Block</span></a>
+    <a class="nav-item" href="#lost-in-middle"><span class="nav-icon">⚙️</span><span>Lost-in-the-Middle Effect</span></a>
+    <a class="nav-item" href="#summarisation-kills"><span class="nav-icon">🎯</span><span>Summarisation Kills Data</span></a>
+    <a class="nav-item" href="#wrong-refund"><span class="nav-icon">🔬</span><span>The Wrong Refund Amount</span></a>
+    <a class="nav-item" href="#res-c1"><span class="nav-icon">📚</span><span>Watch &amp; Read Resources</span></a>
+  </div>
+
+  <div class="section-group">
+    <div class="section-title">2 · Escalation Triggers</div>
+    <a class="nav-item" href="#valid-triggers"><span class="nav-icon">📘</span><span>Valid vs Unreliable Triggers</span></a>
+    <a class="nav-item" href="#immediate-honour"><span class="nav-icon">⚙️</span><span>Immediate Honour Rule</span></a>
+    <a class="nav-item" href="#sentiment-trigger"><span class="nav-icon">🎯</span><span>Sentiment Is Not a Trigger</span></a>
+    <a class="nav-item" href="#negotiating-agent"><span class="nav-icon">🔬</span><span>The Negotiating Agent</span></a>
+    <a class="nav-item" href="#res-c2"><span class="nav-icon">📚</span><span>Watch &amp; Read Resources</span></a>
+  </div>
+
+  <div class="section-group">
+    <div class="section-title">3 · Error Propagation</div>
+    <a class="nav-item" href="#structured-error"><span class="nav-icon">📘</span><span>Structured Error Context</span></a>
+    <a class="nav-item" href="#silent-vs-catastrophic"><span class="nav-icon">⚙️</span><span>Silent vs Catastrophic Failure</span></a>
+    <a class="nav-item" href="#access-vs-empty"><span class="nav-icon">🎯</span><span>Access Failure vs Empty Result</span></a>
+    <a class="nav-item" href="#timeout-scenario"><span class="nav-icon">🔬</span><span>The Timeout Scenario</span></a>
+    <a class="nav-item" href="#res-c3"><span class="nav-icon">📚</span><span>Watch &amp; Read Resources</span></a>
+  </div>
+
+  <div class="section-group">
+    <div class="section-title">4 · Caching &amp; Cost</div>
+    <a class="nav-item" href="#prompt-caching"><span class="nav-icon">📘</span><span>Prompt Caching Strategy</span></a>
+    <a class="nav-item" href="#token-budget"><span class="nav-icon">⚙️</span><span>Token Budget Management</span></a>
+    <a class="nav-item" href="#pruning-vs-compaction"><span class="nav-icon">🎯</span><span>Pruning vs Compaction</span></a>
+    <a class="nav-item" href="#monthly-bill"><span class="nav-icon">🔬</span><span>The $8K Monthly Bill</span></a>
+    <a class="nav-item" href="#res-c4"><span class="nav-icon">📚</span><span>Watch &amp; Read Resources</span></a>
+  </div>
+
+  <div class="section-group">
+    <div class="section-title">Assessment</div>
+    <a class="nav-item" href="#assessment"><span class="nav-icon">✅</span><span>Reading Comprehension Check</span></a>
+  </div>
+</aside>
+
+<!-- ==================== MAIN CONTENT ==================== -->
+<div class="content">
+  <header class="course-header">
+    <div class="eyebrow">CCAR-F CERTIFICATION</div>
+    <h1>Domain 5: Context Management &amp; Reliability</h1>
+    <div class="badges">
+      <span class="badge badge-reading">📖 Deep Reading</span>
+      <span class="badge badge-progress">15% · ~9 Qs</span>
+    </div>
+  </header>
+
+  <!-- ==================== PAGE 1: HERO & READING GUIDE ==================== -->
+  <section class="doc-page" id="page-1">
+    <div class="page-label"><span>Page 1 of 6</span><em>Overview &amp; Reading Guide</em></div>
+    <div class="container">
+
+      <div class="card hero-card" id="reading-guide">
+        <div class="badge-row">
+          <span class="badge badge-progress">Domain 5 · 15% of Exam · ~9 of 60 Questions</span>
+          <span class="badge badge-reading">📖 Deep Reading Companion</span>
+        </div>
+        <h2>Context Management &amp; Reliability</h2>
+        <p class="hero-sub">Preserve context across long interactions, design escalation patterns, propagate errors with structure, and manage token budgets</p>
+
+        <div class="task-grid">
+          <div class="task-item"><strong>Task 5.1</strong> — Preserve transactional facts (order numbers, amounts, dates) in a persistent "case facts" block that is never summarised away</div>
+          <div class="task-item"><strong>Task 5.2</strong> — Place critical information at the beginning and end of context to counter the "lost-in-the-middle" attention effect</div>
+          <div class="task-item"><strong>Task 5.3</strong> — Distinguish valid escalation triggers (customer request, policy gap, inability to progress) from unreliable ones (sentiment, self-confidence)</div>
+          <div class="task-item"><strong>Task 5.4</strong> — Propagate errors with structured context (what failed, what was attempted, partial results) instead of silent suppression or full termination</div>
+          <div class="task-item"><strong>Task 5.5</strong> — Apply prompt caching for repeated context, prune verbose tool outputs, and use Batch API for 50% cost savings on overnight processing</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-h">📚 Reading Guide</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Task</th><th>Concept Group</th><th>Exam Heat</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>5.1 — Context Preservation</td><td>1 · Context Preservation</td><td class="heat">🔥🔥🔥 High</td></tr>
+              <tr><td>5.2 — Lost-in-the-Middle</td><td>1 · Context Preservation</td><td class="heat">🔥🔥 Medium</td></tr>
+              <tr><td>5.3 — Escalation Triggers</td><td>2 · Escalation Triggers</td><td class="heat">🔥🔥🔥 High</td></tr>
+              <tr><td>5.4 — Error Propagation</td><td>3 · Error Propagation</td><td class="heat">🔥🔥🔥 High</td></tr>
+              <tr><td>5.5 — Caching &amp; Cost</td><td>4 · Caching &amp; Cost</td><td class="heat">🔥🔥 Medium</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:14px;color:#475569"><strong>⏱ Estimated reading time:</strong> 35-45 minutes · With videos: +60 minutes</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 2: CONCEPT 1 — CONTEXT PRESERVATION ==================== -->
+  <section class="doc-page" id="page-2">
+    <div class="page-label"><span>Page 2 of 6</span><em>Concept 1 · Context Preservation</em></div>
+    <div class="container">
+
+      <div class="concept-header" id="case-facts">
+        <h2 class="section-h">The Case Facts Block</h2>
+        <div class="subtitle">Task 5.1 — Preserving transactional data across long conversations</div>
+        <span class="freq-badge">●●● High exam frequency</span>
+      </div>
+
+      <div class="card">
+        <p>In long multi-turn conversations, critical transactional data — order numbers, dollar amounts, customer IDs, dates — gets diluted as the conversation grows. Progressive summarisation is especially dangerous because it <strong>destroys exact values</strong> by replacing them with approximations.</p>
+        <div class="callout core">
+          <p><strong class="lead">🔑 Core Pattern:</strong> Extract transactional facts into a persistent "case facts" block carried in every prompt turn, kept <strong>separate from summarised history</strong>. The case facts block is never summarised — it preserves exact values.</p>
+        </div>
+<pre class="code"><code><span class="hl">## Case Facts (DO NOT SUMMARISE)</span>
+- Customer: Jane Smith (ID: CUST-4829)
+- Order: ORD-2024-7731 ($247.50, placed 2024-03-15)
+- Issue: Defective item received, requesting refund
+- Refund amount: $247.50 (full order value)
+- Status: Awaiting identity verification</code></pre>
+      </div>
+
+      <div class="card">
+        <h3 class="card-h">What Belongs in Case Facts vs History</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Case Facts (Never Summarise)</th><th>Conversation History (Can Summarise)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Order ID: ORD-2024-7731</td><td>Customer described the packaging damage</td></tr>
+              <tr><td>Amount: $247.50</td><td>Agent asked clarifying questions about the item</td></tr>
+              <tr><td>Customer ID: CUST-4829</td><td>Customer expressed frustration with shipping</td></tr>
+              <tr><td>Policy applied: 30-day return window</td><td>Agent offered troubleshooting steps</td></tr>
+              <tr><td>Verification status: Confirmed</td><td>Customer confirmed item cannot be repaired</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="notebook">
+          <span class="nb-tag">📒 Architect's Notebook</span>
+          <p>Think of the case facts block like a sticky note pinned to the top of a support ticket. No matter how long the conversation gets, the sticky note preserves the exact order number, exact dollar amount, and current status. The conversation below it can be summarised freely — but the sticky note stays verbatim.</p>
+        </div>
+      </div>
+
+      <div class="concept-header" id="lost-in-middle">
+        <h2 class="section-h">The Lost-in-the-Middle Effect</h2>
+        <div class="subtitle">Task 5.2 — Claude pays more attention to the beginning and end of context</div>
+      </div>
+
+      <div class="card">
+        <p>Research demonstrates that language models attend more strongly to information at the <strong>beginning</strong> and <strong>end</strong> of the context window, with reduced attention to information in the middle. This is called the "lost-in-the-middle" effect.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Position</th><th>Attention Level</th><th>What to Place Here</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Beginning</strong></td><td>High</td><td>System prompt, case facts, critical constraints, safety rules</td></tr>
+              <tr><td><strong>Middle</strong></td><td>Lower</td><td>Conversation history, verbose tool outputs, background context</td></tr>
+              <tr><td><strong>End</strong></td><td>High</td><td>Current user request, most recent tool results, immediate task</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout tip">
+          <p><strong class="lead">📋 Exam Tip:</strong> When a scenario describes an agent "forgetting" earlier instructions after a long conversation, the answer is often about positioning — move critical data to the beginning of context, not buried in the middle of conversation history.</p>
+        </div>
+        <div class="compare-grid">
+          <div class="compare-box compare-common">
+            <h4>✕ Common Approach</h4>
+            <p>"Add the important rule again at the end of the prompt when things drift."</p>
+          </div>
+          <div class="compare-box compare-exam">
+            <h4>✓ Exam Approach</h4>
+            <p>"Structure the context so critical data is ALWAYS at the beginning (system prompt + case facts). Never rely on conversation history position for critical values."</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="concept-header" id="summarisation-kills">
+        <span class="concept-pill pill-focus">Concept 1 · Certification Focus</span>
+        <h2 class="section-h">Progressive Summarisation Kills Transactional Data</h2>
+        <div class="subtitle">The most tested D5 scenario</div>
+      </div>
+
+      <div class="card">
+        <div class="scenario">
+          <span class="sc-tag">🔬 Production Scenario</span>
+          <p><strong>Scenario:</strong> A support agent processes a return after a 20-turn conversation. The original order was $247.50. The agent summarised the conversation at turn 12 to save context. The summary says "customer is returning an item for approximately $250." The agent processes a refund for $250.00 instead of $247.50.</p>
+          <p><strong>Root Cause:</strong> Progressive summarisation replaced the exact amount with an approximation. The case facts block would have preserved $247.50 verbatim because it is never summarised.</p>
+          <p><strong>Impact:</strong> $2.50 overcharge × thousands of transactions = significant financial discrepancy that triggers audit flags.</p>
+        </div>
+        <div class="callout anti">
+          <p><strong class="lead">⚠ Anti-Pattern:</strong> Summarising transactional data. Dollar amounts, order IDs, dates, and customer identifiers must NEVER be summarised — they must be preserved exactly in a separate case facts block that persists across all turns.</p>
+        </div>
+      </div>
+
+      <div class="callout connect">
+        <span class="ct-label">🔗 Connect the Dots</span>
+        <p><strong>Domain 2 Link:</strong> Tool output pruning (D2/D5 cross-concept) means trimming verbose tool results to only relevant fields BEFORE they enter the conversation history. This reduces context consumption without losing critical data — prune the 50-field API response down to the 5 fields you actually need.</p>
+      </div>
+
+      <div class="concept-header" id="wrong-refund">
+        <h2 class="section-h">The Wrong Refund Amount</h2>
+        <div class="subtitle">Debugging context drift in a production support agent</div>
+      </div>
+
+      <div class="card">
+        <details class="acc">
+          <summary>After 15 turns, agent quotes wrong order amount — why?</summary>
+          <div class="acc-body">Progressive summarisation replaced the exact order total (e.g., <code>$247.50</code>) with a rounded approximation (e.g., "about $250"). Fix: store exact transactional facts in a persistent <strong>case facts block</strong> that is never summarised and is placed at the beginning of every turn.</div>
+        </details>
+        <details class="acc">
+          <summary>Verbose tool output consuming 40% of context — how to fix?</summary>
+          <div class="acc-body">Apply <strong>tool output pruning</strong>: strip irrelevant fields from raw API JSON responses before appending them to conversation history. Keep only the exact fields needed for reasoning so context stays lean without losing accuracy.</div>
+        </details>
+        <details class="acc">
+          <summary>Agent handles two customer concerns but forgets the second — why?</summary>
+          <div class="acc-body">The <strong>lost-in-the-middle</strong> effect caused the second concern (buried in the middle of a long conversation history) to receive lower model attention. Fix: track all open concerns as structured items in the persistent case facts block at the start of context.</div>
+        </details>
+      </div>
+
+      <div class="concept-header" id="res-c1">
+        <span class="concept-pill pill-resource">Concept 1 · Resources</span>
+        <h2 class="section-h">Watch &amp; Read: Context Preservation</h2>
+      </div>
+
+      <div class="card">
+        <h3 class="card-h">🎬 Video Resources</h3>
+        <div class="res-grid">
+          <a class="video-card" href="https://www.youtube.com/watch?v=7kaJdZ7veDs" target="_blank" rel="noopener">
+            <div class="video-thumb"><span class="play-btn">▶</span><span class="duration">~25 min</span></div>
+            <div class="video-info"><strong>Ep 18: Why AI Agents Forget</strong><span>Peace Of Code · Context engineering, case facts, pruning</span></div>
+          </a>
+          <a class="video-card" href="https://www.youtube.com/watch?v=-NymqBcFy6E" target="_blank" rel="noopener">
+            <div class="video-thumb"><span class="play-btn">▶</span><span class="duration">~25 min</span></div>
+            <div class="video-info"><strong>Exam Questions Solved — Bonus</strong><span>Peace Of Code · D5 context traps explained</span></div>
+          </a>
+          <a class="video-card" href="https://www.youtube.com/watch?v=eW3oTyfeWZ0" target="_blank" rel="noopener">
+            <div class="video-thumb"><span class="play-btn">▶</span><span class="duration">~15 min</span></div>
+            <div class="video-info"><strong>Context Management in Claude Code</strong><span>Community · /compact vs /clear, practical tips</span></div>
+          </a>
+          <a class="video-card" href="https://www.youtube.com/watch?v=kY9z4hiH4nk" target="_blank" rel="noopener">
+            <div class="video-thumb"><span class="play-btn">▶</span><span class="duration">~30 min</span></div>
+            <div class="video-info"><strong>How I Passed CCAR-F</strong><span>Community · Exam strategy, D5 insights</span></div>
+          </a>
+        </div>
+
+        <h3 class="card-h" style="margin-top:22px">📖 Reading Resources</h3>
+        <div class="res-grid">
+          <a class="read-card" href="https://aicertguides.com/learn/5-context-management" target="_blank" rel="noopener">
+            <span class="read-icon">📄</span>
+            <div class="read-info"><strong>Domain 5 Overview</strong><span>Claude Certification Guide · All 5 task statements</span></div>
+          </a>
+          <a class="read-card" href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview" target="_blank" rel="noopener">
+            <span class="read-icon">📄</span>
+            <div class="read-info"><strong>Prompt Engineering — Official Docs</strong><span>Anthropic · Context management, positioning, long conversations</span></div>
+          </a>
+          <a class="read-card" href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" target="_blank" rel="noopener">
+            <span class="read-icon">📄</span>
+            <div class="read-info"><strong>Prompt Caching — Official Docs</strong><span>Anthropic · Cache breakpoints, prefix matching, cost savings</span></div>
+          </a>
+          <a class="read-card" href="https://github.com/hamzafarooq/claude-certified-architect" target="_blank" rel="noopener">
+            <span class="read-icon">📄</span>
+            <div class="read-info"><strong>CCAR-F Study Materials</strong><span>GitHub · Domain cheat sheets, D5 practice questions</span></div>
+          </a>
+        </div>
+
+        <div class="checkpoint">
+          <strong>✅ Concept 1 Checkpoint</strong>
+          <p>Can you explain the case facts pattern? Why does progressive summarisation kill transactional data? What is the lost-in-the-middle effect?</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 3: CONCEPT 2 — ESCALATION TRIGGERS ==================== -->
+  <section class="doc-page" id="page-3">
+    <div class="page-label"><span>Page 3 of 6</span><em>Concept 2 · Escalation Triggers</em></div>
+    <div class="container">
+
+      <div class="concept-header" id="valid-triggers">
+        <span class="concept-pill pill-def">Concept 2 · Definition</span>
+        <h2 class="section-h">Valid vs Unreliable Escalation Triggers</h2>
+        <div class="subtitle">Task 5.3 — Knowing when to hand off to a human</div>
+        <span class="freq-badge">●●● High exam frequency</span>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Trigger Type</th><th>Examples</th><th>Reliable?</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Customer explicitly requests human</strong></td><td>"I want to speak to a person," "transfer me to a manager"</td><td>✓ Always valid — honour immediately</td></tr>
+              <tr><td><strong>Policy gap or ambiguity</strong></td><td>Request falls outside documented policy, edge case not covered</td><td>✓ Valid — agent cannot create policy</td></tr>
+              <tr><td><strong>Inability to make progress</strong></td><td>Same error after 3 retries, circular conversation, missing required data</td><td>✓ Valid — spinning without resolution</td></tr>
+              <tr><td><strong>Sentiment analysis</strong></td><td>"Customer seems frustrated based on tone"</td><td>✕ Unreliable — subjective, error-prone, over-escalates</td></tr>
+              <tr><td><strong>Self-reported confidence</strong></td><td>"I'm only 60% confident in this answer"</td><td>✕ Unreliable — Claude cannot calibrate its own confidence accurately</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout core">
+          <p><strong class="lead">🔑 The Immediate Honour Rule:</strong> When a customer explicitly asks for a human, the agent honours it <strong>immediately</strong>. No negotiation, no "let me try one more thing," no asking why they want a human. This is tested directly on every exam sitting.</p>
+        </div>
+        <div class="notebook">
+          <span class="nb-tag">📒 Architect's Notebook</span>
+          <p>The three valid triggers are all <em>objectively detectable</em>: the customer said specific words (request), the policy doesn't cover the situation (gap), or the agent has tried and failed a measurable number of times (inability). The two unreliable triggers are both <em>subjective assessments</em> that the model cannot perform reliably.</p>
+        </div>
+      </div>
+
+      <div class="concept-header" id="immediate-honour">
+        <span class="concept-pill pill-tech">Concept 2 · Technical</span>
+        <h2 class="section-h">The Immediate Honour Rule</h2>
+        <div class="subtitle">Structured handoff protocol for escalation</div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-h">How Escalation Should Work</h3>
+<pre class="code"><code><span class="cm">// When customer explicitly requests a human</span>
+<span class="kw">if</span> (<span class="fn">customerRequestsHuman</span>(message)) {
+  <span class="hl"><span class="cm">// Honour IMMEDIATELY — no negotiation, no delay</span></span>
+  <span class="kw">await</span> <span class="fn">escalateToHuman</span>({
+    customerID: caseFacts.customerID,
+    rootCause: caseFacts.issue,
+    attemptedActions: [
+      <span class="st">"Verified customer identity"</span>,
+      <span class="st">"Confirmed order ORD-2024-7731"</span>,
+      <span class="st">"Checked refund eligibility — approved"</span>
+    ],
+    <span class="hl">recommendedAction: <span class="st">"Process full refund of $247.50"</span>,</span>
+    conversationSummary: <span class="st">"Customer reported defective item ..."</span>
+  });
+  <span class="cm">// Agent STOPS here — does not continue</span>
+}</code></pre>
+        <div class="callout anti">
+          <p><strong class="lead">⚠ Anti-Pattern:</strong> "Before I transfer you, let me try one more thing." This is the exam's most-tested escalation mistake. When the customer says "give me a person," the very next action is the structured handoff — with customer ID, root cause, attempted actions, and recommended next step.</p>
+        </div>
+      </div>
+
+      <div class="callout connect">
+        <span class="ct-label">🔗 Connect the Dots</span>
+        <p><strong>Domain 1 Link:</strong> The structured handoff protocol from D1 (agentic architecture) requires exactly these 5 fields: customer ID, root cause, attempted actions, partial results, and recommended action. "Please review" without context is always the wrong answer.</p>
+      </div>
+
+      <div class="concept-header" id="sentiment-trigger">
+        <span class="concept-pill pill-focus">Concept 2 · Certification Focus</span>
+        <h2 class="section-h">Sentiment Is Not a Valid Trigger</h2>
+        <div class="subtitle">The most common wrong answer for escalation questions</div>
+      </div>
+
+      <div class="card">
+        <div class="scenario">
+          <span class="sc-tag">🔬 Production Scenario</span>
+          <p><strong>Scenario:</strong> An agent uses sentiment analysis to detect frustrated customers and escalates proactively. It escalates 30% of conversations — most of which the agent could have resolved. The support team is overwhelmed with unnecessary escalations.</p>
+          <p><strong>Root Cause:</strong> Sentiment analysis is subjective and unreliable as an escalation trigger. A customer saying "this is ridiculous" might be expressing frustration but still want the agent to resolve their issue — not be transferred.</p>
+          <p><strong>Fix:</strong> Remove sentiment as an escalation criterion. Escalate only on the three valid triggers: explicit request, policy gap, or inability to progress after defined retry attempts.</p>
+        </div>
+        <div class="callout tip">
+          <p><strong class="lead">📋 Exam Pattern:</strong> Whenever the exam presents an over-escalation scenario, the wrong answer always involves "improve the sentiment model" or "adjust the sensitivity threshold." The correct answer is always "replace sentiment with objective triggers."</p>
+        </div>
+      </div>
+
+      <div class="concept-header" id="negotiating-agent">
+        <span class="concept-pill pill-case">Concept 2 · Case Study</span>
+        <h2 class="section-h">The Negotiating Agent</h2>
+        <div class="subtitle">Three escalation anti-patterns from exam scenarios</div>
+      </div>
+
+      <div class="card">
+        <details class="acc">
+          <summary>Customer says "let me speak to someone" — agent replies "I can help!"</summary>
+          <div class="acc-body"><strong>Invalid — violates the Immediate Honour Rule.</strong> An explicit human request must trigger an immediate structured handoff without negotiation, delay, or asking the customer to explain why they want a human.</div>
+        </details>
+        <details class="acc">
+          <summary>Agent escalates because "customer seems upset" — is this valid?</summary>
+          <div class="acc-body"><strong>No — sentiment is an unreliable trigger.</strong> It is subjective, error-prone, and causes over-escalation. Only escalate on objective triggers: explicit request, policy gap, or inability to make progress.</div>
+        </details>
+        <details class="acc">
+          <summary>Agent says "I'm not confident" and escalates — is this valid?</summary>
+          <div class="acc-body"><strong>No — self-reported confidence is unreliable.</strong> Language models cannot accurately calibrate their own confidence. Use objective criteria (e.g., missing required data, policy ambiguity, or failed retries) instead.</div>
+        </details>
+      </div>
+
+      <div class="concept-header" id="res-c2">
+        <span class="concept-pill pill-resource">Concept 2 · Resources</span>
+        <h2 class="section-h">Watch &amp; Read: Escalation Triggers</h2>
+      </div>
+
+      <div class="card">
+        <h3 class="card-h">🎬 Video Resources</h3>
+        <div class="res-grid">
+          <a class="video-card" href="https://www.youtube.com/watch?v=7kaJdZ7veDs" target="_blank" rel="noopener">
+            <div class="video-thumb"><span class="play-btn">▶</span><span class="duration">~25 min</span></div>
+            <div class="video-info"><strong>Ep 18: Context Engineering</strong><span>Peace Of Code · Escalation triggers, case facts, context drift</span></div>
+          </a>
+          <a class="video-card" href="https://www.youtube.com/watch?v=vizgFWixquE" target="_blank" rel="noopener">
+            <div class="video-thumb"><span class="play-btn">▶</span><span class="duration">~39 min</span></div>
+            <div class="video-info"><strong>Claude Architect Guide in 39 Min</strong><span>Community · All domains, D5 reliability section</span></div>
+          </a>
+        </div>
+
+        <h3 class="card-h" style="margin-top:22px">📖 Reading Resources</h3>
+        <div class="res-grid">
+          <a class="read-card" href="https://aicertguides.com/learn/5-context-management" target="_blank" rel="noopener">
+            <span class="read-icon">📄</span>
+            <div class="read-info"><strong>Domain 5 Tasks</strong><span>Claude Certification Guide · Escalation, error propagation</span></div>
+          </a>
+          <a class="read-card" href="https://claudecertifications.com/claude-certified-architect/domains/context-management" target="_blank" rel="noopener">
+            <span class="read-icon">📄</span>
+            <div class="read-info"><strong>D5 Domain Guide</strong><span>claudecertifications.com · Anti-patterns, practice questions</span></div>
+          </a>
+        </div>
+
+        <div class="checkpoint">
+          <strong>✅ Concept 2 Checkpoint</strong>
+          <p>Can you name the 3 valid and 2 unreliable escalation triggers? What is the immediate honour rule?</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 4: CONCEPT 3 — ERROR PROPAGATION ==================== -->
+  <section class="doc-page" id="page-4">
+    <div class="page-label"><span>Page 4 of 6</span><em>Concept 3 · Error Propagation</em></div>
+    <div class="container">
+
+      <div class="concept-header" id="structured-error">
+        <span class="concept-pill pill-def">Concept 3 · Definition</span>
+        <h2 class="section-h">Structured Error Context</h2>
+        <div class="subtitle">Task 5.4 — What failed, what was attempted, partial results</div>
+        <span class="freq-badge">●●● High exam frequency</span>
+      </div>
+
+      <div class="card">
+        <p>When a tool fails mid-conversation, the error response must provide enough context for the coordinator or human reviewer to understand what happened and decide how to recover. The exam tests two anti-patterns and the correct middle ground:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Pattern</th><th>What Happens</th><th>Why It Fails</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Silent suppression ✕</strong></td><td>Error is caught and swallowed — agent continues as if nothing happened</td><td>Agent acts on missing data, gives confidently wrong answers</td></tr>
+              <tr><td><strong>Full termination ✕</strong></td><td>Error crashes the entire workflow — everything stops</td><td>Throws away all partial results, no recovery possible</td></tr>
+              <tr><td><strong>Structured propagation ✓</strong></td><td>Error is reported with what failed, what was attempted, and partial results</td><td>Coordinator can make an informed recovery decision</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout core">
+          <p><strong class="lead">🔑 Correct Pattern:</strong> Return structured error context with 4 fields: (1) which tool failed, (2) what it was trying to do, (3) partial results gathered so far, (4) whether retry is appropriate. This lets the coordinator make an informed decision rather than guessing.</p>
+        </div>
+      </div>
+
+      <div class="concept-header" id="silent-vs-catastrophic">
+        <span class="concept-pill pill-tech">Concept 3 · Technical</span>
+        <h2 class="section-h">Silent vs Catastrophic Failure</h2>
+        <div class="subtitle">The correct middle ground with code examples</div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-h">Three Approaches Compared</h3>
+<pre class="code"><code><span class="cm">// ✕ SILENT SUPPRESSION — agent acts on missing data</span>
+<span class="kw">try</span> { result = <span class="kw">await</span> <span class="fn">lookupOrder</span>(id); }
+<span class="kw">catch</span> (e) { result = { items: [] }; }
+<span class="cm">// Agent tells customer: "Your order has no items" (WRONG)</span>
+
+<span class="cm">// ✕ FULL TERMINATION — loses all partial work</span>
+<span class="kw">try</span> { result = <span class="kw">await</span> <span class="fn">lookupOrder</span>(id); }
+<span class="kw">catch</span> (e) { <span class="kw">throw new</span> Error(<span class="st">"Workflow failed"</span>); }
+<span class="cm">// All partial results from previous steps are lost</span>
+
+<span class="cm">// ✓ STRUCTURED PROPAGATION — preserves context</span>
+<span class="kw">try</span> { result = <span class="kw">await</span> <span class="fn">lookupOrder</span>(id); }
+<span class="kw">catch</span> (e) {
+  <span class="kw">return</span> {
+    <span class="hl">status: <span class="st">"partial_failure"</span>,</span>
+    <span class="hl">failedStep: <span class="st">"lookupOrder"</span>,</span>
+    <span class="hl">attempted: <span class="st">"Lookup order ORD-2024-7731"</span>,</span>
+    partialResults: {
+      customerVerified: <span class="kw">true</span>,
+      refundEligible: <span class="kw">true</span>
+    },
+    errorType: <span class="st">"transient_timeout"</span>,
+    recommendation: <span class="st">"Retry in 5 seconds or escalate"</span>
+  };
+}</code></pre>
+      </div>
+
+      <div class="concept-header" id="access-vs-empty">
+        <span class="concept-pill pill-focus">Concept 3 · Certification Focus</span>
+        <h2 class="section-h">Access Failure vs Valid Empty Result</h2>
+        <div class="subtitle">The most dangerous confusion in production agents</div>
+      </div>
+
+      <div class="card">
+        <div class="callout core">
+          <p><strong class="lead">🔑 Critical Distinction:</strong> A tool returns an empty array. Is this "no records found" (valid result) or "couldn't reach the database" (access failure)? Without the <code>is_error</code> flag, the agent treats both the same — and gives confidently wrong answers about data it never actually checked.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Situation</th><th>Correct Interpretation</th><th>Correct Response</th><th>is_error?</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Database returns 0 rows</td><td>No matching records exist</td><td>"No matching records found"</td><td>false</td></tr>
+              <tr><td>Database connection timed out</td><td>We couldn't check</td><td>Retry with exponential backoff</td><td><strong>true</strong></td></tr>
+              <tr><td>API returns HTTP 403</td><td>We lack permission</td><td>Escalate for credentials</td><td><strong>true</strong></td></tr>
+              <tr><td>API returns HTTP 429</td><td>Rate limited</td><td>Wait and retry</td><td><strong>true</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="callout connect">
+        <span class="ct-label">🔗 Connect the Dots</span>
+        <p><strong>Domain 2 Link:</strong> This is the same <code>is_error</code> + <code>errorCategory</code> pattern from D2 Concept 2. The exam tests it in both domains. The four error categories (transient, validation, business, permission) and their recovery actions are identical.</p>
+      </div>
+
+      <div class="concept-header" id="timeout-scenario">
+        <span class="concept-pill pill-case">Concept 3 · Case Study</span>
+        <h2 class="section-h">The Timeout Scenario</h2>
+        <div class="subtitle">The most-tested error propagation debugging scenario</div>
+      </div>
+
+      <div class="card">
+        <div class="scenario">
+          <span class="sc-tag">🔬 Production Scenario</span>
+          <p><strong>Scenario:</strong> A tool times out while looking up order status. The tool returns <code>{ "items": [] }</code> without any error metadata. The agent tells the customer: "I can confirm your order has no items." The customer's order actually has 5 items — the tool just couldn't connect to the database.</p>
+          <p><strong>Root Cause:</strong> Missing <code>is_error: true</code> flag. Without it, the agent interprets the empty array as "zero items found" (valid result) instead of "lookup failed" (access failure).</p>
+          <p><strong>Fix:</strong> The tool must return <code>is_error: true</code> with <code>errorCategory: "transient"</code> on timeout. The agent then retries instead of reporting false information. If retry also fails, it escalates with structured context about the failure.</p>
+        </div>
+      </div>
+
+      <div class="concept-header" id="res-c3">
+        <span class="concept-pill pill-resource">Concept 3 · Resources</span>
+        <h2 class="section-h">Watch &amp; Read: Error Propagation</h2>
+      </div>
+
+      <div class="card">
+        <h3 class="card-h">🎬 Video Resources</h3>
+        <div class="res-grid">
+          <a class="video-card" href="https://www.youtube.com/watch?v=7kaJdZ7veDs" target="_blank" rel="noopener">
+            <div class="video-thumb"><span class="play-btn">▶</span><span class="duration">~25 min</span></div>
+            <div class="video-info"><strong>Ep 18: Context Engineering</strong><span>Peace Of Code · Error propagation, partial failure handling</span></div>
+          </a>
+          <a class="video-card" href="https://www.youtube.com/playlist?list=PLviC8AFqAj5A9MHkRIn2fU5Ac2lEdJxNf" target="_blank" rel="noopener">
+            <div class="video-thumb"><span class="play-btn">▶</span><span class="duration">16 eps</span></div>
+            <div class="video-info"><strong>CCAR-F Full Course Playlist</strong><span>Peace Of Code · All domains, all episodes</span></div>
+          </a>
+        </div>
+
+        <h3 class="card-h" style="margin-top:22px">📖 Reading Resources</h3>
+        <div class="res-grid">
+          <a class="read-card" href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools" target="_blank" rel="noopener">
+            <span class="read-icon">📄</span>
+            <div class="read-info"><strong>Tool Use — is_error flag</strong><span>Anthropic · Structured error responses in tool results</span></div>
+          </a>
+          <a class="read-card" href="https://aicertguides.com/mock-exam" target="_blank" rel="noopener">
+            <span class="read-icon">📄</span>
+            <div class="read-info"><strong>Full Mock Exam</strong><span>Claude Certification Guide · Timed practice, D5 questions</span></div>
+          </a>
+        </div>
+
+        <div class="checkpoint">
+          <strong>✅ Concept 3 Checkpoint</strong>
+          <p>Can you distinguish access failure from valid empty result? Can you name the two error propagation anti-patterns?</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 5: CONCEPT 4 — CACHING & COST ==================== -->
+  <section class="doc-page" id="page-5">
+    <div class="page-label"><span>Page 5 of 6</span><em>Concept 4 · Caching &amp; Cost</em></div>
+    <div class="container">
+
+      <div class="concept-header" id="prompt-caching">
+        <span class="concept-pill pill-def">Concept 4 · Definition</span>
+        <h2 class="section-h">Prompt Caching Strategy</h2>
+        <div class="subtitle">Task 5.5 — Reducing costs for repeated context</div>
+        <span class="freq-badge">●● Medium exam frequency</span>
+      </div>
+
+      <div class="card">
+        <p>Prompt caching works by <strong>prefix matching</strong>: content from the start of the request up to each cache breakpoint gets cached. Subsequent requests with the same prefix hit the cache instead of reprocessing — saving both time and money.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>What to Cache (Static, At Start)</th><th>What Not to Cache (Dynamic, At End)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>System prompt</td><td>Current user message</td></tr>
+              <tr><td>Tool definitions</td><td>Latest conversation turn</td></tr>
+              <tr><td>Large document context</td><td>Current timestamp</td></tr>
+              <tr><td>Few-shot examples</td><td>Session-specific data</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout core">
+          <p><strong class="lead">🔑 Order Matters:</strong> Because caching is prefix-based, put static content FIRST (system prompt, tools, document) and dynamic content LAST (user message, current turn). Anything dynamic at the start invalidates the cache for everything after it.</p>
+        </div>
+        <div class="notebook">
+          <span class="nb-tag">📒 Architect's Notebook</span>
+          <p>Don't put the current timestamp in the system prompt — it changes every request and invalidates the entire cache. Move it to a later user message instead. This is a real Anthropic engineering practice confirmed in their published architecture analyses. A high cache hit rate cuts cost, improves latency, and loosens rate limits.</p>
+        </div>
+      </div>
+
+      <div class="concept-header" id="token-budget">
+        <span class="concept-pill pill-tech">Concept 4 · Technical</span>
+        <h2 class="section-h">Token Budget Management</h2>
+        <div class="subtitle">Four strategies for keeping context efficient</div>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Strategy</th><th>How It Works</th><th>When to Use</th><th>Risk Level</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Tool output pruning</strong></td><td>Trim verbose responses to relevant fields only</td><td>Every tool call — prevent bloat</td><td>Low — keeps exact values</td></tr>
+              <tr><td><strong>Subagent isolation</strong></td><td>Run verbose sub-tasks in separate context windows</td><td>Deep search, log analysis, audits</td><td>Low — clean separation</td></tr>
+              <tr><td><strong>Progressive compaction</strong></td><td>Summarise old conversation turns, keep case facts separate</td><td>Long conversations (15+ turns)</td><td>Medium — can lose detail</td></tr>
+              <tr><td><strong>Prompt caching</strong></td><td>Cache static prefix content across requests</td><td>Repeated queries against same doc</td><td>Low — pure cost saving</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout tip">
+          <p><strong class="lead">📋 Exam Pattern:</strong> The exam always asks "how to reduce cost without reducing quality." The hierarchy is: (1) prune tool outputs, (2) cache static content, (3) use Batch API for non-urgent work, (4) summarise only if necessary and NEVER summarise case facts.</p>
+        </div>
+      </div>
+
+      <div class="concept-header" id="pruning-vs-compaction">
+        <span class="concept-pill pill-focus">Concept 4 · Certification Focus</span>
+        <h2 class="section-h">Pruning vs Compaction</h2>
+        <div class="subtitle">Know which is safe and which is risky</div>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Technique</th><th>What It Does</th><th>Preserves Exact Values?</th><th>Risk</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Pruning</strong></td><td>Removes irrelevant fields from tool outputs BEFORE entering context</td><td>✓ Yes — keeps relevant fields exactly as returned</td><td>Low — only removes unused data</td></tr>
+              <tr><td><strong>Compaction</strong></td><td>Summarises old conversation turns to save space</td><td>✕ No — replaces exact values with approximations</td><td>High — can destroy transactional data</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout core">
+          <p><strong class="lead">🔑 Exam Rule:</strong> Always prune tool outputs (safe, no data loss). Summarise conversation history only when necessary (risky for exact values). NEVER summarise the case facts block — it preserves the exact transactional data the agent needs.</p>
+        </div>
+        <div class="callout best">
+          <p><strong class="lead">✓ Best Practice:</strong> When you do compaction, separate the conversation into two streams: (1) case facts block (never summarised, exact values), (2) conversation narrative (can be summarised, approximate is OK for "customer described the issue").</p>
+        </div>
+      </div>
+
+      <div class="callout connect">
+        <span class="ct-label">🔗 Connect the Dots</span>
+        <p><strong>Domain 3 Link:</strong> Claude Code's <code>/compact</code> command does exactly this — it summarises the conversation to free up context. The exam tests whether you know that <code>/compact</code> can lose critical information if transactional data isn't protected in a separate block.</p>
+      </div>
+
+      <div class="concept-header" id="monthly-bill">
+        <span class="concept-pill pill-case">Concept 4 · Case Study</span>
+        <h2 class="section-h">The $8K Monthly Bill</h2>
+        <div class="subtitle">Applying all four cost strategies to a real production problem</div>
+      </div>
+
+      <div class="card">
+        <div class="scenario">
+          <span class="sc-tag">🔬 Production Scenario</span>
+          <p><strong>Scenario:</strong> A nightly codebase security scan costs $8,000/month. Each scan sends the full 200K-token codebase in every API request. Results are reviewed the next morning by the security team.</p>
+          <p><strong>Fix 1 — Prompt Caching:</strong> The codebase is static within each scan run. Cache the codebase content as the prefix, send only the security query as dynamic content. Saves ~60% on input tokens.</p>
+          <p><strong>Fix 2 — Batch API:</strong> Results aren't needed until morning. Process overnight at 50% reduced cost with 24-hour processing window.</p>
+          <p><strong>Fix 3 — Incremental Scanning:</strong> Scan only changed files (<code>git diff</code>) instead of the full codebase. Reduces input volume by 80-90% on most nights.</p>
+          <p><strong>Combined savings:</strong> Caching (60%) + Batch (50%) + incremental (80-90%) can reduce the $8K to under $800/month without reducing coverage.</p>
+        </div>
+      </div>
+
+      <div class="concept-header" id="res-c4">
+        <span class="concept-pill pill-resource">Concept 4 · Resources</span>
+        <h2 class="section-h">Watch &amp; Read: Caching &amp; Cost</h2>
+      </div>
+
+      <div class="card">
+        <h3 class="card-h">🎬 Video Resources</h3>
+        <div class="res-grid">
+          <a class="video-card" href="https://www.youtube.com/watch?v=eW3oTyfeWZ0" target="_blank" rel="noopener">
+            <div class="video-thumb"><span class="play-btn">▶</span><span class="duration">~15 min</span></div>
+            <div class="video-info"><strong>Context Management in Claude Code</strong><span>Community · /compact, /clear, token budget management</span></div>
+          </a>
+          <a class="video-card" href="https://www.coursera.org/learn/building-with-the-claude-api" target="_blank" rel="noopener">
+            <div class="video-thumb"><span class="play-btn">▶</span><span class="duration">Course</span></div>
+            <div class="video-info"><strong>Building with the Claude API</strong><span>Anthropic · Caching, batch processing, cost optimisation</span></div>
+          </a>
+        </div>
+
+        <h3 class="card-h" style="margin-top:22px">📖 Reading Resources</h3>
+        <div class="res-grid">
+          <a class="read-card" href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" target="_blank" rel="noopener">
+            <span class="read-icon">📄</span>
+            <div class="read-info"><strong>Prompt Caching</strong><span>Anthropic · Prefix matching, breakpoints, cost savings</span></div>
+          </a>
+          <a class="read-card" href="https://platform.claude.com/docs/en/build-with-claude/batch-processing" target="_blank" rel="noopener">
+            <span class="read-icon">📄</span>
+            <div class="read-info"><strong>Batch Processing</strong><span>Anthropic · 50% savings, 24hr window, custom_id tracking</span></div>
+          </a>
+          <a class="read-card" href="https://github.com/dnacenta/claude-certified-architect" target="_blank" rel="noopener">
+            <span class="read-icon">📄</span>
+            <div class="read-info"><strong>Unofficial Study Guide</strong><span>GitHub · Cost patterns, context strategies, anti-patterns</span></div>
+          </a>
+          <a class="read-card" href="https://github.com/ankitrahejagatech/claude-certified-architect-prep" target="_blank" rel="noopener">
+            <span class="read-icon">📄</span>
+            <div class="read-info"><strong>Interactive Practice Exam</strong><span>GitHub · HTML exam, D5 cheat sheets</span></div>
+          </a>
+        </div>
+
+        <div class="checkpoint">
+          <strong>✅ Concept 4 Checkpoint</strong>
+          <p>Can you explain prefix-based caching? What's the difference between pruning and compaction? Why should timestamps NOT go in the system prompt?</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 6: ASSESSMENT ==================== -->
+  <section class="doc-page" id="page-6">
+    <div class="page-label"><span>Page 6 of 6</span><em>Assessment</em></div>
+    <div class="container">
+
+      <div class="concept-header" id="assessment">
+        <span class="concept-pill pill-assess">Assessment</span>
+        <h2 class="section-h">Reading Comprehension Check</h2>
+        <div class="subtitle">6 scenario-based questions · 70% pass threshold (4/6)</div>
+      </div>
+
+      <div id="quiz-container">
+        <div class="quiz-card" data-answer="B" data-explain="Progressive summarisation destroys exact transactional values by replacing them with approximations (e.g., $247.50 → ~$250). Always store exact figures in a persistent case facts block.">
+          <div class="q-meta">Question 1 of 6</div>
+          <div class="q-stem">A support agent processes a refund after a 20-turn conversation. The original order was $247.50. After summarisation at turn 12, the agent processes a refund for $250.00 instead.</div>
+          <div class="q-prompt">What caused the incorrect amount?</div>
+          <div class="q-options">
+            <button type="button" class="q-opt" data-choice="A">A. The model has limited arithmetic precision</button>
+            <button type="button" class="q-opt" data-choice="B">B. Progressive summarisation replaced the exact amount with an approximation</button>
+            <button type="button" class="q-opt" data-choice="C">C. The context window was too small</button>
+            <button type="button" class="q-opt" data-choice="D">D. The tool returned a rounded amount</button>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+
+        <div class="quiz-card" data-answer="B" data-explain="Under the Immediate Honour Rule, an explicit request for a human must be honoured immediately via structured handoff — no negotiation, no delay.">
+          <div class="q-meta">Question 2 of 6</div>
+          <div class="q-stem">A customer says "I want to speak to a real person." The agent responds: "I understand. Let me try one more solution before transferring you."</div>
+          <div class="q-prompt">What is wrong with this response?</div>
+          <div class="q-options">
+            <button type="button" class="q-opt" data-choice="A">A. The agent should ask why the customer wants a human</button>
+            <button type="button" class="q-opt" data-choice="B">B. The agent should honour the request immediately without negotiation</button>
+            <button type="button" class="q-opt" data-choice="C">C. The agent should run sentiment analysis to confirm frustration</button>
+            <button type="button" class="q-opt" data-choice="D">D. The agent should provide the solution and then transfer</button>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+
+        <div class="quiz-card" data-answer="B" data-explain="Without is_error: true, the agent cannot distinguish an access failure (timeout) from a valid empty result (0 items). Adding is_error: true with errorCategory: 'transient' prompts a retry.">
+          <div class="q-meta">Question 3 of 6</div>
+          <div class="q-stem">A tool times out while looking up order status. It returns { "items": [] } without error metadata. The agent tells the customer: "Your order has no items."</div>
+          <div class="q-prompt">What should the tool have returned?</div>
+          <div class="q-options">
+            <button type="button" class="q-opt" data-choice="A">A. A longer timeout to avoid the issue</button>
+            <button type="button" class="q-opt" data-choice="B">B. is_error: true with errorCategory: "transient" so the agent retries</button>
+            <button type="button" class="q-opt" data-choice="C">C. An error message string instead of empty array</button>
+            <button type="button" class="q-opt" data-choice="D">D. A "possibly incomplete" flag on the response</button>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+
+        <div class="quiz-card" data-answer="B" data-explain="Sentiment analysis is subjective and over-escalates. Always replace sentiment with the 3 objectively detectable triggers: explicit request, policy gap, and inability to progress.">
+          <div class="q-meta">Question 4 of 6</div>
+          <div class="q-stem">An agent uses sentiment analysis to detect frustrated customers and escalates proactively. 30% of conversations are escalated — most could have been resolved by the agent.</div>
+          <div class="q-prompt">What is the correct fix?</div>
+          <div class="q-options">
+            <button type="button" class="q-opt" data-choice="A">A. Improve the sentiment model's accuracy</button>
+            <button type="button" class="q-opt" data-choice="B">B. Replace sentiment with 3 valid triggers: explicit request, policy gap, inability to progress</button>
+            <button type="button" class="q-opt" data-choice="C">C. Raise the sentiment threshold</button>
+            <button type="button" class="q-opt" data-choice="D">D. Add a confirmation step before escalating</button>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+
+        <div class="quiz-card" data-answer="B" data-explain="Prompt caching uses prefix matching. Any dynamic value (like a timestamp) in the system prompt invalidates the cache for everything after it. Move it to a later user message.">
+          <div class="q-meta">Question 5 of 6</div>
+          <div class="q-stem">A system prompt includes the current timestamp at the top. Every request invalidates the prompt cache because the timestamp changes on each call.</div>
+          <div class="q-prompt">What is the correct fix?</div>
+          <div class="q-options">
+            <button type="button" class="q-opt" data-choice="A">A. Remove the timestamp entirely</button>
+            <button type="button" class="q-opt" data-choice="B">B. Move the timestamp to a later user message instead of the system prompt</button>
+            <button type="button" class="q-opt" data-choice="C">C. Cache the timestamp separately</button>
+            <button type="button" class="q-opt" data-choice="D">D. Round the timestamp to the nearest hour</button>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+
+        <div class="quiz-card" data-answer="B" data-explain="Crashing the entire workflow and losing completed subagents' partial results is the Full Workflow Termination anti-pattern. Use structured error propagation instead.">
+          <div class="q-meta">Question 6 of 6</div>
+          <div class="q-stem">A tool error crashes the entire multi-agent workflow, discarding all partial results from 3 subagents that had already completed successfully.</div>
+          <div class="q-prompt">Which error propagation anti-pattern is this?</div>
+          <div class="q-options">
+            <button type="button" class="q-opt" data-choice="A">A. Silent suppression</button>
+            <button type="button" class="q-opt" data-choice="B">B. Full workflow termination</button>
+            <button type="button" class="q-opt" data-choice="C">C. Unstructured error logging</button>
+            <button type="button" class="q-opt" data-choice="D">D. Missing retry logic</button>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+      </div>
+
+      <div class="quiz-actions">
+        <div id="scoreBanner" class="score-banner" aria-live="polite"></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+          <button type="button" class="btn-submit" id="submitQuiz">Submit Assessment</button>
+          <button type="button" class="btn-reset" id="resetQuiz">Reset Answers</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="end-note">End of Domain 5 — Context Management &amp; Reliability · CCAR-F Certification</div>
+</div>
+
+<script>
+(function () {
+  // 1. Mobile sidebar toggle
+  var menuBtn = document.getElementById('menuBtn');
+  var overlay = document.getElementById('overlay');
+  function closeNav() { document.body.classList.remove('nav-open'); }
+  menuBtn.addEventListener('click', function () { document.body.classList.toggle('nav-open'); });
+  overlay.addEventListener('click', closeNav);
+
+  // 2. Sidebar navigation + scroll-spy
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-top, .nav-item'));
+  var sidebar = document.getElementById('sidebar');
+
+  function setActive(link) {
+    navLinks.forEach(function (l) { l.classList.toggle('active', l === link); });
+    if (!link) return;
+    var top = link.offsetTop;
+    var bottom = top + link.offsetHeight;
+    if (top < sidebar.scrollTop + 60) {
+      sidebar.scrollTop = Math.max(0, top - 100);
+    } else if (bottom > sidebar.scrollTop + sidebar.clientHeight - 20) {
+      sidebar.scrollTop = bottom - sidebar.clientHeight + 80;
+    }
+  }
+
+  navLinks.forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      var targetId = link.getAttribute('href').slice(1);
+      var target = document.getElementById(targetId);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setActive(link);
+        closeNav();
+      }
+    });
+  });
+
+  var sections = navLinks.map(function (link) {
+    return { link: link, el: document.getElementById(link.getAttribute('href').slice(1)) };
+  });
+
+  var ticking = false;
+  function updateSpy() {
+    ticking = false;
+    var best = null;
+    var bestTop = -Infinity;
+    sections.forEach(function (item) {
+      if (!item.el) return;
+      var top = item.el.getBoundingClientRect().top;
+      if (top <= 160 && top > bestTop) {
+        bestTop = top;
+        best = item.link;
+      }
+    });
+    setActive(best || navLinks[0]);
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updateSpy);
+    }
+  }, { passive: true });
+  updateSpy();
+
+  // 3. Interactive Assessment (select options, then Submit Assessment to grade all 6)
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.quiz-card'));
+  var submitBtn = document.getElementById('submitQuiz');
+  var resetBtn = document.getElementById('resetQuiz');
+  var scoreBanner = document.getElementById('scoreBanner');
+
+  cards.forEach(function (card) {
+    var opts = Array.prototype.slice.call(card.querySelectorAll('.q-opt'));
+    opts.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        opts.forEach(function (o) { o.classList.remove('selected'); });
+        btn.classList.add('selected');
+        card.dataset.selected = btn.dataset.choice;
+      });
+    });
+  });
+
+  submitBtn.addEventListener('click', function () {
+    var correctCount = 0;
+    var answeredCount = 0;
+    cards.forEach(function (card) {
+      var answer = card.dataset.answer;
+      var selected = card.dataset.selected;
+      var explain = card.dataset.explain;
+      var fb = card.querySelector('.q-feedback');
+      var opts = Array.prototype.slice.call(card.querySelectorAll('.q-opt'));
+
+      opts.forEach(function (o) {
+        o.classList.remove('correct', 'wrong');
+        if (o.dataset.choice === answer) o.classList.add('correct');
+      });
+
+      if (selected) {
+        answeredCount++;
+        if (selected === answer) {
+          correctCount++;
+          fb.className = 'q-feedback show ok';
+          fb.textContent = '✓ Correct! ' + explain;
+        } else {
+          var chosenBtn = card.querySelector('.q-opt[data-choice="' + selected + '"]');
+          if (chosenBtn) chosenBtn.classList.add('wrong');
+          fb.className = 'q-feedback show no';
+          fb.textContent = '✕ Not quite (Correct answer: ' + answer + '). ' + explain;
+        }
+      } else {
+        fb.className = 'q-feedback show no';
+        fb.textContent = 'Unanswered (Correct answer: ' + answer + '). ' + explain;
+      }
+    });
+
+    var pct = Math.round((correctCount / cards.length) * 100);
+    var passed = correctCount >= 4;
+    scoreBanner.className = 'score-banner show ' + (passed ? 'pass' : 'fail');
+    scoreBanner.textContent = 'Score: ' + correctCount + '/' + cards.length + ' (' + pct + '%) · Answered: ' + answeredCount + '/' + cards.length + (passed ? ' — Passed (≥ 70%)' : ' — Not yet passed (need 4/6)');
+  });
+
+  resetBtn.addEventListener('click', function () {
+    cards.forEach(function (card) {
+      delete card.dataset.selected;
+      card.querySelectorAll('.q-opt').forEach(function (o) {
+        o.classList.remove('selected', 'correct', 'wrong');
+      });
+      var fb = card.querySelector('.q-feedback');
+      fb.className = 'q-feedback';
+      fb.textContent = '';
+    });
+    scoreBanner.className = 'score-banner';
+    scoreBanner.textContent = '';
+  });
+})();
+</script>
+</body>
+</html>

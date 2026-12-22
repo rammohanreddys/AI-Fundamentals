@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Domain 3 - Claude Code Configuration &amp; Workflows | CCAR-F Certification</title>
+<style>
+:root{--nav:#003b4b;--nav2:#07596a;--accent:#00a9b8;--bg:#eef2f5;--card:#fff;--ink:#24343a;--muted:#607780;--line:#dce5e9;--pale:#eaf6f8;--gold:#f5b544}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.62}
+.sidebar{position:fixed;inset:0 auto 0 0;width:315px;background:var(--nav);color:#d0e0e6;overflow-y:auto;z-index:30;transition:transform .25s}
+.side-header{padding:20px 18px 16px}.brand,.section-title,.overview{font-size:11px;font-weight:700;letter-spacing:.08em;color:#9bb8c2}
+.brand{margin-bottom:10px}.domain-title{font-size:17px;line-height:1.3;font-weight:700;color:#fff;margin-bottom:12px}
+.badges{display:flex;gap:8px;flex-wrap:wrap}.badge{font-size:11px;font-weight:700;border-radius:20px;padding:5px 11px;background:#464bc1;color:#fff}.badge.progress{background:#00a5b2;color:#fff}
+.overview{padding:12px 18px;background:#034657;margin-top:14px}
+.nav-top,.nav-item{display:flex;gap:11px;align-items:center;text-decoration:none;color:#c3d7df;font-size:13px;padding:9px 18px;border-left:3px solid transparent}
+.nav-top{font-weight:700}.nav-item{padding-left:32px;line-height:1.35;min-height:34px}
+.nav-top:hover,.nav-item:hover,.nav-top.active,.nav-item.active{background:var(--nav2);color:#fff;border-left-color:var(--accent)}
+.section{padding-top:17px}.section-title{padding:0 18px;margin-bottom:8px}
+.nav-icon{width:15px;flex:none;text-align:center}
+.content{margin-left:315px;min-height:100vh}.menu-btn{display:none;position:fixed;top:10px;left:10px;z-index:40;background:var(--nav);color:#fff;border:0;border-radius:8px;width:42px;height:42px;font-size:21px}
+.overlay{display:none;position:fixed;inset:0;background:#0007;z-index:20}
+.course-header{background:var(--nav);color:#fff;padding:35px max(4vw,28px) 30px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;color:#a6bec6;margin-bottom:10px}
+.course-header h1{font-size:clamp(25px,3.4vw,37px);line-height:1.2;margin-bottom:14px}
+.page-label{max-width:1050px;margin:auto;padding:20px 18px 0;display:flex;align-items:center;gap:12px;color:#607780;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.page-label span{background:#dbe7ec;color:#0b4a5d;padding:4px 12px;border-radius:20px;white-space:nowrap}
+.page-label em{font-style:normal;font-size:13px;font-weight:600;text-transform:none;letter-spacing:0}
+.page-label:after{content:"";height:1px;background:#cfdde3;flex:1}
+.page{max-width:1050px;margin:auto;padding:14px 18px 28px;scroll-margin-top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 28px;margin-bottom:20px;box-shadow:0 1px 4px #0f172a0b}
+h2{font-size:22px;color:#12485c;line-height:1.3;margin-bottom:8px}
+h3{font-size:17px;color:#15596b;margin:18px 0 9px}
+h4{font-size:14px;color:#15596b;margin:12px 0 6px}
+.subtitle{color:#287b91;font-size:14px;margin-bottom:14px}
+p{margin:8px 0 12px;font-size:14px}ul,ol{padding-left:23px;margin:8px 0 13px;font-size:14px}li{margin:5px 0}
+code{font-family:Consolas,monospace;background:#e7eef2;color:#0c4c67;border-radius:4px;padding:2px 5px;font-size:.9em}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#101e2c;color:#e4edf4;border-radius:9px;padding:17px 19px;margin:12px 0;font:12px/1.65 Consolas,monospace}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:12px 0 16px}
+th{background:#12485c;color:#fff;text-align:left;padding:11px 12px;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:#f7fafb}
+.callout{border-left:4px solid #e4a52d;background:#fff8e6;padding:14px 16px;border-radius:0 8px 8px 0;margin:14px 0;font-size:13px}
+.info{border-left-color:#2785a1;background:#edf7fa}.success{border-left-color:#22a06b;background:#eaf8f1}.warning{border-left-color:#d65d4d;background:#fff0ed}
+.eyebrow-tag{display:inline-block;background:#eaf2f6;color:#15596b;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:700;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{background:#f7fafb;border:1px solid var(--line);border-radius:9px;padding:15px;font-size:13px}
+.tile strong{display:block;color:#12485c;margin-bottom:5px}
+.hero{background:linear-gradient(180deg,#e8f7f8,#fff);text-align:center}
+.hero h2{font-size:28px;color:#0b4558}.hero .subtitle{font-size:15px}
+.task{background:#f7fafb;border:1px solid var(--line);padding:13px;border-radius:8px;text-align:left;font-size:13px}
+.task b{color:#12485c}
+details{border:1px solid var(--line);border-radius:8px;background:#fff;margin:9px 0;overflow:hidden}
+summary{cursor:pointer;list-style:none;padding:13px 15px;font-size:13px;font-weight:700;color:#164e60}
+summary::-webkit-details-marker{display:none}summary:after{content:"▸";float:right;color:#164e60}details[open] summary:after{content:"▾"}
+.detail-body{padding:0 15px 14px;font-size:13px}
+.resources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.resource{border:1px solid var(--line);border-radius:8px;padding:12px;font-size:13px;background:#fff}
+.resource a{color:#126b89;overflow-wrap:anywhere}
+.question{border:1px solid var(--line);border-radius:9px;padding:16px;margin:14px 0;background:#fff}
+.small{font-size:10px;letter-spacing:.08em;font-weight:700;color:#27839a;margin-bottom:7px}
+.stem{background:#f2f8fa;border-left:3px solid #27839a;padding:11px;margin:8px 0 12px;font-size:13px}
+.option{display:block;width:100%;text-align:left;padding:10px 12px;margin:7px 0;border:1px solid #ccd8de;border-radius:7px;background:#fff;cursor:pointer;font-size:13px;color:#24343a}
+.option:hover{background:#f1f8fa}.option.correct{border-color:#23966a;background:#e8f7ef}.option.wrong{border-color:#cf574b;background:#fff0ed}
+.feedback{font-size:12px;font-weight:700;margin-top:8px;min-height:18px}
+.end-note{text-align:center;color:#64767b;padding:24px 16px 40px;font-size:13px}
+@media(max-width:900px){.sidebar{transform:translateX(-100%);width:min(315px,86vw)}body.nav-open .sidebar{transform:none}body.nav-open .overlay{display:block}.content{margin-left:0}.menu-btn{display:block}.course-header{padding-left:65px}}
+@media(max-width:650px){.card{padding:19px 16px}.grid,.resources{grid-template-columns:1fr}.page-label{font-size:10px}.page-label em{font-size:12px}table{font-size:12px}th,td{padding:8px}}
+@media print{.sidebar,.menu-btn,.overlay{display:none!important}.content{margin:0}.page{break-after:page;page-break-after:always}.page-label{display:none}.course-header{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button><div class="overlay" id="overlay"></div>
+<aside class="sidebar" id="sidebar" aria-label="Course navigation">
+ <div class="side-header"><div class="brand">CCAR-F CERTIFICATION</div><div class="domain-title">Domain 3: Claude Code Configuration &amp; Workflows</div><div class="badges"><span class="badge">📖 Deep Reading</span><span class="badge progress">20% · ~12 Qs</span></div></div>
+ <div class="overview">OVERVIEW</div>
+ <a class="nav-top active" href="#overview">▣ <span>Reading Guide</span></a>
+ <div class="section"><div class="section-title">1 - CLAUDE.MD HIERARCHY</div>
+  <a class="nav-item" href="#hierarchy"><span class="nav-icon">▦</span>Memory Hierarchy &amp; Scoping</a><a class="nav-item" href="#imports"><span class="nav-icon">⚙</span>@import &amp; Path Rules</a><a class="nav-item" href="#fresh-clone"><span class="nav-icon">🎯</span>The Fresh Clone Test</a><a class="nav-item" href="#placement"><span class="nav-icon">▱</span>Config Placement Decisions</a><a class="nav-item" href="#resources1"><span class="nav-icon">▤</span>Watch &amp; Read Resources</a>
+ </div>
+ <div class="section"><div class="section-title">2 - COMMANDS, SKILLS &amp; HOOKS</div>
+  <a class="nav-item" href="#surfaces"><span class="nav-icon">▦</span>Four Extension Surfaces</a><a class="nav-item" href="#skill-hook"><span class="nav-icon">⚙</span>SKILL.md &amp; Hook Config</a><a class="nav-item" href="#determinism"><span class="nav-icon">🎯</span>Deterministic vs Probabilistic</a><a class="nav-item" href="#decision-tree"><span class="nav-icon">▱</span>Extension Decision Tree</a><a class="nav-item" href="#resources2"><span class="nav-icon">▤</span>Watch &amp; Read Resources</a>
+ </div>
+ <div class="section"><div class="section-title">3 - PLAN MODE &amp; REFINEMENT</div>
+  <a class="nav-item" href="#plan-mode"><span class="nav-icon">▦</span>Plan vs Direct Execution</a><a class="nav-item" href="#interview"><span class="nav-icon">⚙</span>Interview Pattern &amp; Iteration</a><a class="nav-item" href="#scenarios"><span class="nav-icon">🎯</span>Mode Selection Scenarios</a><a class="nav-item" href="#migration"><span class="nav-icon">▱</span>The 14-File Migration</a><a class="nav-item" href="#resources3"><span class="nav-icon">▤</span>Watch &amp; Read Resources</a>
+ </div>
+ <div class="section"><div class="section-title">4 - CI/CD &amp; BATCH API</div>
+  <a class="nav-item" href="#noninteractive"><span class="nav-icon">▦</span>The -p Flag &amp; Non-Interactive</a><a class="nav-item" href="#pipeline"><span class="nav-icon">⚙</span>Pipeline Integration</a><a class="nav-item" href="#batch"><span class="nav-icon">🎯</span>Batch API Cost Savings</a><a class="nav-item" href="#hanging"><span class="nav-icon">▱</span>The Hanging Pipeline</a><a class="nav-item" href="#resources4"><span class="nav-icon">▤</span>Watch &amp; Read Resources</a>
+ </div>
+ <div class="section"><div class="section-title">ASSESSMENT</div><a class="nav-item" href="#assessment">✓ Reading Comprehension Check</a></div>
+</aside>
+<main class="content">
+<header class="course-header"><div class="eyebrow">CCAR-F CERTIFICATION</div><h1>Domain 3: Claude Code Configuration &amp; Workflows</h1><div class="badges"><span class="badge">📖 Deep Reading</span><span class="badge progress">20% · ~12 Questions</span></div></header>
+
+<div class="page-label"><span>Page 1</span><em>Reading Module Overview</em></div>
+<section class="page" id="overview">
+ <div class="card hero"><div class="badges" style="justify-content:center;margin-bottom:14px"><span class="badge progress">Domain 3 · 20% of Exam · 12 of 60 Questions</span><span class="badge">▣ Deep Reading Companion</span></div><h2>Claude Code Configuration &amp; Workflows</h2><p class="subtitle">Configure Claude Code for development workflows — CLAUDE.md hierarchy, hooks, skills, Plan mode and CI/CD integration</p>
+  <div class="grid">
+   <div class="task"><b>Task 3.1 — CLAUDE.md Hierarchy</b><br>Configure the CLAUDE.md hierarchy across enterprise, project, user, and directory scopes with <code>@import</code> for modular organisation.</div>
+   <div class="task"><b>Task 3.2 — Commands &amp; Skills</b><br>Create custom slash commands in <code>.claude/commands/</code> and Skills with <code>SKILL.md</code> frontmatter for reusable workflows.</div>
+   <div class="task"><b>Task 3.3 — Path-Specific Rules</b><br>Apply path-specific rules using YAML glob patterns (<code>paths: ["**/*.test.ts"]</code>) for conditional convention loading.</div>
+   <div class="task"><b>Task 3.4 — Plan Mode vs Direct Execution</b><br>Select Plan mode for multi-file changes vs Direct execution for scoped fixes, and use the interview pattern for unclear requirements.</div>
+   <div class="task"><b>Task 3.5 — Iterative Refinement</b><br>Use iterative refinement techniques to progressively improve Claude Code output quality.</div>
+   <div class="task"><b>Task 3.6 — CI/CD &amp; Batch API</b><br>Integrate Claude Code into CI/CD with the <code>-p</code> flag, <code>--output-format json</code>, session isolation, and Batch API for 50% cost savings.</div>
+  </div>
+ </div>
+ <div class="card"><h2>Reading Guide</h2><table><thead><tr><th>Task statement</th><th>Concept group</th><th>Exam heat</th></tr></thead><tbody>
+ <tr><td>3.1 — CLAUDE.md Hierarchy &amp; Scoping</td><td>1 — CLAUDE.md Hierarchy</td><td>🔥🔥🔥 High</td></tr><tr><td>3.2 — Custom Commands &amp; Skills</td><td>2 — Commands, Skills &amp; Hooks</td><td>🔥🔥 Medium</td></tr><tr><td>3.3 — Path-Specific Rules</td><td>1 + 2 — Cross-concept</td><td>🔥🔥🔥 High</td></tr><tr><td>3.4 — Plan Mode vs Direct Execution</td><td>3 — Plan Mode &amp; Refinement</td><td>🔥🔥🔥 High</td></tr><tr><td>3.5 — Iterative Refinement</td><td>3 — Plan Mode &amp; Refinement</td><td>🔥🔥 Medium</td></tr><tr><td>3.6 — CI/CD Integration &amp; Batch API</td><td>4 — CI/CD &amp; Batch</td><td>🔥🔥🔥 High</td></tr>
+ </tbody></table><p><strong>Estimated reading time:</strong> 40–55 minutes · With videos: ~90 minutes.</p></div>
+</section>
+
+<div class="page-label"><span>Page 2</span><em>CLAUDE.md Hierarchy, Imports &amp; Path-Specific Rules</em></div>
+<section class="page" id="hierarchy">
+ <div class="card"><h2>Memory Hierarchy &amp; Scoping</h2><p class="subtitle">Task 3.1 — How CLAUDE.md files configure Claude Code at every scope</p><span class="eyebrow-tag">🔥🔥🔥 High exam frequency</span>
+ <p><code>CLAUDE.md</code> is a Markdown file that provides persistent instructions to Claude Code within a specific scope. Think of it as a per-project system prompt — Claude reads it automatically before every interaction. The exam tests a four-level hierarchy where more specific scopes override more general ones.</p>
+ <table><thead><tr><th>Level</th><th>Location</th><th>Scope</th><th>Shared?</th></tr></thead><tbody>
+ <tr><td><b>Enterprise</b></td><td><code>/Library/Application Support/ClaudeCode/CLAUDE.md</code> (macOS)</td><td>All users on machine</td><td>IT-managed</td></tr>
+ <tr><td><b>User</b></td><td><code>~/.claude/CLAUDE.md</code></td><td>All projects for one user</td><td>Personal only</td></tr>
+ <tr><td><b>Project</b></td><td><code>./CLAUDE.md</code> or <code>./.claude/CLAUDE.md</code></td><td>This repo — shared with team</td><td>✓ Via git</td></tr>
+ <tr><td><b>Directory</b></td><td><code>./src/api/CLAUDE.md</code></td><td>Only files within that directory</td><td>✓ Via git</td></tr>
+ </tbody></table>
+ <div class="callout"><b>🔑 Key Rule:</b> All CLAUDE.md files are loaded into context automatically. More specific scopes override general ones — project rules override user preferences; directory rules override project rules.</div>
+ <div class="callout"><b>Architect's Notebook</b><br>The exam's favourite question: “Your team uses different coding conventions for test files vs source files. How do you configure this?” The answer is ALWAYS path-specific rules using YAML glob patterns in <code>.claude/rules/</code> — not separate CLAUDE.md files per directory (which works but isn't the exam's preferred answer).</div>
+ </div>
+ <div class="card" id="imports"><h2>@import &amp; Path-Specific Rules</h2><p class="subtitle">Modular configuration with imports and YAML glob frontmatter</p>
+ <h3>The @import System</h3><p>CLAUDE.md files can import other files using <code>@path/to/file</code> syntax. This enables modular organisation:</p>
+ <pre># Project CLAUDE.md
+See @README for project overview.
+See @docs/coding-standards.md for style rules.
+@~/.claude/my-personal-prefs.md  # Import personal overrides</pre>
+ <p>Both relative and absolute paths work. Importing from the user's home directory (<code>@~/...</code>) lets team members add personal instructions without modifying the committed CLAUDE.md.</p>
+ <h3>Path-Specific Rules with YAML Frontmatter</h3><p>Files in <code>.claude/rules/</code> use YAML frontmatter to scope rules to specific file patterns:</p>
+ <pre># .claude/rules/test-conventions.md
+---
+paths: ["**/*.test.ts", "**/*.spec.ts"]
+---
+- Use React Testing Library, not Enzyme
+- Always test user interactions, not implementation
+- Mock API calls with MSW, never axios-mock
+
+# .claude/rules/api-conventions.md
+---
+paths: ["src/api/**"]
+---
+- Use camelCase for endpoint handlers
+- Always validate request body with Zod
+- Return standardised error objects</pre>
+ <div class="callout info"><b>Exam Tip:</b> Path-specific rules are the exam's tested solution for “different conventions for different file types.” The YAML <code>paths:</code> array uses glob patterns. Unlike <code>.gitignore</code> syntax, files without <code>paths</code> frontmatter apply to ALL files.</div>
+ <div class="grid"><div class="tile" style="background:#fff0ed"><strong>✕ Common approach</strong>Put CLAUDE.md in every subdirectory with different rules for each.</div><div class="tile" style="background:#e8f7ef"><strong>✓ Team approach</strong>Use <code>.claude/rules/</code> files with YAML <code>paths:</code> frontmatter for conditional convention loading.</div></div>
+ </div>
+</section>
+
+<div class="page-label"><span>Page 3</span><em>Fresh Clone Test, Config Placement &amp; Resources</em></div>
+<section class="page" id="fresh-clone">
+ <div class="card"><h2>The Fresh Clone Test</h2><p class="subtitle">The exam scenario that tests configuration placement</p><div class="callout info"><b>Production Scenario — The Team Onboarding Scenario</b><p>A senior developer has Claude Code configured perfectly — coding standards, commit conventions, test rules. A new team member clones the repo and starts using Claude Code. Claude ignores all the conventions. The new developer has to manually configure everything.</p><p><b>Root Cause:</b> The conventions are in <code>~/.claude/CLAUDE.md</code> (user scope) — personal to the senior developer's machine.</p><p><b>Fix:</b> Move team conventions to <code>./CLAUDE.md</code> at the project root (project scope). Commit to git. Now every clone gets the conventions automatically.</p></div>
+ <div class="callout"><b>Fresh Clone Test:</b> If you delete your local config and clone the repo fresh, does Claude Code still follow the team's conventions? If not, the config is in the wrong scope. This is the exam's mental model.</div>
+ </div>
+ <div class="card" id="placement"><h2>Config Placement Decisions</h2><p class="subtitle">Practice placing configuration concerns in the correct file</p>
+ <table><thead><tr><th>Content</th><th>Correct location</th><th>Why</th></tr></thead><tbody>
+ <tr><td>Team coding standards</td><td><code>.claude/CLAUDE.md</code> (project)</td><td>Must be shared via git</td></tr><tr><td>Personal editor preferences</td><td><code>~/.claude/CLAUDE.md</code> (user)</td><td>Personal, not project-specific</td></tr><tr><td>Test file conventions</td><td><code>.claude/rules/</code> with paths glob</td><td>Scoped to specific file types</td></tr><tr><td>Hooks (PreToolUse blocks)</td><td><code>.claude/settings.json</code></td><td>Hooks go in settings, NOT CLAUDE.md</td></tr><tr><td>Reusable workflow</td><td><code>.claude/commands/</code> or Skills</td><td>Triggered on demand, not always-on</td></tr><tr><td>Company security policies</td><td>Enterprise CLAUDE.md</td><td>IT-managed, highest precedence</td></tr>
+ </tbody></table>
+ <div class="callout info"><b>Connect the Dots:</b> Domain 1 link: CLAUDE.md instructions for agentic behaviour (e.g. “always verify before committing”) are probabilistic — followed most of the time. For safety-critical rules like “never DELETE on production,” use hooks in <code>settings.json</code>, not CLAUDE.md.</div>
+ </div>
+ <div class="card" id="resources1"><h2>Watch &amp; Read: CLAUDE.md Hierarchy</h2><h3>Video Resources</h3><div class="resources">
+ <div class="resource"><b>Ep 10: CLAUDE.md Hierarchy &amp; Config Rules</b><br><a href="https://www.youtube.com/results?search_query=Claude+Code+CLAUDE.md+hierarchy+config+rules" target="_blank" rel="noopener">Find video resource ↗</a></div>
+ <div class="resource"><b>Ep 13: Claude Code CI/CD Pipelines</b><br><a href="https://www.youtube.com/results?search_query=Claude+Code+CI%2FCD+pipelines" target="_blank" rel="noopener">Find video resource ↗</a></div>
+ <div class="resource"><b>Ep 12: Plan Mode vs Direct Execution</b><br><a href="https://www.youtube.com/results?search_query=Claude+Code+plan+mode+direct+execution" target="_blank" rel="noopener">Find video resource ↗</a></div>
+ <div class="resource"><b>Exam Questions Solved — Bonus</b><br><a href="https://www.youtube.com/results?search_query=Claude+Code+certification+practice+questions" target="_blank" rel="noopener">Find video resource ↗</a></div></div>
+ <h3>Reading Resources</h3><div class="resources"><div class="resource"><b>Claude Code Memory — Official Docs</b><br><a href="https://docs.anthropic.com/en/docs/claude-code/memory" target="_blank" rel="noopener">Anthropic documentation ↗</a></div><div class="resource"><b>Domain 3 Overview</b><br><a href="https://anthropic.skilljar.com/" target="_blank" rel="noopener">Claude certification learning ↗</a></div><div class="resource"><b>Steering Claude Code</b><br><a href="https://docs.anthropic.com/en/docs/claude-code" target="_blank" rel="noopener">Claude Code documentation ↗</a></div><div class="resource"><b>Hooks Reference — Official Docs</b><br><a href="https://docs.anthropic.com/en/docs/claude-code/hooks" target="_blank" rel="noopener">Hooks reference ↗</a></div></div>
+ </div>
+</section>
+
+<div class="page-label"><span>Page 4</span><em>Commands, Skills, Hooks &amp; Deterministic Enforcement</em></div>
+<section class="page" id="surfaces">
+ <div class="card"><h2>Four Extension Surfaces</h2><p class="subtitle">Task 3.2 — Commands, Skills, Hooks, and Agents</p><span class="eyebrow-tag">🔥🔥 Medium exam frequency</span><p>Claude Code has four extension surfaces beyond CLAUDE.md. The exam tests whether you know when to use each:</p>
+ <table><thead><tr><th>Surface</th><th>Location</th><th>Trigger</th><th>Deterministic?</th></tr></thead><tbody>
+ <tr><td><b>CLAUDE.md</b></td><td><code>./CLAUDE.md</code></td><td>Always loaded</td><td>~70% followed</td></tr><tr><td><b>Commands</b></td><td><code>.claude/commands/</code></td><td>User types <code>/project:name</code></td><td>N/A — user-triggered</td></tr><tr><td><b>Skills</b></td><td><code>.claude/skills/name/SKILL.md</code></td><td>Auto-invoked when description matches</td><td>Probabilistic (Claude decides)</td></tr><tr><td><b>Hooks</b></td><td><code>.claude/settings.json</code></td><td>Lifecycle events (PreToolUse, PostToolUse)</td><td>✓ 100% deterministic</td></tr>
+ </tbody></table>
+ <div class="callout"><b>🔑 Core Distinction:</b> CLAUDE.md and hooks are loaded every time. Commands are user-triggered. Skills are Claude-triggered (probabilistic). Hooks are the only 100% deterministic enforcement mechanism.</div>
+ <div class="callout"><b>Architect's Notebook</b><br>“If something needs to happen every time without fail, do not put it in a prompt — put it in a hook.” This is the exam's micro-drop principle. CLAUDE.md says “please do X.” A hook makes X happen.</div>
+ </div>
+ <div class="card" id="skill-hook"><h2>SKILL.md &amp; Hook Configuration</h2><p class="subtitle">How Skills and Hooks are structured at the file level</p>
+ <h3>SKILL.md Structure</h3><pre># .claude/skills/code-review/SKILL.md
+---
+name: code-review
+description: "Review code for security vulnerabilities and performance issues"
+context: fork
+---
+# Instructions
+1. Read the changed files using Grep and Read
+2. Check for SQL injection, XSS, and auth bypass
+3. Flag performance anti-patterns
+4. Return structured JSON with severity ratings</pre>
+ <p>The <code>context: fork</code> setting runs the skill in an isolated context — its intermediate results don't pollute the main conversation window.</p>
+ <h3>Hook Configuration in settings.json</h3><pre>// .claude/settings.json
+{
+  "hooks": {
+    "PreToolUse": [{
+      "matcher": "Bash",
+      "command": "if echo \\"$TOOL_INPUT\\" | grep -q \\"rm -rf\\"; then exit 2; fi",
+      "timeout": 5000
+    }],
+    "PostToolUse": [{
+      "matcher": "Edit|Write",
+      "command": "npx eslint --fix $FILE_PATH",
+      "timeout": 10000
+    }]
+  }
+}</pre>
+ <div class="callout"><b>Exit Codes:</b> <code>exit 0</code> = allow (proceed). <code>exit 2</code> = block (Claude tries another approach). Any other non-zero exit code = error. The exam tests exit code 2 specifically as the “deterministic block” signal.</div>
+ <h3>Custom Commands</h3><pre># .claude/commands/fix-github-issue.md
+Read issue #$ARGUMENTS from GitHub
+Understand the requirements
+Find relevant files
+Implement the fix
+Write tests
+Create a descriptive commit message
+Push and create a PR</pre>
+ <p>Saved as <code>.claude/commands/fix-github-issue.md</code>, this becomes available as <code>/project:fix-github-issue 1234</code> in Claude Code.</p>
+ </div>
+</section>
+
+<div class="page-label"><span>Page 5</span><em>Deterministic vs Probabilistic, Extension Decision Tree &amp; Resources</em></div>
+<section class="page" id="determinism">
+ <div class="card"><h2>Deterministic vs Probabilistic</h2><p class="subtitle">The exam's overriding philosophy applied to Domain 3</p><h3>The Enforcement Spectrum</h3>
+ <table><thead><tr><th>Mechanism</th><th>Enforcement</th><th>Bypass rate</th><th>Use for</th></tr></thead><tbody>
+ <tr><td>PreToolUse hook (exit 2)</td><td>Deterministic</td><td>0%</td><td>Safety rules, production guards</td></tr><tr><td>PostToolUse hook</td><td>Deterministic feedback</td><td>0% (runs always)</td><td>Auto-formatting, linting</td></tr><tr><td>CLAUDE.md instruction</td><td>Probabilistic</td><td>~30%</td><td>Coding conventions, style preferences</td></tr><tr><td>System prompt instruction</td><td>Probabilistic</td><td>~8–30%</td><td>General behaviour guidance</td></tr>
+ </tbody></table>
+ <div class="callout warning"><b>⚠ Exam Trap:</b> A CLAUDE.md instruction says “never delete production data.” An operator accidentally deletes production data. What's the fix? Wrong: stronger CLAUDE.md wording. Correct: ensure a PreToolUse hook blocks DELETE on production resources with exit code 2.</div>
+ </div>
+ <div class="card" id="decision-tree"><h2>Extension Decision Tree</h2><p class="subtitle">Which extension surface for which need?</p>
+ <h3>10-Second Decision Framework</h3>
+ <details><summary>Must it happen EVERY time, without fail?</summary><div class="detail-body"><b>Use a Hook.</b> Lifecycle enforcement such as blocking a dangerous command or running a required formatter.</div></details>
+ <details><summary>Should Claude always know this about the project?</summary><div class="detail-body"><b>Use CLAUDE.md.</b> Persistent project instructions, conventions, architecture notes, and workflow guidance.</div></details>
+ <details><summary>Is it a reusable workflow triggered by name?</summary><div class="detail-body"><b>Use a Command.</b> Explicit slash command such as <code>/project:fix-github-issue</code>.</div></details>
+ <details><summary>Should Claude auto-detect when to apply it?</summary><div class="detail-body"><b>Use a Skill.</b> Describe the skill clearly so Claude can select it when relevant.</div></details>
+ </div>
+ <div class="card" id="resources2"><h2>Watch &amp; Read: Commands, Skills &amp; Hooks</h2><h3>Video Resources</h3><div class="resources"><div class="resource"><b>Ep 10: CLAUDE.md &amp; Config Rules</b><br><a href="https://www.youtube.com/results?search_query=Claude+Code+CLAUDE.md+config+rules" target="_blank" rel="noopener">Search videos ↗</a></div><div class="resource"><b>Ep 09: Claude Built-in Tools</b><br><a href="https://www.youtube.com/results?search_query=Claude+Code+built+in+tools+skills+commands" target="_blank" rel="noopener">Search videos ↗</a></div></div>
+ <h3>Reading Resources</h3><div class="resources"><div class="resource"><b>Hooks Reference</b><br><a href="https://docs.anthropic.com/en/docs/claude-code/hooks" target="_blank" rel="noopener">PreToolUse, PostToolUse, exit codes ↗</a></div><div class="resource"><b>CCAR-F Study Materials</b><br><a href="https://anthropic.skilljar.com/" target="_blank" rel="noopener">Domain exam preparation ↗</a></div></div></div>
+</section>
+
+<div class="page-label"><span>Page 6</span><em>Plan Mode, Iterative Refinement &amp; Mode Selection</em></div>
+<section class="page" id="plan-mode">
+ <div class="card"><h2>Plan vs Direct Execution</h2><p class="subtitle">Task 3.4 — Choosing the right Claude Code operating mode</p><span class="eyebrow-tag">🔥🔥🔥 High exam frequency</span>
+ <table><thead><tr><th>Mode</th><th>What happens</th><th>When to use</th></tr></thead><tbody>
+ <tr><td><b>Plan Mode</b></td><td>Read-only analysis → structured plan → approval → execution</td><td>Multi-file changes, dependency mapping, architectural decisions</td></tr><tr><td><b>Direct Execution</b></td><td>Claude edits and runs immediately</td><td>Single-file fixes, well-scoped changes, known patterns</td></tr><tr><td><b>Interview Pattern</b></td><td>Claude asks clarifying questions before acting</td><td>Unclear requirements, ambiguous scope</td></tr>
+ </tbody></table>
+ <div class="callout"><b>🔑 The Exam Test:</b> “14 files need migration with cross-file dependencies. A developer uses direct execution and introduces 23 regression bugs. What should they have done?” — Plan mode. Always. Multi-file + dependencies = plan mode.</div>
+ <div class="callout"><b>Architect's Notebook</b><br>Plan mode is activated with <code>Shift+Tab</code> or <code>/plan</code>. It blocks all write tools until you approve the plan. Think of it as “read-only architecture review” — Claude explores the codebase, maps dependencies, proposes changes, and only executes after you say yes. The overhead is ~30 seconds per task, but it prevents the “almost right” debugging trap.</div>
+ </div>
+ <div class="card" id="interview"><h2>Interview Pattern &amp; Iterative Refinement</h2><p class="subtitle">Task 3.5 — Progressive improvement techniques</p>
+ <h3>The Interview Pattern</h3><p>When requirements are unclear, the interview pattern lets Claude ask clarifying questions before making changes. This is distinct from Plan mode (which assumes requirements are clear and plans the implementation).</p>
+ <pre># CLAUDE.md instruction for interview pattern
+When requirements are ambiguous, ask up to 3 clarifying
+questions before proposing a solution. Confirm scope
+before making any file changes.</pre>
+ <h3>Iterative Refinement Workflow</h3><p>The exam-tested workflow for progressive improvement:</p><ol><li><b>Explore</b> — Read the codebase, understand the architecture.</li><li><b>Plan</b> — Use plan mode to map changes and dependencies.</li><li><b>Code</b> — Execute the plan with write tools enabled.</li><li><b>Commit</b> — Review changes, run tests, commit.</li></ol>
+ <p>The <code>#</code> key shortcut lets you add instructions to CLAUDE.md on the fly — “add this pattern I just discovered” or “remember this convention for next time.”</p>
+ </div>
+ <div class="card" id="scenarios"><h2>Mode Selection Scenarios</h2><p class="subtitle">Match each scenario to the correct mode</p>
+ <details><summary>“Fix a typo in the README” → ?</summary><div class="detail-body"><b>Direct Execution.</b> A small, well-scoped, single-file change.</div></details>
+ <details><summary>“Migrate authentication from JWT to OAuth across 14 files” → ?</summary><div class="detail-body"><b>Plan Mode.</b> Multi-file change with cross-file dependencies.</div></details>
+ <details><summary>“Build a new feature — but I'm not sure about the exact requirements” → ?</summary><div class="detail-body"><b>Interview Pattern.</b> Clarify requirements before proposing implementation.</div></details>
+ <details><summary>“Generate boilerplate for 50 similar API endpoints” → ?</summary><div class="detail-body"><b>Direct Execution or a reusable workflow</b> when the pattern is already clear and consistent; the key is that requirements are scoped and known.</div></details>
+ </div>
+ <div class="card" id="migration"><h2>The 14-File Migration</h2><p class="subtitle">Why direct execution caused 23 regressions — and plan mode would have prevented them</p>
+ <div class="callout info"><b>Production Scenario</b><p>A developer migrates authentication from session-based to token-based across 14 files. Using direct execution, Claude modifies files one at a time without considering cross-file dependencies. Result: 23 regression bugs — middleware expects old session format, tests reference removed functions, API handlers import deleted modules.</p><p><b>Plan mode solution:</b> Claude reads all 14 files first, maps the dependency graph (which files import from which), creates an ordered migration plan (update types first, then middleware, then handlers, then tests), and only executes after the developer approves the sequence.</p></div>
+ <div class="callout success"><b>✓ Exam Pattern:</b> Whenever a scenario describes multi-file regressions or “changes that broke other files,” the answer is always plan mode. The exam never expects you to add more tests or use a better model — it expects you to change the mode.</div>
+ </div>
+ <div class="card" id="resources3"><h2>Watch &amp; Read: Plan Mode &amp; Refinement</h2><div class="resources"><div class="resource"><b>Ep 12: Plan Mode vs Direct Execution</b><br><a href="https://www.youtube.com/results?search_query=Claude+Code+plan+mode+direct+execution" target="_blank" rel="noopener">Search videos ↗</a></div><div class="resource"><b>Claude Architect Guide</b><br><a href="https://www.youtube.com/results?search_query=Claude+Code+architect+guide" target="_blank" rel="noopener">Search videos ↗</a></div><div class="resource"><b>Claude Code Best Practices</b><br><a href="https://docs.anthropic.com/en/docs/claude-code" target="_blank" rel="noopener">Official documentation ↗</a></div><div class="resource"><b>Full Mock Exam</b><br><a href="https://anthropic.skilljar.com/" target="_blank" rel="noopener">Certification learning ↗</a></div></div></div>
+</section>
+
+<div class="page-label"><span>Page 7</span><em>CI/CD, Non-Interactive Mode, Batch API &amp; Assessment</em></div>
+<section class="page" id="noninteractive">
+ <div class="card"><h2>The -p Flag &amp; Non-Interactive Mode</h2><p class="subtitle">Task 3.6 — Running Claude Code in automated pipelines</p><span class="eyebrow-tag">🔥🔥🔥 High exam frequency</span>
+ <p>Claude Code runs interactively by default — it waits for terminal input. In a CI/CD pipeline, there is no terminal interaction. Without the correct flag, the pipeline hangs indefinitely.</p>
+ <div class="callout"><b>🔑 The #1 CI/CD Question:</b> The <code>-p</code> (or <code>--print</code>) flag enables non-interactive mode. It tells Claude Code to process the prompt, output the result, and exit — no terminal interaction.</div>
+ <pre># ✕ HANGS — waits for terminal input
+claude "Review this PR for security issues"
+
+# ✓ WORKS — non-interactive, outputs and exits
+claude -p "Review this PR for security issues" --output-format json</pre>
+ <div class="grid"><div class="tile" style="background:#fff0ed"><strong>✕ Common belief</strong>“My CI/CD hangs because the API key is wrong or the model is overloaded.”</div><div class="tile" style="background:#e8f7ef"><strong>✓ Exam reality</strong>The pipeline hangs because <code>-p</code> is missing. Claude Code is waiting for terminal input that will never come.</div></div>
+ </div>
+ <div class="card" id="pipeline"><h2>Pipeline Integration Patterns</h2><p class="subtitle">GitHub Actions, session isolation, and structured output</p>
+ <h3>GitHub Actions Example</h3><pre>name: Claude Code Review
+on: [pull_request]
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Claude Review
+        run: |
+          claude -p "Review the diff in this PR for:
+          - Security vulnerabilities
+          - Performance anti-patterns
+          - Missing error handling
+          Output as JSON with severity ratings." \
+          --output-format json > review.json
+      - name: Post Review Comments
+        run: node scripts/post-review-comments.js review.json</pre>
+ <h3>Session Isolation in CI/CD</h3><p>Each CI/CD run is a fresh, isolated session. Claude Code has no memory of previous runs. To feed prior context (like previous review findings), you must explicitly pass it:</p>
+ <pre># Feed previous findings into a fresh session
+claude -p "Here are last review's findings: $(cat prior-review.json)
+Now review the new diff. Flag only new or unresolved issues." \
+--output-format json > new-review.json</pre>
+ <div class="callout info"><b>Exam Tip:</b> The exam tests session isolation: “On a second CI run, the same issues are flagged again. How do you fix it?” — Feed prior findings into the new run so Claude can report new or unresolved issues.</div>
+ </div>
+ <div class="card" id="batch"><h2>Batch API Cost Savings</h2><p class="subtitle">50% cost reduction for non-time-sensitive processing</p>
+ <p>The Batch API processes requests asynchronously within a 24-hour window at <b>50% reduced cost</b>. The exam tests when to use it:</p>
+ <table><thead><tr><th>Scenario</th><th>Use Batch?</th><th>Why</th></tr></thead><tbody><tr><td>Nightly security scan ($8k/month)</td><td>✓ Yes</td><td>Results reviewed next morning — 24h window is fine</td></tr><tr><td>Real-time code review on PR push</td><td>✕ No</td><td>Developer needs feedback immediately</td></tr><tr><td>Weekly dependency audit</td><td>✓ Yes</td><td>Non-urgent, processed overnight</td></tr><tr><td>Live debugging session</td><td>✕ No</td><td>Interactive, needs instant response</td></tr></tbody></table>
+ <div class="callout"><b>Decision Rule:</b> If the results can wait up to 24 hours, use Batch API for 50% savings. If the developer needs immediate feedback, use the standard API.</div>
+ <div class="callout info"><b>Connect the Dots:</b> Domain 5 link: Batch API is also a cost optimisation strategy studied in Domain 5 (Context Management &amp; Reliability). The same 50% savings concept applies when processing large document sets.</div>
+ </div>
+ <div class="card" id="hanging"><h2>The Hanging Pipeline</h2><p class="subtitle">The most-tested CI/CD debugging scenario</p>
+ <div class="callout info"><b>Production Scenario</b><p>A team adds Claude Code to their GitHub Actions pipeline for automated code review. The first run starts, processes for 2 seconds, then the job shows “Running…” for 10 minutes before timing out. No errors, no output. The API key is valid and the model is available.</p><p><b>Root Cause:</b> Missing <code>-p</code> flag. Claude Code is running in interactive mode, waiting for terminal input from <code>stdin</code> that will never come in a CI/CD environment.</p><p><b>Fix:</b> Add <code>-p</code> to the Claude command: <code>claude -p "Review this PR ..." --output-format json</code>.</p></div>
+ <h3>CI/CD Checklist</h3><table><thead><tr><th>#</th><th>Item</th><th>Purpose</th></tr></thead><tbody><tr><td>1</td><td><code>-p</code> (--print) flag</td><td>Non-interactive mode — prevents hanging</td></tr><tr><td>2</td><td><code>--output-format json</code></td><td>Machine-parseable output for downstream steps</td></tr><tr><td>3</td><td>Session isolation awareness</td><td>No memory between runs — feed prior context</td></tr><tr><td>4</td><td>Batch API for overnight jobs</td><td>50% cost savings for non-urgent processing</td></tr><tr><td>5</td><td>CLAUDE.md in project root</td><td>Coding standards loaded in CI/CD runs too</td></tr></tbody></table>
+ </div>
+ <div class="card" id="resources4"><h2>Watch &amp; Read: CI/CD &amp; Batch API</h2><h3>Video Resources</h3><div class="resources"><div class="resource"><b>Ep 13: Claude Code CI/CD Pipelines</b><br><a href="https://www.youtube.com/results?search_query=Claude+Code+CI%2FCD+pipelines" target="_blank" rel="noopener">Search videos ↗</a></div><div class="resource"><b>CCAR-F Full Course Playlist</b><br><a href="https://www.youtube.com/results?search_query=CCAR-F+full+course+Claude" target="_blank" rel="noopener">Search videos ↗</a></div><div class="resource"><b>How I Passed CCAR-F</b><br><a href="https://www.youtube.com/results?search_query=CCAR-F+exam+experience" target="_blank" rel="noopener">Search videos ↗</a></div><div class="resource"><b>Building with the Claude API</b><br><a href="https://docs.anthropic.com/en/docs/claude-code" target="_blank" rel="noopener">Anthropic documentation ↗</a></div></div>
+ <h3>Reading Resources</h3><div class="resources"><div class="resource"><b>Batch Processing</b><br><a href="https://docs.anthropic.com/en/docs/build-with-claude/batch-processing" target="_blank" rel="noopener">Batch API docs ↗</a></div><div class="resource"><b>Slide Decks — Full Course</b><br><a href="https://github.com/" target="_blank" rel="noopener">Course materials ↗</a></div><div class="resource"><b>Certification Courses</b><br><a href="https://anthropic.skilljar.com/" target="_blank" rel="noopener">Learning portal ↗</a></div><div class="resource"><b>Interactive Practice Exam</b><br><a href="#assessment">Jump to assessment ↗</a></div></div>
+ </div>
+</section>
+
+<div class="page-label"><span>Assessment</span><em>Reading Comprehension Check · 6 Scenario-Based Questions</em></div>
+<section class="page" id="assessment">
+ <div class="card"><h2>Reading Comprehension Check</h2><p class="subtitle">6 scenario-based questions · 70% pass threshold (4/6)</p>
+ <div class="question" data-answer="B"><div class="small">QUESTION 1 OF 6</div><div class="stem">A senior developer has Claude Code configured with coding standards, commit conventions, and test rules. A new team member joins, clones the repo, and starts using Claude Code. Claude ignores all the conventions.</div><p><b>What is the most likely cause?</b></p><button class="option">A. Claude Code needs to be reinstalled on the new machine</button><button class="option">B. The conventions are in ~/.claude/CLAUDE.md instead of the project root</button><button class="option">C. The new developer needs to copy the senior's API key</button><button class="option">D. Claude Code doesn't support team configurations</button><div class="feedback"></div></div>
+ <div class="question" data-answer="B"><div class="small">QUESTION 2 OF 6</div><div class="stem">A CLAUDE.md instruction says “never run DELETE on the production database.” During a complex refactoring, Claude ignores this instruction and issues a DELETE query.</div><p><b>What should the team implement to prevent this with 100% reliability?</b></p><button class="option">A. Write a stronger, capitalised instruction in CLAUDE.md</button><button class="option">B. Add a PreToolUse hook in settings.json with exit code 2</button><button class="option">C. Use a PostToolUse hook to roll back DELETE operations</button><button class="option">D. Add the database to .claudeignore</button><div class="feedback"></div></div>
+ <div class="question" data-answer="B"><div class="small">QUESTION 3 OF 6</div><div class="stem">A developer needs to migrate authentication from session-based to token-based across 14 files with cross-file dependencies. Direct execution introduced 23 regression bugs.</div><p><b>Which mode should they have used?</b></p><button class="option">A. Direct execution with a better CLAUDE.md</button><button class="option">B. Plan mode to map dependencies before changes</button><button class="option">C. Interview pattern to clarify requirements</button><button class="option">D. Batch API for parallel processing</button><div class="feedback"></div></div>
+ <div class="question" data-answer="B"><div class="small">QUESTION 4 OF 6</div><div class="stem">A CI/CD pipeline runs Claude Code for automated code review. The job starts, runs briefly, then hangs indefinitely without output. The API key is valid.</div><p><b>What is the most likely cause and fix?</b></p><button class="option">A. Output format is incompatible with CI; switch to plain text</button><button class="option">B. Missing -p flag — Claude Code is waiting for terminal input</button><button class="option">C. API rate limit was exceeded</button><button class="option">D. CLAUDE.md conflicts with the CI environment</button><div class="feedback"></div></div>
+ <div class="question" data-answer="B"><div class="small">QUESTION 5 OF 6</div><div class="stem">A nightly security scan costs $8,000 per month. Results are reviewed the next morning. The team wants to reduce cost without reducing scan coverage.</div><p><b>What is the most effective cost-reduction approach?</b></p><button class="option">A. Reduce scan frequency to twice per week</button><button class="option">B. Use the Batch API for 50% cost savings</button><button class="option">C. Switch to a smaller, cheaper model</button><button class="option">D. Scan only changed files instead of the full codebase</button><div class="feedback"></div></div>
+ <div class="question" data-answer="B"><div class="small">QUESTION 6 OF 6</div><div class="stem">A project needs different coding conventions for test files vs production source files. Test files should use React Testing Library; production files should follow standard React patterns.</div><p><b>What is the exam-recommended configuration approach?</b></p><button class="option">A. Add exception text to the main CLAUDE.md</button><button class="option">B. Path-specific rules in .claude/rules/ with paths: ["**/*.test.ts"]</button><button class="option">C. Create a separate CLAUDE.md in every test directory</button><button class="option">D. Use a PostToolUse hook to check file types</button><div class="feedback"></div></div>
+ <p id="score" class="feedback" aria-live="polite">Choose an answer for each question to see your result.</p><button id="reset" class="option" style="width:auto;background:#075568;color:white;padding:10px 18px">Reset answers</button>
+ </div>
+ <div class="callout info"><b>Study reminder:</b> Revisit the relevant section for each missed question: project vs user scope, deterministic hooks, Plan mode, non-interactive CI execution, Batch API timing, and path-specific rules.</div>
+</section>
+<div class="end-note">End of Domain 3 — Claude Code Configuration &amp; Workflows</div>
+</main>
+<script>
+(function(){
+ const links=[...document.querySelectorAll('.nav-top,.nav-item')], sidebar=document.getElementById('sidebar');
+ function active(link){links.forEach(x=>x.classList.toggle('active',x===link));}
+ links.forEach(link=>link.addEventListener('click',()=>{active(link);document.body.classList.remove('nav-open')}));
+ document.getElementById('menuBtn').addEventListener('click',()=>document.body.classList.toggle('nav-open'));
+ document.getElementById('overlay').addEventListener('click',()=>document.body.classList.remove('nav-open'));
+ const sections=links.map(link=>({link,el:document.querySelector(link.getAttribute('href'))})).filter(x=>x.el);
+ const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){const found=sections.find(x=>x.el===entry.target);if(found)active(found.link)}})},{rootMargin:'-15% 0px -70% 0px'});
+ sections.forEach(x=>observer.observe(x.el));
+ const questions=[...document.querySelectorAll('.question')], score=document.getElementById('score');
+ function update(){let done=0,correct=0;questions.forEach(q=>{const f=q.querySelector('.feedback');if(f.dataset.answered==='1'){done++;if(f.dataset.correct==='1')correct++}});score.textContent=done===0?'Choose an answer for each question to see your result.':`Score: ${correct}/6 · Answered: ${done}/6`+(done===6?(correct>=4?' — Pass (4/6 or higher).':' — Not yet passed; review and try again.'):'');}
+ questions.forEach(q=>{const buttons=[...q.querySelectorAll('.option')],answer=q.dataset.answer,feedback=q.querySelector('.feedback');buttons.forEach((b,i)=>b.addEventListener('click',()=>{buttons.forEach(x=>x.classList.remove('correct','wrong'));const letter=String.fromCharCode(65+i);if(letter===answer){b.classList.add('correct');feedback.textContent='Correct.';feedback.dataset.correct='1'}else{b.classList.add('wrong');buttons[answer.charCodeAt(0)-65].classList.add('correct');feedback.textContent='Not quite. The correct answer is highlighted.';feedback.dataset.correct='0'}feedback.dataset.answered='1';update()}))});
+ document.getElementById('reset').addEventListener('click',()=>{questions.forEach(q=>{q.querySelectorAll('.option').forEach(b=>b.classList.remove('correct','wrong'));const f=q.querySelector('.feedback');f.textContent='';delete f.dataset.answered;delete f.dataset.correct});update()});
+})();
+</script>
+</body>
+</html>

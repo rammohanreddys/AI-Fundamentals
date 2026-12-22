@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Domain 5: Context Management &amp; Reliability | CCA-F Certification</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;background:#eef2f5;color:#24343a}
+
+/* ---------- Sidebar ---------- */
+.sidebar{position:fixed;top:0;left:0;z-index:30;width:315px;height:100vh;background:#003b4b;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#237083 #003b4b;color:#d0e0e6;transition:transform .25s ease}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-track{background:#003b4b}
+.sidebar::-webkit-scrollbar-thumb{background:#267286;border-radius:5px}
+.side-header{padding:19px 18px 14px;background:#003b4b}
+.brand{color:#a6bec6;font-size:12px;font-weight:bold;letter-spacing:.4px;margin-bottom:9px}
+.domain-title{color:#f1f7fa;font-size:16px;line-height:21px;font-weight:bold;margin-bottom:9px}
+.badges{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.badge{padding:5px 13px;border-radius:20px;font-size:12px;font-weight:bold;white-space:nowrap}
+.badge-progress{background:#00a5b2;color:#e9ffff}
+.overview{margin-top:20px;padding:12px 18px;background:#034657;color:#91abb5;font-size:12px;font-weight:bold;letter-spacing:.8px}
+.nav-top,.nav-item{text-decoration:none;display:flex;align-items:center}
+.nav-top{gap:13px;padding:11px 18px;border-left:3px solid transparent;color:#c3d7df;font-size:13px;font-weight:bold}
+.nav-top.active{background:#07596a;border-left-color:#00a9b8;color:#f1f7fa}
+.section{padding-top:15px}
+.section:last-child{padding-bottom:25px}
+.section-title{padding:0 18px;margin-bottom:10px;color:#91aeb8;font-size:12px;font-weight:bold;letter-spacing:.7px}
+.nav-item{gap:12px;min-height:34px;padding:7px 24px 7px 33px;border-left:3px solid transparent;color:#c3d7df;font-size:13px;line-height:18px;cursor:pointer;transition:background .2s}
+.nav-item:hover,.nav-top:hover{background:#075263;color:#fff}
+.nav-item.active{background:#07596a;border-left-color:#00a9b8;color:#f1f7fa;font-weight:bold}
+.nav-icon{width:14px;min-width:14px;text-align:center;font-size:12px}
+
+/* ---------- Content ---------- */
+.content{margin-left:315px;min-height:100vh}
+.menu-btn{display:none;position:fixed;top:10px;left:10px;z-index:40;border:0;border-radius:8px;background:#003b4b;color:#fff;font-size:20px;line-height:1;width:42px;height:42px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.overlay{display:none;position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45)}
+.course-header{background:#003b4b;color:#fff;padding:34px max(4vw,24px) 30px}
+.course-header .eyebrow{color:#a6bec6;font-size:12px;font-weight:bold;letter-spacing:.8px;margin-bottom:10px}
+.course-header h1{font-size:clamp(24px,3.4vw,36px);line-height:1.2;margin-bottom:14px}
+.page-label{max-width:1050px;margin:0 auto;padding:18px 18px 0;display:flex;align-items:center;gap:12px;color:#5d7780;font-size:12px;font-weight:bold;letter-spacing:.06em;text-transform:uppercase}
+.page-label span{background:#dbe7ec;color:#0b4a5d;padding:4px 12px;border-radius:999px;white-space:nowrap}
+.page-label em{font-style:normal;font-weight:600;text-transform:none;letter-spacing:0;font-size:13px}
+.page-label:after{content:"";flex:1;height:1px;background:#cfdde3}
+.doc-page{border-bottom:1px solid transparent}
+.page-host{display:block}
+.end-note{text-align:center;padding:26px 16px 40px;color:#64767b;font-size:13px}
+
+@media (max-width:900px){
+  .sidebar{transform:translateX(-100%);width:min(315px,86vw)}
+  body.nav-open .sidebar{transform:none}
+  body.nav-open .overlay{display:block}
+  .content{margin-left:0}
+  .menu-btn{display:block}
+  .course-header{padding-left:64px}
+}
+@media print{
+  .sidebar,.menu-btn,.overlay{display:none!important}
+  .content{margin:0}
+  body{background:#fff}
+  .doc-page{break-after:page;page-break-after:always}
+  .page-label{display:none}
+}
+</style>
+</head>
+<body>
+
+<button class="menu-btn" id="menuBtn" aria-label="Open navigation">&#9776;</button>
+<div class="overlay" id="overlay"></div>
+
+<aside class="sidebar" id="sidebar" aria-label="Course navigation">
+  <div class="side-header">
+    <div class="brand">CCA-F CERTIFICATION</div>
+    <div class="domain-title">Domain 5: Context Management &amp; Reliability</div>
+    <div class="badges">
+      <span class="badge badge-progress">15% · ~9 Questions</span>
+    </div>
+  </div>
+  <div class="overview">OVERVIEW</div>
+  <a class="nav-top" href="#" data-host="p1" data-find="Context Management &amp; Reliability"><span>📋</span><span>Learning Outcomes</span></a>
+
+  <div class="section"><div class="section-title">1 · CONTEXT WINDOWS</div>
+    <a class="nav-item" href="#" data-host="p2" data-find="Context Window Management"><span class="nav-icon">📘</span><span>Definition</span></a>
+    <a class="nav-item" href="#" data-host="p2" data-find="Context Management — Mechanics"><span class="nav-icon">⚙️</span><span>Technical</span></a>
+    <a class="nav-item" href="#" data-host="p2" data-find="Context Windows — Exam Patterns"><span class="nav-icon">🎯</span><span>Certification</span></a>
+    <a class="nav-item" href="#" data-host="p2" data-find="Context Window Visualiser"><span class="nav-icon">🔬</span><span>Context Visualiser</span></a>
+    <a class="nav-item" href="#" data-host="p2" data-find="Context Strategy Builder"><span class="nav-icon">🧩</span><span>Apply: Strategy Builder</span></a>
+  </div>
+
+  <div class="section"><div class="section-title">2 · ESCALATION &amp; CACHING</div>
+    <a class="nav-item" href="#" data-host="p3" data-find="Escalation Triggers &amp; Prompt Caching"><span class="nav-icon">📘</span><span>Definition</span></a>
+    <a class="nav-item" href="#" data-host="p3" data-find="Prompt Caching Economics"><span class="nav-icon">⚙️</span><span>Technical</span></a>
+    <a class="nav-item" href="#" data-host="p3" data-find="Escalation &amp; Caching — Exam Patterns"><span class="nav-icon">🎯</span><span>Certification</span></a>
+    <a class="nav-item" href="#" data-host="p3" data-find="Quick-Fire: Escalation Triggers"><span class="nav-icon">🔬</span><span>Quick-Fire Triggers</span></a>
+    <a class="nav-item" href="#" data-host="p3" data-find="Caching Strategy Builder"><span class="nav-icon">🧩</span><span>Apply: Trigger Sorter</span></a>
+  </div>
+
+  <div class="section"><div class="section-title">3 · LOST-IN-MIDDLE &amp; RAG</div>
+    <a class="nav-item" href="#" data-host="p4" data-find="Lost-in-the-Middle &amp; RAG Strategies"><span class="nav-icon">📘</span><span>Definition</span></a>
+    <a class="nav-item" href="#" data-host="p4" data-find="RAG &amp; Context Injection"><span class="nav-icon">⚙️</span><span>Technical</span></a>
+    <a class="nav-item" href="#" data-host="p4" data-find="Lost-in-Middle — Exam Patterns"><span class="nav-icon">🎯</span><span>Certification</span></a>
+    <a class="nav-item" href="#" data-host="p4" data-find="Context Optimiser"><span class="nav-icon">🔬</span><span>Context Optimiser</span></a>
+    <a class="nav-item" href="#" data-host="p4" data-find="Context Optimisation Quiz"><span class="nav-icon">🧩</span><span>Apply: Optimisation Quiz</span></a>
+  </div>
+
+  <div class="section"><div class="section-title">4 · RELIABILITY PATTERNS</div>
+    <a class="nav-item" href="#" data-host="p5" data-find="Reliability Patterns"><span class="nav-icon">📘</span><span>Definition</span></a>
+    <a class="nav-item" href="#" data-host="p5" data-find="Reliability Engineering"><span class="nav-icon">⚙️</span><span>Technical</span></a>
+    <a class="nav-item" href="#" data-host="p5" data-find="Reliability — Exam Patterns"><span class="nav-icon">🎯</span><span>Certification</span></a>
+    <a class="nav-item" href="#" data-host="p5" data-find="Reliability Decision Matrix"><span class="nav-icon">🔬</span><span>Decision Matrix</span></a>
+    <a class="nav-item" href="#" data-host="p5" data-find="Reliability Investigator"><span class="nav-icon">🧩</span><span>Apply: Reliability Investigator</span></a>
+  </div>
+
+  <div class="section"><div class="section-title">FINAL CHECK</div>
+    <a class="nav-item" href="#" data-host="p6" data-find="Assessment"><span class="nav-icon">✅</span><span>Assessment (6 Questions)</span></a>
+  </div>
+</aside>
+
+<div class="content">
+  <header class="course-header">
+    <div class="eyebrow">CCA-F CERTIFICATION</div>
+    <h1>Domain 5: Context Management &amp; Reliability</h1>
+    <div class="badges">
+      <span class="badge badge-progress">15% · ~9 of 60 Questions</span>
+    </div>
+  </header>
+
+  <section class="doc-page" id="page-1"><div class="page-label"><span>Page 1 of 6</span><em>Overview &amp; Learning Outcomes</em></div><div class="page-host" id="p1"></div></section>
+  <section class="doc-page" id="page-2"><div class="page-label"><span>Page 2 of 6</span><em>Section 1 · Context Windows</em></div><div class="page-host" id="p2"></div></section>
+  <section class="doc-page" id="page-3"><div class="page-label"><span>Page 3 of 6</span><em>Section 2 · Escalation &amp; Caching</em></div><div class="page-host" id="p3"></div></section>
+  <section class="doc-page" id="page-4"><div class="page-label"><span>Page 4 of 6</span><em>Section 3 · Lost-in-Middle &amp; RAG</em></div><div class="page-host" id="p4"></div></section>
+  <section class="doc-page" id="page-5"><div class="page-label"><span>Page 5 of 6</span><em>Section 4 · Reliability Patterns</em></div><div class="page-host" id="p5"></div></section>
+  <section class="doc-page" id="page-6"><div class="page-label"><span>Page 6 of 6</span><em>Final Assessment (6 Questions · 70% to Pass)</em></div><div class="page-host" id="p6"></div></section>
+
+  <div class="end-note">End of Domain 5 &mdash; Context Management &amp; Reliability</div>
+</div>
+
+<!-- Shared stylesheet snippet embedded in templates -->
+<template id="tpl-p1"><style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  .pg{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#334155;line-height:1.6;padding:2rem 1.25rem}
+  .container{max-width:940px;margin:0 auto}
+  .hero-card{background:linear-gradient(180deg,#eef7f8 0%,#ffffff 100%);border:1px solid #e2e8f0;border-radius:14px;padding:2.5rem 2.25rem;text-align:center;box-shadow:0 2px 6px rgba(15,23,42,.05)}
+  .pill{display:inline-block;background:#006e7d;color:#fff;font-size:.82rem;font-weight:700;padding:.4rem 1rem;border-radius:999px;margin-bottom:1.1rem}
+  h1{font-size:2rem;font-weight:700;color:#0f172a;margin-bottom:.5rem;letter-spacing:-.01em}
+  .subtitle{color:#007c89;font-size:1rem;font-weight:600;margin-bottom:2rem}
+  .task-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;text-align:left;margin-bottom:1.75rem}
+  .task-item{background:#fff;border:1px solid #d5e0e5;border-radius:10px;padding:1.1rem 1.25rem;font-size:.93rem}
+  .task-item strong{color:#005a68}
+  .begin-wrap{display:flex;justify-content:flex-end}
+  .begin-btn{background:#005a68;color:#fff;border:0;border-radius:8px;padding:.7rem 1.6rem;font-size:.95rem;font-weight:700;cursor:pointer;transition:background .2s}
+  .begin-btn:hover{background:#00444f}
+  @media(max-width:680px){.task-grid{grid-template-columns:1fr}.hero-card{padding:1.75rem 1.25rem}}
+</style><div class="pg"><div class="container">
+  <section class="hero-card">
+    <span class="pill">Domain 5 &middot; 15% of Exam &middot; ~9 of 60 Questions</span>
+    <h1>Context Management &amp; Reliability</h1>
+    <p class="subtitle">Manage context windows, implement escalation strategies, optimise with caching, and build reliable production systems</p>
+    <div class="task-grid">
+      <div class="task-item"><strong>Context Windows</strong> &mdash; Progressive summarisation, <code>/compact</code>, scratchpad files, and crash-recovery manifests</div>
+      <div class="task-item"><strong>Escalation &amp; Caching</strong> &mdash; Reliable vs unreliable escalation triggers, prompt caching economics, and extended thinking</div>
+      <div class="task-item"><strong>Lost-in-Middle</strong> &mdash; Why key findings go at the TOP of context, trim verbose tool outputs with PostToolUse hooks</div>
+      <div class="task-item"><strong>Reliability</strong> &mdash; Batch API timing (overnight OK, pre-merge WRONG), effort parameter, and cost vs reliability trade-offs</div>
+    </div>
+    <div class="begin-wrap">
+      <button class="begin-btn" id="beginBtn" type="button">Begin &rarr;</button>
+    </div>
+  </section>
+</div></div></template>
+
+<template id="tpl-p2"><style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  .pg{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#334155;line-height:1.6;padding:1.75rem 1.25rem}
+  .container{max-width:940px;margin:0 auto}
+  .tag{display:inline-block;padding:.24rem .7rem;border-radius:999px;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.65rem}
+  .tag-def{background:#e0f2fe;color:#0369a1}
+  .tag-tech{background:#e0e7ff;color:#4338ca}
+  .tag-cert{background:#fef3c7;color:#b45309}
+  .tag-sim{background:#fae8ff;color:#a21caf}
+  .tag-apply{background:#dcfce7;color:#15803d}
+  h1{font-size:1.75rem;color:#004457;margin-bottom:.25rem}
+  h2{font-size:1.2rem;color:#005f6e;margin:0 0 .75rem}
+  .sub{color:#00818d;font-size:.95rem;font-weight:600;margin-bottom:1.2rem}
+  .card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1.75rem 2rem;margin-bottom:1.4rem;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+  .def-box{background:#f0f8fc;border-left:4px solid #0284c7;border-radius:0 8px 8px 0;padding:1.1rem 1.35rem;margin-bottom:1.25rem}
+  .def-box h3{color:#005f73;font-size:1rem;margin-bottom:.35rem}
+  .warn-box{background:#fffbeb;border-left:4px solid #f59e0b;border-radius:0 8px 8px 0;padding:1rem 1.25rem;margin-top:1rem;font-size:.93rem}
+  .warn-box strong{color:#b45309}
+  .pattern-box{background:#eff6ff;border-left:4px solid #1d4ed8;border-radius:8px;padding:1rem 1.25rem;margin-bottom:.9rem;font-size:.94rem}
+  .pattern-box strong{color:#1e40af}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#e6f2f5;color:#005f6e;padding:.12rem .35rem;border-radius:4px;font-size:.86em}
+  table{width:100%;border-collapse:collapse;font-size:.92rem;border:1px solid #e2e8f0;border-radius:8px;overflow:hidden}
+  thead{background:#003b4b;color:#fff}
+  th,td{text-align:left;padding:.8rem 1rem;border-bottom:1px solid #e2e8f0}
+  tbody tr:nth-child(even){background:#f8fafc}
+  tbody tr:last-child td{border-bottom:none}
+  pre.term{background:#081621;color:#e2e8f0;border-radius:10px;padding:1.25rem 1.4rem;font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre}
+  .viz-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+  .viz-red{border:2px solid #f87171;background:#fef2f2;border-radius:12px;padding:1.25rem}
+  .viz-green{border:2px solid #34d399;background:#ecfdf5;border-radius:12px;padding:1.25rem}
+  .viz-red h3{color:#dc2626;margin-bottom:.75rem;font-size:1rem}
+  .viz-green h3{color:#059669;margin-bottom:.75rem;font-size:1rem}
+  .quiz-box{border:1px solid #cbd5e1;border-radius:10px;padding:1.1rem 1.25rem;margin-bottom:1rem;background:#fff}
+  .quiz-q{font-weight:700;color:#0f172a;margin-bottom:.75rem;font-size:.95rem}
+  .opt-row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+  .opt-btn{background:#fff;border:1px solid #94a3b8;border-radius:8px;padding:.75rem 1rem;font-size:.9rem;font-weight:600;color:#0f172a;cursor:pointer;text-align:center;transition:all .15s}
+  .opt-btn:hover{background:#f1f5f9;border-color:#005f6e}
+  .opt-btn.correct{background:#dcfce7;border-color:#16a34a;color:#14532d}
+  .opt-btn.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+  .fb{margin-top:.55rem;font-size:.86rem;font-weight:700}
+  @media(max-width:680px){.viz-grid,.opt-row{grid-template-columns:1fr}.card{padding:1.25rem}}
+</style><div class="pg"><div class="container">
+
+  <section class="card">
+    <span class="tag tag-def">Definition</span>
+    <h1>Context Window Management</h1>
+    <p class="sub">Strategies for managing the finite context window in long-running agents</p>
+    <div class="def-box">
+      <h3>Context Window</h3>
+      <p>The fixed-size input buffer that holds all information available to Claude for a single response: system prompt, conversation history, tool results, and any injected context (RAG documents, memory). When it fills up, older content must be compressed or dropped &mdash; the model cannot access information outside the window.</p>
+    </div>
+    <h2>Progressive Summarisation</h2>
+    <p>As conversations grow, compress earlier exchanges while preserving critical values. The danger: summarisation can lose precise quantities, specific error codes, or exact timestamps that are needed later.</p>
+    <div class="warn-box">
+      <strong>What to Preserve:</strong> Exact numbers (dollar amounts, error codes, timestamps), decisions made and their rationale, constraints established, and customer identifiers. What to summarise: conversational back-and-forth, exploratory discussion, rejected approaches.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Claude Code Context Tools</h2>
+    <table>
+      <thead><tr><th>Tool</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><code>/compact</code></td><td>Compress current context &mdash; keeps key facts, drops verbose exchanges. Use when the window fills.</td></tr>
+        <tr><td><code>--resume &lt;n&gt;</code></td><td>Resume a previous session by ID, restoring its context.</td></tr>
+        <tr><td><code>fork_session</code></td><td>Create a branch of the session for exploratory work without affecting the main session.</td></tr>
+        <tr><td><strong>Scratchpad files</strong></td><td>Write intermediate results to disk so they persist outside the context window. Claude Code can read them back when needed.</td></tr>
+        <tr><td><strong>Crash-recovery manifests</strong></td><td>Periodically write a manifest of completed work + remaining plan so work can resume if the session is interrupted.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <span class="tag tag-tech">Technical Deep-Dive</span>
+    <h1>Context Management &mdash; Mechanics</h1>
+    <h2>Where Context Goes</h2>
+    <pre class="term">Context Window Allocation:
+
+┌──────────────────────────────────┐
+│ System Prompt           ~5–15%   │
+│ Conversation History    ~40–60%  │
+│ Tool Results (latest)   ~20–30%  │
+│ RAG/Injected Context    ~10–20%  │
+│ Response Budget         ~10–15%  │
+└──────────────────────────────────┘
+
+The response budget is the space reserved for Claude's output.
+If input fills 95% of the window, the response may be truncated.</pre>
+    <h2 style="margin-top:1.25rem">Extended Thinking</h2>
+    <p>Extended thinking gives Claude a dedicated reasoning space that does NOT consume the response budget. Use for complex multi-step reasoning, mathematical calculations, or architectural decisions where step-by-step logic is needed.</p>
+    <div class="warn-box">
+      <strong>Effort Parameter:</strong> Controls how much compute Claude allocates to reasoning. Higher effort = more thorough reasoning but higher latency and cost. Use high effort for complex decisions, low effort for simple responses.
+    </div>
+  </section>
+
+  <section class="card">
+    <span class="tag tag-cert">Certification Focus</span>
+    <h1>Context Windows &mdash; Exam Patterns</h1>
+    <div class="pattern-box"><strong>#1 &mdash; Progressive Summarisation Risk:</strong> &ldquo;A customer reports the agent forgot the refund amount discussed 20 turns ago&rdquo; &rarr; the summarisation step dropped the exact figure. Fix: preserve precise values (amounts, codes, IDs) during compaction.</div>
+    <div class="pattern-box"><strong>#2 &mdash; /compact vs Scratchpad:</strong> <code>/compact</code> compresses in-memory context. Scratchpad files persist to disk. For multi-hour tasks with crash risk, scratchpad + crash-recovery manifest is more resilient than relying solely on in-memory context.</div>
+    <div class="pattern-box"><strong>#3 &mdash; Response Truncation:</strong> If context fills 95%+ of the window, the response may be cut short. The fix is NOT &ldquo;increase <code>max_tokens</code>&rdquo; (which only increases the response budget, not the window). The fix is to reduce input context &mdash; trim tool outputs, summarise history, or use RAG to inject only relevant passages.</div>
+  </section>
+
+  <section class="card">
+    <span class="tag tag-sim">Live Simulation</span>
+    <h1>Context Window Visualiser</h1>
+    <p class="sub">See how context fills up and when compaction is needed.</p>
+    <div class="viz-grid">
+      <div class="viz-red">
+        <h3>Turn 1&ndash;10: Growing Context</h3>
+        <pre class="term">Turn  1: [███░░░░░░░░░░░░░░░] 15% (system + first Q)
+Turn  3: [█████░░░░░░░░░░░░░] 25% (+ tool results)
+Turn  5: [████████░░░░░░░░░░] 40% (+ more history)
+Turn  8: [███████████░░░░░░░] 55% (conversation grows)
+Turn 10: [██████████████░░░░] 70% (approaching limit)
+
+Key data in context:
+✓ Customer ID: CUS-4482
+✓ Refund amount: $247.50
+✓ Order: ORD-8891
+✓ 3 tool results (verbose)</pre>
+      </div>
+      <div class="viz-green">
+        <h3>After /compact at Turn 10</h3>
+        <pre class="term">After:   [███████░░░░░░░░░░░] 35% (compacted)
+
+Preserved (exact values):
+✓ Customer ID: CUS-4482
+✓ Refund amount: $247.50
+✓ Order: ORD-8891
+✓ Decision: approved for refund
+
+Compressed:
+✓ Conversational back-and-forth → summary
+✓ Verbose tool outputs → key fields only
+✓ Rejected approaches → dropped
+
+Context freed: ~35% capacity recovered</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <span class="tag tag-apply">Apply</span>
+    <h1>Context Strategy Builder</h1>
+    <p class="sub">3 scenarios &mdash; select the correct context management strategy.</p>
+
+    <div class="quiz-box" data-correct="1">
+      <div class="quiz-q">1/3: Agent forgets the customer&rsquo;s refund amount ($247.50) after 25 turns of conversation.</div>
+      <div class="opt-row">
+        <button class="opt-btn" type="button">Increase max_tokens to give more room</button>
+        <button class="opt-btn" type="button">Use progressive summarisation that preserves exact dollar amounts</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+
+    <div class="quiz-box" data-correct="0">
+      <div class="quiz-q">2/3: A multi-hour code refactoring session crashes at 80% completion. All context is lost.</div>
+      <div class="opt-row">
+        <button class="opt-btn" type="button">Write scratchpad files + crash-recovery manifest periodically</button>
+        <button class="opt-btn" type="button">Use /compact more frequently to keep context small</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+
+    <div class="quiz-box" data-correct="1">
+      <div class="quiz-q">3/3: Claude&rsquo;s responses are getting truncated mid-sentence. Context is 95% full with verbose tool results.</div>
+      <div class="opt-row">
+        <button class="opt-btn" type="button">Increase max_tokens</button>
+        <button class="opt-btn" type="button">Trim verbose tool outputs with a PostToolUse hook</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+  </section>
+
+</div></div></template>
+
+<template id="tpl-p3"><style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  .pg{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#334155;line-height:1.6;padding:1.75rem 1.25rem}
+  .container{max-width:940px;margin:0 auto}
+  .tag{display:inline-block;padding:.24rem .7rem;border-radius:999px;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.65rem}
+  .tag-def{background:#e0f2fe;color:#0369a1}
+  .tag-tech{background:#e0e7ff;color:#4338ca}
+  .tag-cert{background:#fef3c7;color:#b45309}
+  .tag-sim{background:#fae8ff;color:#a21caf}
+  .tag-apply{background:#dcfce7;color:#15803d}
+  h1{font-size:1.75rem;color:#004457;margin-bottom:.25rem}
+  h2{font-size:1.2rem;color:#005f6e;margin:0 0 .75rem}
+  .sub{color:#00818d;font-size:.95rem;font-weight:600;margin-bottom:1.2rem}
+  .card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1.75rem 2rem;margin-bottom:1.4rem;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+  .warn-box{background:#fffbeb;border-left:4px solid #f59e0b;border-radius:0 8px 8px 0;padding:1rem 1.25rem;margin-top:1rem;font-size:.93rem}
+  .warn-box strong{color:#b45309}
+  .pattern-box{background:#eff6ff;border-left:4px solid #1d4ed8;border-radius:8px;padding:1rem 1.25rem;margin-bottom:.9rem;font-size:.94rem}
+  .pattern-box strong{color:#1e40af}
+  table{width:100%;border-collapse:collapse;font-size:.92rem;border:1px solid #e2e8f0;border-radius:8px;overflow:hidden}
+  thead{background:#003b4b;color:#fff}
+  th,td{text-align:left;padding:.8rem 1rem;border-bottom:1px solid #e2e8f0}
+  tbody tr:nth-child(even){background:#f8fafc}
+  tbody tr:last-child td{border-bottom:none}
+  .good{color:#059669;font-weight:700}
+  .bad{color:#dc2626;font-weight:700}
+  .quiz-box{border:1px solid #cbd5e1;border-radius:10px;padding:1.1rem 1.25rem;margin-bottom:1rem;background:#fff}
+  .quiz-q{font-weight:700;color:#0f172a;margin-bottom:.75rem;font-size:.95rem}
+  .opt-row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+  .opt-btn{background:#fff;border:1px solid #94a3b8;border-radius:8px;padding:.75rem 1rem;font-size:.9rem;font-weight:600;color:#0f172a;cursor:pointer;text-align:center;transition:all .15s}
+  .opt-btn:hover{background:#f1f5f9;border-color:#005f6e}
+  .opt-btn.correct{background:#dcfce7;border-color:#16a34a;color:#14532d}
+  .opt-btn.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+  .fb{margin-top:.55rem;font-size:.86rem;font-weight:700}
+  @media(max-width:680px){.opt-row{grid-template-columns:1fr}.card{padding:1.25rem}}
+</style><div class="pg"><div class="container">
+
+  <section class="card">
+    <span class="tag tag-def">Definition</span>
+    <h1>Escalation Triggers &amp; Prompt Caching</h1>
+    <p class="sub">Reliable vs unreliable escalation signals, and caching economics</p>
+    <h2>Escalation Trigger Classification</h2>
+    <table>
+      <thead><tr><th>Trigger</th><th>Classification</th><th>Reasoning</th></tr></thead>
+      <tbody>
+        <tr><td>Customer explicitly requests human</td><td class="good">&#10003; Reliable</td><td>Clear, unambiguous signal</td></tr>
+        <tr><td>Policy gap requiring human judgment</td><td class="good">&#10003; Reliable</td><td>Defined business boundary</td></tr>
+        <tr><td>Agent unable to progress after tool calls</td><td class="good">&#10003; Reliable</td><td>Observable, deterministic</td></tr>
+        <tr><td>Sentiment analysis detects frustration</td><td class="bad">&#10007; Unreliable</td><td>Probabilistic &mdash; false positives/negatives</td></tr>
+        <tr><td>Model self-confidence is low</td><td class="bad">&#10007; Unreliable</td><td>Not calibrated for this purpose</td></tr>
+        <tr><td>Classifier flags the request</td><td class="bad">&#10007; Unreliable</td><td>Classifiers produce errors</td></tr>
+      </tbody>
+    </table>
+    <div class="warn-box">
+      <strong>Exam Rule:</strong> Reliable triggers are deterministic and observable. Unreliable triggers are probabilistic. The exam always prefers deterministic triggers.
+    </div>
+  </section>
+
+  <section class="card">
+    <span class="tag tag-tech">Technical Deep-Dive</span>
+    <h1>Prompt Caching Economics</h1>
+    <h2>Caching Mechanics</h2>
+    <table>
+      <thead><tr><th>Aspect</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td><strong>What&rsquo;s cached</strong></td><td>System prompt + static content at the START of the messages array</td></tr>
+        <tr><td><strong>Cache hit cost</strong></td><td>90% cheaper than uncached reads</td></tr>
+        <tr><td><strong>Cache write cost</strong></td><td>25% more expensive than uncached on first write</td></tr>
+        <tr><td><strong>Break-even</strong></td><td>~2&ndash;3 requests using the same cached prefix</td></tr>
+        <tr><td><strong>Eligibility</strong></td><td>Content must be at least 1,024 tokens and at the START of the request</td></tr>
+        <tr><td><strong>TTL</strong></td><td>5 minutes &mdash; cache expires if not reused</td></tr>
+      </tbody>
+    </table>
+    <div class="warn-box">
+      <strong>Placement Rule:</strong> Static content (system prompt, few-shot examples, reference docs) goes FIRST in the messages. Dynamic content (user query, conversation turns) goes LAST. The cache matches from the start &mdash; anything after a cache miss is processed fresh.
+    </div>
+  </section>
+
+  <section class="card">
+    <span class="tag tag-cert">Certification Focus</span>
+    <h1>Escalation &amp; Caching &mdash; Exam Patterns</h1>
+    <div class="pattern-box"><strong>#1 &mdash; Reliable Triggers Only:</strong> When asked &ldquo;which is the MOST reliable escalation trigger,&rdquo; reject sentiment analysis, model confidence, and classifiers. Accept: explicit request, policy gap, inability to progress.</div>
+    <div class="pattern-box"><strong>#2 &mdash; Caching Placement:</strong> Static content FIRST, dynamic content LAST. If the question shows dynamic content before static, the cache is ineffective &mdash; content must be at the START.</div>
+    <div class="pattern-box"><strong>#3 &mdash; Minimum Size:</strong> Content under 1,024 tokens is NOT eligible for caching. The exam may present small prompts with caching as a cost-saving answer &mdash; reject if below the threshold.</div>
+    <div class="pattern-box"><strong>#4 &mdash; Cost Optimisation Is Secondary:</strong> &ldquo;We should use prompt caching to reduce costs&rdquo; is fine. &ldquo;We should use a cheaper model to save money&rdquo; is wrong when reliability is the requirement. Cost optimisation never overrides reliability requirements.</div>
+  </section>
+
+  <section class="card">
+    <span class="tag tag-sim">Live Simulation</span>
+    <h1>Quick-Fire: Escalation Triggers</h1>
+    <p class="sub">5 triggers &mdash; classify each as Reliable or Unreliable.</p>
+
+    <div class="quiz-box" data-correct="0">
+      <div class="quiz-q">1/5: Customer types &ldquo;Let me speak to a human agent right now&rdquo;</div>
+      <div class="opt-row"><button class="opt-btn" type="button">&#10003; Reliable</button><button class="opt-btn" type="button">&#10007; Unreliable</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="quiz-box" data-correct="1">
+      <div class="quiz-q">2/5: Sentiment classifier scores customer frustration at 0.87</div>
+      <div class="opt-row"><button class="opt-btn" type="button">&#10003; Reliable</button><button class="opt-btn" type="button">&#10007; Unreliable</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="quiz-box" data-correct="0">
+      <div class="quiz-q">3/5: Agent has called 3 tools and received errors from all of them</div>
+      <div class="opt-row"><button class="opt-btn" type="button">&#10003; Reliable</button><button class="opt-btn" type="button">&#10007; Unreliable</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="quiz-box" data-correct="1">
+      <div class="quiz-q">4/5: The model&rsquo;s self-reported confidence for its answer is 0.32</div>
+      <div class="opt-row"><button class="opt-btn" type="button">&#10003; Reliable</button><button class="opt-btn" type="button">&#10007; Unreliable</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="quiz-box" data-correct="0">
+      <div class="quiz-q">5/5: The customer&rsquo;s request falls outside all defined business policies</div>
+      <div class="opt-row"><button class="opt-btn" type="button">&#10003; Reliable</button><button class="opt-btn" type="button">&#10007; Unreliable</button></div>
+      <div class="fb"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <span class="tag tag-apply">Apply</span>
+    <h1>Caching Strategy Builder</h1>
+    <p class="sub">3 scenarios &mdash; decide whether prompt caching helps and how to structure it.</p>
+
+    <div class="quiz-box" data-correct="0">
+      <div class="quiz-q">1/3: A 3,000-token system prompt + 500 few-shot examples used across 100 customer conversations/hour. Conversations average 8 turns each.</div>
+      <div class="opt-row">
+        <button class="opt-btn" type="button">Cache &mdash; high reuse rate, well above 1024 token minimum</button>
+        <button class="opt-btn" type="button">Don&rsquo;t cache &mdash; too many conversations to benefit</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="quiz-box" data-correct="1">
+      <div class="quiz-q">2/3: A 200-token system prompt used for a single one-off analysis task.</div>
+      <div class="opt-row">
+        <button class="opt-btn" type="button">Cache &mdash; always good to reduce costs</button>
+        <button class="opt-btn" type="button">Don&rsquo;t cache &mdash; below 1024 token minimum AND single use</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="quiz-box" data-correct="1">
+      <div class="quiz-q">3/3: The system puts the user&rsquo;s message BEFORE the static system prompt in the messages array.</div>
+      <div class="opt-row">
+        <button class="opt-btn" type="button">Cache works fine regardless of order</button>
+        <button class="opt-btn" type="button">Cache is ineffective &mdash; static content must be FIRST</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+  </section>
+
+</div></div></template>
+
+<template id="tpl-p4"><style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  .pg{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#334155;line-height:1.6;padding:1.75rem 1.25rem}
+  .container{max-width:940px;margin:0 auto}
+  .tag{display:inline-block;padding:.24rem .7rem;border-radius:999px;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.65rem}
+  .tag-def{background:#e0f2fe;color:#0369a1}
+  .tag-tech{background:#e0e7ff;color:#4338ca}
+  .tag-cert{background:#fef3c7;color:#b45309}
+  .tag-sim{background:#fae8ff;color:#a21caf}
+  .tag-apply{background:#dcfce7;color:#15803d}
+  h1{font-size:1.75rem;color:#004457;margin-bottom:.25rem}
+  h2{font-size:1.2rem;color:#005f6e;margin:0 0 .65rem}
+  .sub{color:#00818d;font-size:.95rem;font-weight:600;margin-bottom:1.2rem}
+  .card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1.75rem 2rem;margin-bottom:1.4rem;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+  .def-box{background:#f0f8fc;border-left:4px solid #0284c7;border-radius:0 8px 8px 0;padding:1.1rem 1.35rem;margin-bottom:1.25rem}
+  .def-box h3{color:#005f73;font-size:1rem;margin-bottom:.35rem}
+  .warn-box{background:#fffbeb;border-left:4px solid #f59e0b;border-radius:0 8px 8px 0;padding:1rem 1.25rem;margin-bottom:1.25rem;font-size:.93rem}
+  .warn-box strong{color:#b45309}
+  .pattern-box{background:#eff6ff;border-left:4px solid #1d4ed8;border-radius:8px;padding:1rem 1.25rem;margin-bottom:.9rem;font-size:.94rem}
+  .pattern-box strong{color:#1e40af}
+  ul{padding-left:1.35rem;margin-top:.5rem}
+  li{margin-bottom:.45rem;font-size:.94rem}
+  pre.term{background:#081621;color:#e2e8f0;border-radius:10px;padding:1.15rem 1.3rem;font:12.5px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre}
+  .viz-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+  .viz-red{border:2px solid #f87171;background:#fef2f2;border-radius:12px;padding:1.25rem}
+  .viz-green{border:2px solid #34d399;background:#ecfdf5;border-radius:12px;padding:1.25rem}
+  .viz-red h3{color:#dc2626;margin-bottom:.75rem;font-size:1rem}
+  .viz-green h3{color:#059669;margin-bottom:.75rem;font-size:1rem}
+  .quiz-box{border:1px solid #cbd5e1;border-radius:10px;padding:1.1rem 1.25rem;margin-bottom:1rem;background:#fff}
+  .quiz-q{font-weight:700;color:#0f172a;margin-bottom:.75rem;font-size:.95rem}
+  .opt-row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+  .opt-btn{background:#fff;border:1px solid #94a3b8;border-radius:8px;padding:.75rem 1rem;font-size:.9rem;font-weight:600;color:#0f172a;cursor:pointer;text-align:center;transition:all .15s}
+  .opt-btn:hover{background:#f1f5f9;border-color:#005f6e}
+  .opt-btn.correct{background:#dcfce7;border-color:#16a34a;color:#14532d}
+  .opt-btn.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+  .fb{margin-top:.55rem;font-size:.86rem;font-weight:700}
+  @media(max-width:680px){.viz-grid,.opt-row{grid-template-columns:1fr}.card{padding:1.25rem}}
+</style><div class="pg"><div class="container">
+
+  <section class="card">
+    <span class="tag tag-def">Definition</span>
+    <h1>Lost-in-the-Middle &amp; RAG Strategies</h1>
+    <p class="sub">Why key information should go at the TOP, and how to trim verbose tool outputs</p>
+    <div class="def-box">
+      <h3>Lost-in-the-Middle</h3>
+      <p>A well-documented phenomenon where models pay more attention to information at the beginning and end of the context, with reduced attention to content in the middle. For long contexts, critical information placed in the middle may be overlooked or given less weight than information at the start or end.</p>
+    </div>
+    <h2>Placement Strategy</h2>
+    <div class="warn-box">
+      <strong>Key findings and critical data go at the TOP of the context.</strong> Supporting details, examples, and verbose outputs can go in the middle. Final instructions or output format requirements go at the END. This ensures the most important information is in the highest-attention positions.
+    </div>
+    <h2>Trimming Verbose Tool Outputs</h2>
+    <p>Many tools return far more data than the model needs. A database query might return 50 columns when only 5 are relevant. A PostToolUse hook can trim tool results to include only the fields the model needs, reducing context consumption and improving focus.</p>
+  </section>
+
+  <section class="card">
+    <span class="tag tag-tech">Technical Deep-Dive</span>
+    <h1>RAG &amp; Context Injection</h1>
+    <h2>RAG Document Selection</h2>
+    <p>Retrieval-Augmented Generation injects relevant documents into the context window. Key design decisions:</p>
+    <ul>
+      <li><strong>Chunk size</strong> &mdash; Too small loses context, too large wastes window space. Typical: 512&ndash;1024 tokens per chunk.</li>
+      <li><strong>Number of chunks</strong> &mdash; Diminishing returns above 3&ndash;5 relevant chunks. More = more context consumed, not necessarily better answers.</li>
+      <li><strong>Relevance threshold</strong> &mdash; Set a minimum similarity score. Low-relevance chunks consume context without helping.</li>
+      <li><strong>Deduplication</strong> &mdash; Multiple chunks from the same document waste space. Deduplicate by source.</li>
+    </ul>
+    <h2 style="margin-top:1.25rem">Error Propagation in Context</h2>
+    <p>An error from an early tool call that stays in the context window can mislead all subsequent reasoning. If a tool returns incorrect data but the model doesn&rsquo;t know it&rsquo;s wrong, all downstream decisions are based on that error. PostToolUse hooks that validate tool results prevent error propagation.</p>
+  </section>
+
+  <section class="card">
+    <span class="tag tag-cert">Certification Focus</span>
+    <h1>Lost-in-Middle &mdash; Exam Patterns</h1>
+    <div class="pattern-box"><strong>#1 &mdash; Information Placement:</strong> &ldquo;The agent misses a critical finding buried in the middle of a 10,000-token context&rdquo; &rarr; move critical findings to the TOP. Not &ldquo;increase context window&rdquo; or &ldquo;use a better model.&rdquo;</div>
+    <div class="pattern-box"><strong>#2 &mdash; Tool Output Trimming:</strong> &ldquo;Context is 90% full with verbose database results containing 50 columns&rdquo; &rarr; PostToolUse hook to trim to relevant fields. Not &ldquo;increase max_tokens&rdquo; (which doesn&rsquo;t increase the window).</div>
+    <div class="pattern-box"><strong>#3 &mdash; RAG Over-Injection:</strong> Injecting 20 RAG chunks when 3 would suffice wastes context space and dilutes attention. More chunks &ne; better answers.</div>
+  </section>
+
+  <section class="card">
+    <span class="tag tag-sim">Live Simulation</span>
+    <h1>Context Optimiser</h1>
+    <p class="sub">Compare unoptimised vs optimised context layouts.</p>
+    <div class="viz-grid">
+      <div class="viz-red">
+        <h3>&#10007; Unoptimised</h3>
+        <pre class="term">System Prompt (800 tokens)
+RAG Chunk 1 — low relevance (512 tk)
+RAG Chunk 2 — low relevance (512 tk)
+CRITICAL FINDING (buried in middle)
+RAG Chunk 3 — high relevance (512 tk)
+Tool Result — 50 columns (3,000 tk)
+User Query (100 tokens)
+
+Problems:
+• Critical finding in low-attention zone
+• Low-relevance chunks waste 1,024 tokens
+• Tool result is 90% irrelevant data
+• 70% of context wasted</pre>
+      </div>
+      <div class="viz-green">
+        <h3>&#10003; Optimised</h3>
+        <pre class="term">System Prompt (800 tokens)
+CRITICAL FINDING (TOP position)
+RAG Chunk 3 — high relevance (512 tk)
+Tool Result — 5 relevant cols (300 tk)
+User Query (100 tokens)
+
+Improvements:
+• Critical finding in highest attention
+• Only high-relevance RAG chunks
+• Tool output trimmed 90% by hook
+• Context usage: 30% → room for more</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <span class="tag tag-apply">Apply</span>
+    <h1>Context Optimisation Quiz</h1>
+    <p class="sub">3 problems &mdash; pick the right fix.</p>
+
+    <div class="quiz-box" data-correct="0">
+      <div class="quiz-q">1/3: Agent ignores a critical security finding that was injected at position 4,000 of a 5,000-token context.</div>
+      <div class="opt-row">
+        <button class="opt-btn" type="button">Move the finding to the TOP of the context</button>
+        <button class="opt-btn" type="button">Add &ldquo;pay attention to all findings&rdquo; in the prompt</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="quiz-box" data-correct="1">
+      <div class="quiz-q">2/3: A database tool returns 50 columns per row but Claude only needs 5. Context fills up quickly.</div>
+      <div class="opt-row">
+        <button class="opt-btn" type="button">Increase the context window size</button>
+        <button class="opt-btn" type="button">PostToolUse hook to trim to the 5 needed columns</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+    <div class="quiz-box" data-correct="0">
+      <div class="quiz-q">3/3: RAG system injects 15 chunks. Analysis shows only chunks 2, 7, and 11 are actually relevant.</div>
+      <div class="opt-row">
+        <button class="opt-btn" type="button">Set a relevance threshold to inject only top-3 chunks</button>
+        <button class="opt-btn" type="button">Keep all 15 for maximum coverage</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+  </section>
+
+</div></div></template>
+
+<template id="tpl-p5"><style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  .pg{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#334155;line-height:1.6;padding:1.75rem 1.25rem}
+  .container{max-width:940px;margin:0 auto}
+  .tag{display:inline-block;padding:.24rem .7rem;border-radius:999px;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.65rem}
+  .tag-def{background:#e0f2fe;color:#0369a1}
+  .tag-tech{background:#e0e7ff;color:#4338ca}
+  .tag-cert{background:#fef3c7;color:#b45309}
+  .tag-sim{background:#fae8ff;color:#a21caf}
+  .tag-apply{background:#dcfce7;color:#15803d}
+  h1{font-size:1.75rem;color:#004457;margin-bottom:.25rem}
+  h2{font-size:1.2rem;color:#005f6e;margin:0 0 .75rem}
+  .sub{color:#00818d;font-size:.95rem;font-weight:600;margin-bottom:1.2rem}
+  .card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1.75rem 2rem;margin-bottom:1.4rem;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+  .trap-box{background:#fef2f2;border-left:4px solid #dc2626;border-radius:0 8px 8px 0;padding:1rem 1.25rem;margin-top:1rem;font-size:.93rem}
+  .trap-box strong{color:#b91c1c}
+  .warn-box{background:#fffbeb;border-left:4px solid #f59e0b;border-radius:0 8px 8px 0;padding:1rem 1.25rem;margin-top:1rem;font-size:.93rem}
+  .warn-box strong{color:#b45309}
+  .pattern-box{background:#eff6ff;border-left:4px solid #1d4ed8;border-radius:8px;padding:1rem 1.25rem;margin-bottom:.9rem;font-size:.94rem}
+  .pattern-box strong{color:#1e40af}
+  table{width:100%;border-collapse:collapse;font-size:.92rem;border:1px solid #e2e8f0;border-radius:8px;overflow:hidden}
+  thead{background:#003b4b;color:#fff}
+  th,td{text-align:left;padding:.8rem 1rem;border-bottom:1px solid #e2e8f0}
+  tbody tr:nth-child(even){background:#f8fafc}
+  tbody tr:last-child td{border-bottom:none}
+  .good{color:#059669;font-weight:700}
+  .bad{color:#dc2626;font-weight:700}
+  .quiz-box{border:1px solid #cbd5e1;border-radius:10px;padding:1.1rem 1.25rem;margin-bottom:1rem;background:#fff}
+  .quiz-q{font-weight:700;color:#0f172a;margin-bottom:.75rem;font-size:.95rem}
+  .opt-row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+  .opt-btn{background:#fff;border:1px solid #94a3b8;border-radius:8px;padding:.75rem 1rem;font-size:.9rem;font-weight:600;color:#0f172a;cursor:pointer;text-align:center;transition:all .15s}
+  .opt-btn:hover{background:#f1f5f9;border-color:#005f6e}
+  .opt-btn.correct{background:#dcfce7;border-color:#16a34a;color:#14532d}
+  .opt-btn.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+  .fb{margin-top:.55rem;font-size:.86rem;font-weight:700}
+  .radio-opt{display:flex;align-items:center;gap:.65rem;border:1px solid #cbd5e1;border-radius:8px;padding:.8rem 1rem;margin-bottom:.65rem;cursor:pointer;font-size:.93rem}
+  .radio-opt:hover{background:#f8fafc}
+  .check-btn{background:#005a68;color:#fff;border:0;border-radius:8px;padding:.65rem 1.4rem;font-size:.92rem;font-weight:700;cursor:pointer;margin-top:.4rem}
+  @media(max-width:680px){.opt-row{grid-template-columns:1fr}.card{padding:1.25rem}}
+</style><div class="pg"><div class="container">
+
+  <section class="card">
+    <span class="tag tag-def">Definition</span>
+    <h1>Reliability Patterns</h1>
+    <p class="sub">Batch API timing, effort parameter, and cost-reliability trade-offs</p>
+    <h2>Batch API &mdash; Timing Is Everything</h2>
+    <table>
+      <thead><tr><th>Use Case</th><th>Right Choice</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Nightly security scan</td><td class="good">&#10003; Batch API</td><td>24hr window fits overnight. 50% savings.</td></tr>
+        <tr><td>Pre-merge CI check</td><td class="bad">&#10007; NOT Batch</td><td>Blocking pipeline can&rsquo;t wait 24hrs. Use real-time.</td></tr>
+        <tr><td>Monthly compliance audit</td><td class="good">&#10003; Batch API</td><td>Bulk processing, non-blocking. 50% savings.</td></tr>
+        <tr><td>Interactive code review</td><td class="bad">&#10007; NOT Batch</td><td>Developer waiting for response. Use real-time.</td></tr>
+      </tbody>
+    </table>
+    <div class="trap-box">
+      <strong>The #1 Batch API Trap:</strong> Batch API for pre-merge checks is ALWAYS wrong on the exam. It can take up to 24 hours &mdash; blocking a merge pipeline for a day is unacceptable.
+    </div>
+  </section>
+
+  <section class="card">
+    <span class="tag tag-tech">Technical Deep-Dive</span>
+    <h1>Reliability Engineering</h1>
+    <h2>Effort Parameter</h2>
+    <p>Controls how much reasoning compute Claude allocates. Higher effort = more thorough but slower and costlier.</p>
+    <table style="margin-top:.75rem">
+      <thead><tr><th>Effort</th><th>When to Use</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Low</strong></td><td>Simple formatting, trivial questions, high-volume batch where speed matters</td></tr>
+        <tr><td><strong>Medium</strong></td><td>Standard tasks &mdash; code review, summarisation, extraction</td></tr>
+        <tr><td><strong>High</strong></td><td>Complex architectural decisions, mathematical proofs, safety-critical analysis</td></tr>
+      </tbody>
+    </table>
+    <h2 style="margin-top:1.25rem">Cost vs Reliability Trade-offs</h2>
+    <div class="warn-box">
+      <strong>Exam Rule:</strong> Cost optimisation is ALWAYS secondary to reliability requirements. &ldquo;We should use a cheaper model to save money&rdquo; is wrong when the task requires deterministic enforcement. Prompt caching (cost reduction without reliability trade-off) is preferred over model downgrades or batch-switching when reliability is at stake.
+    </div>
+  </section>
+
+  <section class="card">
+    <span class="tag tag-cert">Certification Focus</span>
+    <h1>Reliability &mdash; Exam Patterns</h1>
+    <div class="pattern-box"><strong>#1 &mdash; Batch API Timing:</strong> &ldquo;Overnight bulk processing&rdquo; &rarr; Batch. &ldquo;Pre-merge blocking check&rdquo; &rarr; Real-time. ALWAYS match the processing window to the use case urgency.</div>
+    <div class="pattern-box"><strong>#2 &mdash; custom_id:</strong> Use Batch API&rsquo;s <code>custom_id</code> field to correlate requests with responses. Without it, matching results to inputs requires fragile content parsing.</div>
+    <div class="pattern-box"><strong>#3 &mdash; Cost NEVER Overrides Reliability:</strong> If a financial operation requires deterministic enforcement, you cannot switch to a cheaper model or Batch API to save money. Use prompt caching for cost savings that don&rsquo;t compromise reliability.</div>
+    <div class="pattern-box"><strong>#4 &mdash; Extended Thinking for Complex Decisions:</strong> When the scenario involves multi-step reasoning, architectural trade-offs, or safety-critical analysis, extended thinking is the correct answer &mdash; not &ldquo;add more examples&rdquo; or &ldquo;use a larger prompt.&rdquo;</div>
+  </section>
+
+  <section class="card">
+    <span class="tag tag-sim">Live Simulation</span>
+    <h1>Reliability Decision Matrix</h1>
+    <p class="sub">4 production scenarios &mdash; select the right approach.</p>
+
+    <div class="quiz-box" data-correct="0">
+      <div class="quiz-q">1/4: Processing 10,000 customer invoices. Results needed by 9 AM tomorrow.</div>
+      <div class="opt-row"><button class="opt-btn" type="button">Batch API</button><button class="opt-btn" type="button">Real-time API</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="quiz-box" data-correct="1">
+      <div class="quiz-q">2/4: PR review that must pass before code can merge to main branch.</div>
+      <div class="opt-row"><button class="opt-btn" type="button">Batch API</button><button class="opt-btn" type="button">Real-time API with -p flag</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="quiz-box" data-correct="1">
+      <div class="quiz-q">3/4: CTO wants to reduce API costs for a compliance system that requires 100% enforcement.</div>
+      <div class="opt-row"><button class="opt-btn" type="button">Switch to cheaper model</button><button class="opt-btn" type="button">Implement prompt caching for cost reduction without reliability trade-off</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="quiz-box" data-correct="0">
+      <div class="quiz-q">4/4: Agent must decide the correct database migration strategy for a complex multi-service architecture.</div>
+      <div class="opt-row"><button class="opt-btn" type="button">Extended thinking with high effort parameter</button><button class="opt-btn" type="button">Add more few-shot examples to the prompt</button></div>
+      <div class="fb"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <span class="tag tag-apply">Apply</span>
+    <h1>Reliability Investigator</h1>
+    <p class="sub">Diagnose production reliability failures.</p>
+    <div class="warn-box" style="margin-bottom:1.1rem">
+      <strong>Case: The Overnight Surprise</strong><br>
+      A team switches their pre-merge CI code review from real-time API to Batch API to save 50% on costs. The next morning, developers discover they can&rsquo;t merge any PRs &mdash; all reviews are still pending 14 hours later. The Batch API is working correctly, processing within its 24-hour window.
+    </div>
+    <div id="invCase">
+      <label class="radio-opt"><input type="radio" name="inv" value="A"> A) The Batch API is broken &mdash; escalate to Anthropic support</label>
+      <label class="radio-opt"><input type="radio" name="inv" value="B"> B) Batch API is wrong for blocking CI checks &mdash; switch back to real-time API and use caching for cost savings</label>
+      <label class="radio-opt"><input type="radio" name="inv" value="C"> C) Increase Batch API priority to reduce processing time</label>
+      <button class="check-btn" id="invCheck" type="button">Check</button>
+      <div class="fb" id="invFb"></div>
+    </div>
+  </section>
+
+</div></div></template>
+
+<template id="tpl-p6"><style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  .pg{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#334155;line-height:1.6;padding:1.75rem 1.25rem}
+  .container{max-width:940px;margin:0 auto}
+  .tag{display:inline-block;padding:.24rem .7rem;border-radius:999px;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.65rem;background:#fee2e2;color:#b91c1c}
+  h1{font-size:1.8rem;color:#004457;margin-bottom:.25rem}
+  .sub{color:#00818d;font-size:.95rem;font-weight:600;margin-bottom:1.25rem}
+  .q-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1.5rem 1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+  .q-meta{font-size:.72rem;font-weight:700;letter-spacing:.06em;color:#0284c7;text-transform:uppercase;margin-bottom:.6rem}
+  .stem{background:#f1f6f8;border-left:3px solid #0284c7;border-radius:0 6px 6px 0;padding:.85rem 1rem;margin-bottom:.9rem;font-size:.93rem}
+  .q-text{font-weight:700;color:#0f172a;margin-bottom:.75rem;font-size:.96rem}
+  .a-opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:.75rem 1rem;margin-bottom:.55rem;font:inherit;font-size:.92rem;color:#1e293b;cursor:pointer;transition:all .15s}
+  .a-opt:hover{background:#f0f9ff;border-color:#0284c7}
+  .a-opt.selected{background:#e0f2fe;border-color:#0284c7;font-weight:600}
+  .a-opt.correct{background:#dcfce7;border-color:#16a34a;color:#14532d;font-weight:600}
+  .a-opt.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+  .fb{margin-top:.5rem;font-size:.88rem;font-weight:700}
+  .submit-wrap{text-align:center;margin:1.75rem 0 .75rem}
+  .submit-btn{background:#059669;color:#fff;border:0;border-radius:8px;padding:.85rem 2rem;font-size:1rem;font-weight:700;cursor:pointer}
+  .submit-btn:hover{background:#047857}
+  #assessScore{text-align:center;font-weight:700;font-size:1.05rem;margin-top:.75rem;color:#0f172a}
+</style><div class="pg"><div class="container">
+  <span class="tag">Assessment</span>
+  <h1>Assessment</h1>
+  <p class="sub">6 questions &middot; 70% to pass</p>
+
+  <div class="q-card" data-answer="1">
+    <div class="q-meta">Q1 &middot; Progressive Summarisation</div>
+    <div class="stem">A support agent forgets the customer&rsquo;s refund amount ($247.50) after 25 turns of conversation. The context window is 85% full. The summarisation step compressed earlier turns but dropped the specific dollar amount.</div>
+    <div class="q-text">What should be preserved during summarisation?</div>
+    <button class="a-opt" type="button">A) Only the most recent 5 turns of conversation</button>
+    <button class="a-opt" type="button">B) Exact values: dollar amounts, customer IDs, error codes, and decisions made</button>
+    <button class="a-opt" type="button">C) The full conversation transcript without any summarisation</button>
+    <button class="a-opt" type="button">D) Only the system prompt and latest user message</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="q-card" data-answer="1">
+    <div class="q-meta">Q2 &middot; Escalation Triggers</div>
+    <div class="stem">A customer support system has four escalation triggers: (A) sentiment classifier at frustration &gt; 0.8, (B) customer says &ldquo;let me talk to a human,&rdquo; (C) model confidence &lt; 0.4, (D) agent fails to progress after 3 tool calls.</div>
+    <div class="q-text">Which triggers are reliable?</div>
+    <button class="a-opt" type="button">A) A and C &mdash; quantitative thresholds are reliable</button>
+    <button class="a-opt" type="button">B) B and D &mdash; explicit request and observable inability are deterministic</button>
+    <button class="a-opt" type="button">C) All four &mdash; any escalation trigger is better than none</button>
+    <button class="a-opt" type="button">D) Only B &mdash; the customer&rsquo;s explicit request is the only reliable signal</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="q-card" data-answer="1">
+    <div class="q-meta">Q3 &middot; Lost-in-Middle</div>
+    <div class="stem">A security review agent misses a critical SQL injection finding. Investigation shows the finding was injected at position 4,500 of a 6,000-token context, surrounded by low-relevance RAG chunks.</div>
+    <div class="q-text">What is the correct fix?</div>
+    <button class="a-opt" type="button">A) Use a model with a larger context window</button>
+    <button class="a-opt" type="button">B) Move critical findings to the TOP of context and remove low-relevance chunks</button>
+    <button class="a-opt" type="button">C) Add &ldquo;pay special attention to security findings&rdquo; to the prompt</button>
+    <button class="a-opt" type="button">D) Increase the effort parameter for deeper analysis</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="q-card" data-answer="1">
+    <div class="q-meta">Q4 &middot; Batch API Timing</div>
+    <div class="stem">A team wants to reduce costs on their CI pipeline. They switch the pre-merge code review from real-time API to Batch API (50% savings). The next day, developers can&rsquo;t merge &mdash; reviews are pending 14 hours later.</div>
+    <div class="q-text">What went wrong?</div>
+    <button class="a-opt" type="button">A) The Batch API is malfunctioning &mdash; it should process faster</button>
+    <button class="a-opt" type="button">B) Batch API has up to 24hr processing window &mdash; it&rsquo;s wrong for blocking CI checks that need immediate results</button>
+    <button class="a-opt" type="button">C) The team should increase the batch priority level</button>
+    <button class="a-opt" type="button">D) The reviews need to be broken into smaller batches</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="q-card" data-answer="1">
+    <div class="q-meta">Q5 &middot; Prompt Caching</div>
+    <div class="stem">A chatbot has a 3,500-token system prompt with few-shot examples. It handles 200 conversations per hour. Currently, the system places the user&rsquo;s message FIRST, then the system prompt.</div>
+    <div class="q-text">How should caching be configured?</div>
+    <button class="a-opt" type="button">A) Enable caching &mdash; order doesn&rsquo;t matter</button>
+    <button class="a-opt" type="button">B) Restructure: static system prompt FIRST, dynamic user message LAST &mdash; then enable caching</button>
+    <button class="a-opt" type="button">C) Don&rsquo;t cache &mdash; 200 conversations is too many</button>
+    <button class="a-opt" type="button">D) Cache only the few-shot examples, not the system prompt</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="q-card" data-answer="1">
+    <div class="q-meta">Q6 &middot; Cost vs Reliability</div>
+    <div class="stem">A fintech compliance system requires 100% enforcement of anti-money laundering (AML) checks. The CTO wants to cut API costs by 40%. Options: (A) switch to a cheaper model, (B) implement prompt caching, (C) use Batch API, (D) reduce the number of checks.</div>
+    <div class="q-text">Which approach reduces costs without compromising reliability?</div>
+    <button class="a-opt" type="button">A) Switch to a cheaper model &mdash; it can still follow instructions</button>
+    <button class="a-opt" type="button">B) Implement prompt caching &mdash; reduces cost without any reliability trade-off</button>
+    <button class="a-opt" type="button">C) Use Batch API for all AML checks</button>
+    <button class="a-opt" type="button">D) Reduce AML check frequency from every transaction to sampling</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="submit-wrap">
+    <button class="submit-btn" id="submitAssess" type="button">Submit Assessment</button>
+  </div>
+  <div id="assessScore" aria-live="polite"></div>
+</div></div></template>
+
+<script>
+(function () {
+  // 1. Mount each page into its own shadow root
+  document.querySelectorAll('.page-host').forEach(function (host) {
+    var tpl = document.getElementById('tpl-' + host.id);
+    if (!tpl) return;
+    host.attachShadow({ mode: 'open' }).appendChild(tpl.content.cloneNode(true));
+  });
+
+  // 2. Navigation helpers
+  function norm(s) { return s.replace(/\s+/g, ' ').trim().toLowerCase(); }
+  function resolve(link) {
+    var host = document.getElementById(link.dataset.host);
+    var find = link.dataset.find;
+    if (!host) return null;
+    if (!find) return host;
+    var root = host.shadowRoot, needle = norm(find);
+    var els = root.querySelectorAll('h1,h2,h3,h4');
+    for (var i = 0; i < els.length; i++) {
+      if (norm(els[i].textContent).indexOf(needle) !== -1) return els[i];
+    }
+    return host;
+  }
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-top, .nav-item'));
+  var sidebar = document.getElementById('sidebar');
+
+  function setActive(link) {
+    links.forEach(function (l) { l.classList.toggle('active', l === link); });
+    var top = link.offsetTop, bottom = top + link.offsetHeight;
+    if (top < sidebar.scrollTop + 60) sidebar.scrollTop = Math.max(0, top - 120);
+    else if (bottom > sidebar.scrollTop + sidebar.clientHeight - 20) sidebar.scrollTop = bottom - sidebar.clientHeight + 80;
+  }
+  function closeNav() { document.body.classList.remove('nav-open'); }
+
+  links.forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      var el = resolve(link);
+      if (el) { el.style.scrollMarginTop = '16px'; el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      setActive(link);
+      closeNav();
+    });
+  });
+
+  // "Begin ->" button on Page 1
+  var p1 = document.getElementById('p1');
+  if (p1 && p1.shadowRoot) {
+    var beginBtn = p1.shadowRoot.getElementById('beginBtn');
+    if (beginBtn) beginBtn.addEventListener('click', function () {
+      document.getElementById('page-2').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+  // 3. Mobile menu
+  document.getElementById('menuBtn').addEventListener('click', function () { document.body.classList.toggle('nav-open'); });
+  document.getElementById('overlay').addEventListener('click', closeNav);
+
+  // 4. Scroll-spy
+  var targets = links.map(function (l) { return { link: l, el: resolve(l) }; }), ticking = false;
+  function spy() {
+    ticking = false;
+    var best = null, bestTop = -Infinity;
+    targets.forEach(function (t) {
+      if (!t.el) return;
+      var top = t.el.getBoundingClientRect().top;
+      if (top <= 140 && top > bestTop) { best = t.link; bestTop = top; }
+    });
+    setActive(best || links[0]);
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
+  spy();
+
+  // 5. Wire all interactive 2-option quiz boxes (p2, p3, p4, p5)
+  ['p2','p3','p4','p5'].forEach(function (id) {
+    var host = document.getElementById(id);
+    if (!host || !host.shadowRoot) return;
+    host.shadowRoot.querySelectorAll('.quiz-box').forEach(function (box) {
+      var correct = parseInt(box.dataset.correct, 10);
+      var btns = box.querySelectorAll('.opt-btn');
+      var fb = box.querySelector('.fb');
+      btns.forEach(function (btn, idx) {
+        btn.addEventListener('click', function () {
+          btns.forEach(function (b) { b.classList.remove('correct','wrong'); });
+          if (idx === correct) {
+            btn.classList.add('correct');
+            fb.textContent = '✓ Correct!';
+            fb.style.color = '#15803d';
+          } else {
+            btn.classList.add('wrong');
+            btns[correct].classList.add('correct');
+            fb.textContent = '✗ Not quite — see the highlighted answer.';
+            fb.style.color = '#b91c1c';
+          }
+        });
+      });
+    });
+  });
+
+  // 6. Wire Reliability Investigator radio case (p5)
+  var p5 = document.getElementById('p5');
+  if (p5 && p5.shadowRoot) {
+    var invCheck = p5.shadowRoot.getElementById('invCheck');
+    var invFb = p5.shadowRoot.getElementById('invFb');
+    if (invCheck) invCheck.addEventListener('click', function () {
+      var picked = p5.shadowRoot.querySelector('input[name="inv"]:checked');
+      if (!picked) { invFb.textContent = 'Please select an option first.'; invFb.style.color = '#b45309'; return; }
+      if (picked.value === 'B') {
+        invFb.textContent = '✓ Correct! Batch API takes up to 24 hours and is never suited for blocking pre-merge CI checks. Use real-time API + prompt caching.';
+        invFb.style.color = '#15803d';
+      } else {
+        invFb.textContent = '✗ Not quite. The Batch API is working as designed (24hr window). Option B is the correct architectural fix.';
+        invFb.style.color = '#b91c1c';
+      }
+    });
+  }
+
+  // 7. Wire Final 6-Question Assessment (p6)
+  var p6 = document.getElementById('p6');
+  if (p6 && p6.shadowRoot) {
+    var root = p6.shadowRoot;
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.q-card'));
+    cards.forEach(function (card) {
+      var opts = card.querySelectorAll('.a-opt');
+      opts.forEach(function (opt, idx) {
+        opt.addEventListener('click', function () {
+          opts.forEach(function (o) { o.classList.remove('selected','correct','wrong'); });
+          opt.classList.add('selected');
+          card.dataset.picked = String(idx);
+          card.querySelector('.fb').textContent = '';
+        });
+      });
+    });
+    root.getElementById('submitAssess').addEventListener('click', function () {
+      var score = 0;
+      cards.forEach(function (card) {
+        var ans = parseInt(card.dataset.answer, 10);
+        var picked = card.dataset.picked !== undefined ? parseInt(card.dataset.picked, 10) : -1;
+        var opts = card.querySelectorAll('.a-opt');
+        var fb = card.querySelector('.fb');
+        opts.forEach(function (o) { o.classList.remove('correct','wrong'); });
+        if (picked === ans) {
+          score++;
+          opts[picked].classList.add('correct');
+          fb.textContent = '✓ Correct.';
+          fb.style.color = '#15803d';
+        } else {
+          if (picked >= 0) opts[picked].classList.add('wrong');
+          opts[ans].classList.add('correct');
+          fb.textContent = '✗ Review the highlighted correct answer.';
+          fb.style.color = '#b91c1c';
+        }
+      });
+      var pct = Math.round((score / cards.length) * 100);
+      var out = root.getElementById('assessScore');
+      out.textContent = 'Score: ' + score + '/' + cards.length + ' (' + pct + '%) — ' + (pct >= 70 ? 'PASS!' : 'Review the highlighted answers and try again (70% to pass).');
+      out.style.color = pct >= 70 ? '#15803d' : '#b91c1c';
+    });
+  }
+})();
+</script>
+</body>
+</html>

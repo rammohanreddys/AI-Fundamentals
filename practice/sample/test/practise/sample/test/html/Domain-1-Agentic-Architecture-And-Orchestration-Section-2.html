@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain 1 - Agentic Architecture and Orchestration - Concepts and Terminology brief</title>
+<style>
+:root{--ink:#0b3c4d;--teal:#007a87;--teal2:#14a0b0;--bg:#f3f5f7;--card:#fff;--line:#d9dee3;--code:#0d1b2a;--blue:#e6f2fd;--blueb:#1565c0;--warn:#fff8dc;--warnb:#f0a030;--bad:#fdeeea;--badb:#e8604c;--ok:#e3f6ea}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.6 "Segoe UI",system-ui,sans-serif;color:#1d2b33;background:var(--bg);display:flex;min-height:100vh}
+nav{width:270px;background:var(--ink);color:#cfe3ea;padding:18px 0;position:sticky;top:0;height:100vh;overflow:auto;flex:none}
+nav h1{font-size:13px;margin:0 18px 14px;line-height:1.35;color:#fff}
+nav small{display:block;color:#8fb3c0;font-weight:400;margin-top:4px}
+nav a{display:block;padding:7px 18px;color:#cfe3ea;text-decoration:none;font-size:13.5px;border-left:3px solid transparent}
+nav a:hover{background:#12506a}
+nav a.on{background:#12506a;border-left-color:#4dd8e3;color:#fff}
+nav .g{margin:14px 18px 4px;font-size:11px;color:#7fb0c0;font-weight:700}
+main{flex:1;min-width:0;padding:28px 34px 60px;max-width:980px}
+.page{display:none}.page.on{display:block}
+h2{font-size:27px;color:var(--ink);margin:0 0 4px}
+.sub{color:var(--teal2);font-weight:600;margin:0 0 20px}
+h3{color:var(--teal);margin:0 0 10px;font-size:18px}
+h4{margin:14px 0 4px;color:var(--ink)}
+.card{background:var(--card);border-radius:12px;padding:22px 24px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid>div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.pill{display:inline-block;background:var(--teal);color:#fff;font-weight:700;border-radius:20px;padding:5px 16px;font-size:13px}
+.def{background:var(--blue);border-left:4px solid var(--blueb);padding:14px 18px;border-radius:0 10px 10px 0;margin-bottom:14px}
+.def b.t{display:block;color:var(--blueb);font-size:17px;margin-bottom:4px}
+.warn{background:var(--warn);border-left:4px solid var(--warnb);padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0}
+.warn b:first-child{color:#d2570b}
+.trap{background:var(--bad);border-left:4px solid var(--badb);padding:12px 16px;border-radius:0 8px 8px 0;margin:12px 0}
+.trap b:first-child{color:#c23a28}
+.tip{background:var(--blue);border-left:4px solid var(--blueb);padding:12px 16px;border-radius:0 8px 8px 0;margin:12px 0}
+.tip b:first-child{color:var(--blueb)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+th{background:var(--ink);color:#fff;text-align:left;padding:10px 12px;font-size:12px}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#f8f9fb}
+pre{background:var(--code);color:#dce8f0;padding:18px;border-radius:10px;overflow:auto;font:12.5px/1.55 Consolas,monospace;margin:10px 0}
+code{background:#e5f1f3;color:#0a6a73;padding:1px 6px;border-radius:4px;font:13px Consolas,monospace}
+pre code{background:none;color:inherit;padding:0}
+.c{color:#6c8aa0}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:8px;padding:10px 22px;font-weight:700}
+.btn2{background:#ebebdf;border:0;border-radius:8px;padding:9px 16px;margin-left:8px}
+.q{display:flex;justify-content:space-between;gap:14px;align-items:center;border:2px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.yn button{border:2px solid var(--line);background:#fff;border-radius:6px;padding:6px 16px;font-weight:700;margin-left:6px}
+.yn button.sel{background:var(--teal);color:#fff;border-color:var(--teal)}
+.res{margin-top:12px;padding:14px 18px;border-radius:10px;background:var(--ok);display:none}
+select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--teal2);max-width:100%}
+.row{display:flex;gap:14px;align-items:center;border:2px dashed var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;font-style:italic;flex-wrap:wrap}
+.row span{flex:1;min-width:200px}
+.ok{border-color:#2a9d57!important;background:#eefaf2}.no{border-color:var(--badb)!important;background:#fff4f1}
+.term{background:var(--code);border-radius:12px;color:#dce8f0;padding:18px;font:13px/1.6 Consolas,monospace;min-height:130px}
+.term .k{color:#4dd8e3}.term .m{color:#8fa8ba}
+.pager{display:flex;justify-content:space-between;margin-top:26px}
+.pager a{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 16px;text-decoration:none;color:var(--ink);font-weight:600}
+.codebox{white-space:pre-wrap}
+@media(max-width:800px){body{display:block}nav{width:auto;height:auto;position:static}main{padding:18px}.grid{grid-template-columns:1fr}}
+
+/* ---- styles for pages 14-29 (from file 2) ---- */
+.good{background:#e0f6ea;border-left:4px solid #0f9d6b;padding:12px 16px;border-radius:0 8px 8px 0;margin:12px 0}
+.good b:first-child{color:#0f7a52}
+.okc{color:#0f9d6b;font-weight:700}.noc{color:#d9534f;font-weight:700}
+.qz{border:2px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
+.qz p{margin:0 0 10px;font-weight:600}
+.qz small{display:block;color:#6c8aa0;font-weight:700;letter-spacing:.04em;margin-bottom:6px}
+.qz select{margin-left:8px;border:2px solid var(--line);padding:8px}
+.qz select.right{border-color:#0f9d6b}.qz select.wrong{border-color:#d9534f}
+.o{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0}
+.o.sel{border-color:var(--teal);background:#e6f4f3}.o.right{border-color:#0f9d6b;background:#e0f6ea}.o.wrong{border-color:#d9534f;background:#fdeceb}
+.opts{display:flex;gap:10px}.opts .o{margin:0}
+.chk{background:var(--teal);color:#fff;border:0;border-radius:8px;padding:10px 20px;font-weight:700}
+.score{margin-left:12px;font-weight:700}
+.tabs{display:flex;background:#0d1b2a;border-radius:10px 10px 0 0;overflow:hidden}
+.tabs button{flex:1;background:none;border:0;color:#88aaaa;padding:12px}
+.tabs button.on{color:#44dddd;border-bottom:2px solid #44dddd}
+.tp{display:none}.tp.on{display:block}
+.boxes{display:flex;gap:10px;flex-wrap:wrap}
+.boxes div{flex:1;min-width:130px;border:2px solid var(--teal);border-radius:8px;padding:10px;text-align:center}
+@media(max-width:800px){.opts{flex-direction:column}}
+</style>
+</head>
+<body>
+<nav id="nav">
+<h1>Domain 1 - Agentic Architecture and Orchestration - Concepts and Terminology brief<small>CCA-F Certification · 27% · ~16 Questions</small></h1>
+</nav>
+<main>
+
+<section class="page" id="p1" data-t="Overview" data-g="Overview">
+<div class="card" style="text-align:center"><span class="pill">Domain 1 · 27% of Exam · ~16 of 60 Questions</span>
+<h2 style="margin-top:16px">Agentic Architecture &amp; Orchestration</h2>
+<p class="sub">When to use workflows, when to use agents, and how to architect reliable multi-agent systems for production</p></div>
+<div class="grid">
+<div><b>Workflow vs Agent</b> — Apply the decision criteria for choosing deterministic workflows versus autonomous agents based on path predictability, decision authority, and auditability</div>
+<div><b>Agentic Loop</b> — Implement the core tool-use loop, interpret <code>stop_reason</code> values, and handle edge cases including refusals, truncation, and error propagation</div>
+<div><b>Programmatic Enforcement</b> — Distinguish when to use PreToolUse/PostToolUse hooks (deterministic) versus system prompt instructions (probabilistic) — the exam's overriding philosophy</div>
+<div><b>Multi-Agent Systems</b> — Design hub-and-spoke architectures with proper context isolation, tool distribution (4-5 per agent), and partial-failure handling</div>
+</div>
+<div class="card" style="margin-top:18px"><h3>How This Module Works</h3>
+<p>Each concept block follows a structured learning path: <b>Definition</b> (what it is) → <b>Technical Deep-Dive</b> (how it works at the API level) → <b>Certification Focus</b> (what the exam tests and common traps) → <b>Live Simulation</b> (interactive IDE walkthrough) → <b>Apply</b> (design exercise with drag-and-drop).</p>
+<p>The assessment at the end contains 6 scenario-based questions at CCA-F certification difficulty. You need 70% (4/6) to pass.</p></div>
+<div class="card"><h3>Module outline</h3>
+<p><b>1 · Workflow vs Agent</b> — Definition &amp; Principles, Technical Deep-Dive, Certification Focus, Live Simulation, Flow Builder<br>
+<b>2 · Agentic Loop &amp; stop_reason</b> — Definition &amp; Principles, Technical Deep-Dive, Certification Focus, Live Simulation, Loop Builder<br>
+<b>3 · Programmatic Enforcement</b> — Definition &amp; Principles, Technical Deep-Dive, Certification Focus, Live Simulation, Enforcement Designer<br>
+<b>4 · Multi-Agent Architecture</b> — Definition &amp; Principles, Technical Deep-Dive, Certification Focus, Live Simulation, System Designer</p></div>
+</section>
+
+<section class="page" id="p2" data-t="Workflow vs Agent: Definitions" data-g="1 · Workflow vs Agent">
+<h2>Workflow vs Agent Architecture</h2><p class="sub">The first architectural decision in any Claude-powered system</p>
+<div class="def"><b class="t">Workflow</b>A <b>pre-defined, orchestrator-controlled sequence</b> of LLM calls where your application code determines the execution path. Claude handles individual processing steps (summarisation, classification, extraction), but the overall flow — which step runs next, when to branch, when to stop — is controlled by deterministic code, not by the model.</div>
+<div class="def"><b class="t">Agent</b>A <b>model-directed system</b> where Claude autonomously decides which tools to invoke, in what order, and when to stop based on the task and intermediate results. The execution path is not predetermined — it emerges from Claude's reasoning about the problem at each step of the agentic loop.</div>
+<div class="card"><h3>The Spectrum Between Workflows and Agents</h3>
+<p>Workflows and agents are not a binary choice — they exist on a spectrum of model autonomy. Anthropic's documentation identifies several patterns along this spectrum:</p>
+<table><tr><th>Pattern</th><th>Autonomy level</th><th>How it works</th></tr>
+<tr><td><b>Prompt Chaining</b></td><td>Lowest</td><td>Output of one Claude call feeds into the next. Each step is predetermined. Gates between steps validate outputs before proceeding.</td></tr>
+<tr><td><b>Routing</b></td><td>Low</td><td>A classifier (Claude or code) examines the input and routes to a specialised handler. The set of routes is fixed; which route is selected is dynamic.</td></tr>
+<tr><td><b>Parallelisation</b></td><td>Low</td><td>Multiple Claude calls run simultaneously on different sub-tasks. An aggregator combines results. The sub-tasks are predetermined.</td></tr></table>
+<div class="warn"><b>Architectural Principle:</b> Always use the <i>simplest architecture that solves the problem</i>. If prompt chaining works, don't build an agent. Agents add power but also unpredictability, cost variability, and debugging complexity. The exam tests whether you choose the minimum viable architecture.</div></div>
+<div class="card"><h3>Decision Criteria: When to Use Each Pattern</h3>
+<table><tr><th>Criterion</th><th>Workflow</th><th>Agent</th></tr>
+<tr><td><b>Path predictability</b></td><td>Steps are known at design time. Every execution follows the same path (or a small set of branches).</td><td>Steps depend on intermediate results. The path cannot be determined in advance.</td></tr>
+<tr><td><b>Decision authority</b></td><td>Your code decides what happens next.</td><td>Claude decides what happens next.</td></tr>
+<tr><td><b>Error handling</b></td><td>Each step has explicit error handlers written by you.</td><td>The agent must reason about errors and decide how to recover — or you must add hooks to catch them.</td></tr>
+<tr><td><b>Auditability</b></td><td>Fully traceable — code controls every branch.</td><td>Harder to audit — Claude's reasoning drives the path, and the same input may produce different execution traces.</td></tr>
+<tr><td><b>Cost predictability</b></td><td>Token usage is predictable — you know how many calls each execution makes.</td><td>Variable — an agent may make 3 or 30 tool calls depending on the task.</td></tr>
+<tr><td><b>Complexity threshold</b></td><td>Use when the task has fewer than ~5 well-defined steps.</td><td>Use when the task is genuinely open-ended and the number of steps cannot be predetermined.</td></tr></table></div>
+</section>
+
+<section class="page" id="p3" data-t="Workflow vs Agent: API Level" data-g="1 · Workflow vs Agent">
+<h2>Workflow vs Agent — At the API Level</h2><p class="sub">Understanding the code-level differences between orchestrator-controlled and model-directed patterns</p>
+<div class="card"><h3>Workflow Pattern: Prompt Chaining</h3>
+<p>In a workflow, your code makes sequential API calls. Each call does one specific thing. The orchestrator (your code) decides what happens next based on the output.</p>
+<pre><code><span class="c">// WORKFLOW: Orchestrator-controlled sequence
+// Step 1: Extract entities from customer email</span>
+const extraction = await claude.messages.create({
+  model: "claude-sonnet-4-6",
+  messages: [{ role: "user", content: customerEmail }],
+  system: "Extract: customer_name, order_id, issue_type. Return JSON."
+});
+
+<span class="c">// Step 2: YOUR CODE decides the next step based on issue_type</span>
+const data = JSON.parse(extraction.content[0].text);
+if (data.issue_type === "refund") {
+  <span class="c">// Step 3a: Generate refund response</span>
+  const response = await claude.messages.create({ /* ... */ });
+} else if (data.issue_type === "shipping") {
+  <span class="c">// Step 3b: Look up shipping status, then generate response</span>
+  const status = await lookupShipping(data.order_id);
+  const response = await claude.messages.create({ /* ... */ });
+}</code></pre>
+<p>Notice: your code controls the branching logic. Claude handles text processing, but never decides which function to call next.</p></div>
+<div class="card"><h3>Agent Pattern: The Agentic Loop</h3>
+<p>In an agent, you give Claude access to tools and let it decide which to call. Your code runs a <b>loop</b> that checks <code>stop_reason</code> on every response.</p>
+<pre><code><span class="c">// AGENT: Model-directed loop</span>
+let messages = [{ role: "user", content: customerMessage }];
+
+while (true) {
+  const response = await claude.messages.create({
+    model: "claude-sonnet-4-6",
+    tools: [lookup_order, process_refund, check_shipping],
+    messages: messages
+  });
+
+  <span class="c">// CRITICAL: Check stop_reason on EVERY response</span>
+  if (response.stop_reason === "end_turn") {
+    return response.content;  <span class="c">// Agent is done</span>
+  }
+
+  if (response.stop_reason === "tool_use") {
+    <span class="c">// Execute each tool Claude requested</span>
+    const toolResults = [];
+    for (const block of response.content) {
+      if (block.type === "tool_use") {
+        const result = await executeTool(block.name, block.input);
+        toolResults.push({
+          type: "tool_result",
+          tool_use_id: block.id,
+          content: JSON.stringify(result)
+        });
+      }
+    }
+    <span class="c">// Append Claude's response + tool results, then loop</span>
+    messages.push({ role: "assistant", content: response.content });
+    messages.push({ role: "user", content: toolResults });
+  }
+}</code></pre>
+<p>Notice: Claude decides which tools to call and in what order. Your code just executes them and feeds results back. The loop continues until Claude returns <code>stop_reason: "end_turn"</code>.</p></div>
+<div class="card"><h3>Workflow Sub-Patterns in Detail</h3>
+<h4>Routing</h4><p>A classification step examines the input and dispatches to a specialised handler. The route set is fixed; which route fires is dynamic. This is still a workflow because your code defines the handlers — Claude only classifies.</p>
+<h4>Parallelisation</h4><p>Multiple independent Claude calls run concurrently via <code>Promise.all()</code> or equivalent. An aggregation step combines results. Useful when sub-tasks don't depend on each other (e.g., analysing different sections of a document simultaneously).</p>
+<h4>Orchestrator-Workers</h4><p>A central Claude instance produces a task plan. Worker instances execute each sub-task. This sits at the boundary between workflow and agent — the decomposition is model-directed, but workers follow fixed patterns. The exam treats this as a workflow variant when the plan is deterministic and as an agent variant when workers can independently decide their paths.</p></div>
+</section>
+
+<section class="page" id="p4" data-t="Workflow vs Agent: Exam Focus" data-g="1 · Workflow vs Agent">
+<h2>Workflow vs Agent — What the Exam Tests</h2><p class="sub">Patterns, traps, and distractors you will encounter on the CCA-F</p>
+<div class="card"><h3>Exam Question Patterns</h3><p>Domain 1 questions about workflow vs agent architecture typically follow one of three patterns:</p>
+<h4>Pattern 1: "Which architecture for this scenario?"</h4><p>You're given a scenario and asked to pick the correct architecture. The key tell is <b>path predictability</b>: if the steps are known in advance, it's a workflow. If the path depends on intermediate results, it's an agent.</p>
+<h4>Pattern 2: "What's wrong with this architecture?"</h4><p>You're given an over-engineered or under-engineered solution. Common wrong answers: using an agent for a simple pipeline (over-engineering) or using a fixed workflow for an open-ended investigation (under-engineering).</p>
+<h4>Pattern 3: "Which pattern fits this requirement?"</h4><p>You must match a requirement to a specific sub-pattern (chaining, routing, parallelisation, orchestrator-workers). The exam tests whether you know the trade-offs between these patterns.</p></div>
+<div class="card"><h3>Common Exam Traps</h3>
+<div class="trap"><b>Trap 1 — Over-Engineering with Agents:</b> A scenario describes a nightly ETL pipeline with fixed steps. A distractor suggests "use an agent so Claude can dynamically adapt to data quality issues." The correct answer is a workflow with explicit validation steps. Adding agent autonomy to a predetermined process adds cost and unpredictability without benefit.</div>
+<div class="trap"><b>Trap 2 — Under-Engineering with Workflows:</b> A scenario describes debugging a production issue from a stack trace. A distractor suggests "chain the following 5-step debugging pipeline." The correct answer is an agent — debugging requires dynamic investigation where each step depends on what Claude finds.</div>
+<div class="tip"><b>Exam Language Cue:</b> When the question says "the same steps every time" or "predetermined path" → workflow. When it says "depends on what Claude discovers" or "cannot be determined in advance" → agent.</div></div>
+</section>
+
+<section class="page" id="p5" data-t="Architecture Decision Matrix" data-g="1 · Workflow vs Agent">
+<h2>Architecture Decision Matrix</h2><p class="sub">Evaluate the RetailCo customer support system against 4 decision criteria. Toggle each answer and watch the recommendation emerge.</p>
+<div class="card"><b>Scenario:</b> RetailCo wants a Claude-powered support system. Customers ask about orders, request refunds, troubleshoot products, and escalate to humans. Evaluate:</div>
+<div class="card" id="matrix"></div>
+<div class="res" id="mres"></div>
+<div class="tip"><b>Carry This Forward:</b> Once you've established this is an agent pattern, place the 5 architecture patterns correctly across different scenarios in the next activity.</div>
+</section>
+
+<section class="page" id="p6" data-t="Architecture Pattern Matcher" data-g="1 · Workflow vs Agent">
+<h2>Architecture Pattern Matcher</h2><p class="sub">Goal: You've confirmed the customer support scenario needs an agent. Now match 5 scenarios to the correct architecture pattern — choose from the pattern bank for each.</p>
+<div class="card" id="matcher"></div>
+</section>
+
+<section class="page" id="p7" data-t="Agentic Loop &amp; stop_reason" data-g="2 · Agentic Loop &amp; stop_reason">
+<h2>The Agentic Loop &amp; <code>stop_reason</code></h2><p class="sub">The fundamental control mechanism that powers every Claude agent</p>
+<div class="def"><b class="t">Agentic Loop</b>The <b>iterative control pattern</b> where your application sends a message to Claude, inspects the <code>stop_reason</code> field in the response, executes any requested tools, feeds the results back, and repeats — until Claude signals completion. This loop is the runtime engine of every agent: it transforms a stateless API (Claude has no memory between calls) into a stateful, multi-step execution system.</div>
+<div class="def"><b class="t">stop_reason</b>A <b>string field in every Messages API response</b> that tells your code why Claude stopped generating. It is the control signal of the agentic loop: <code>"tool_use"</code> means Claude wants to call a tool (keep looping), <code>"end_turn"</code> means Claude is done (stop looping), <code>"max_tokens"</code> means the response was truncated (handle continuation).</div>
+<div class="card"><h3>Why the Loop Exists</h3>
+<p>Claude's Messages API is <b>stateless</b> — each request is independent. Claude does not "remember" previous calls. The agentic loop creates statefulness by appending every response and tool result to the growing <code>messages</code> array. Each API call includes the full conversation history, so Claude can reason about everything that happened before.</p>
+<p>This means your code is responsible for:</p>
+<ul><li><b>Message management</b> — building and maintaining the messages array</li><li><b>Tool execution</b> — running the tools Claude requests and formatting results</li><li><b>Loop control</b> — checking <code>stop_reason</code> to know when to stop</li><li><b>Error handling</b> — catching tool failures and feeding them back as error results</li><li><b>Context management</b> — managing the growing context window as the conversation extends</li></ul></div>
+</section>
+
+<section class="page" id="p8" data-t="API Mechanics" data-g="2 · Agentic Loop &amp; stop_reason">
+<h2>Agentic Loop — API Mechanics</h2><p class="sub">Exact response structure, stop_reason values, tool result format, and error handling patterns</p>
+<div class="card"><h3>Messages API Response Structure</h3>
+<p>Every call to <code>/v1/messages</code> returns this structure. The <code>stop_reason</code> and <code>content</code> fields drive the loop:</p>
+<pre><code>{
+  "id": "msg_01XFDUDYJgAACzvnptvVoYEL",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-sonnet-4-6-20250514",
+  "stop_reason": "tool_use",      <span class="c">// ← THE LOOP CONTROL SIGNAL</span>
+  "content": [
+    { "type": "text", "text": "Let me look up that order." },
+    {
+      "type": "tool_use",
+      "id": "toolu_01A09q90qw90lq917835lq9",  <span class="c">// unique ID</span>
+      "name": "lookup_order",                 <span class="c">// tool name</span>
+      "input": { "order_id": "ORD-4521" }     <span class="c">// tool arguments</span>
+    }
+  ],
+  "usage": { "input_tokens": 512, "output_tokens": 89 }
+}</code></pre></div>
+<div class="card"><h3>stop_reason Values — Complete Reference</h3>
+<table><tr><th>Value</th><th>Meaning</th><th>Your code must</th><th>Exam frequency</th></tr>
+<tr><td><code>"end_turn"</code></td><td>Claude finished its response. No tool calls needed.</td><td>Stop the loop. Return the text content to the user.</td><td>High — tested as the "loop terminator"</td></tr>
+<tr><td><code>"tool_use"</code></td><td>Claude wants to call one or more tools. The <code>content</code> array contains <code>tool_use</code> blocks.</td><td>Extract tool calls, execute them, format as <code>tool_result</code>, append to messages, loop back.</td><td>High — the most-tested value</td></tr>
+<tr><td><code>"max_tokens"</code></td><td>Response hit the <code>max_tokens</code> limit and was truncated mid-generation.</td><td>Handle truncation: either increase <code>max_tokens</code>, or implement continuation logic.</td><td>Medium — tests context management</td></tr>
+<tr><td><code>"stop_sequence"</code></td><td>A custom stop sequence was encountered.</td><td>Handle the partial response based on your stop sequence logic.</td><td>Low — rarely tested</td></tr></table></div>
+<div class="card"><h3>Tool Result Format</h3>
+<p>When you return tool results to Claude, they must be formatted as a <code>user</code> message with <code>tool_result</code> content blocks. Each result must reference the <code>tool_use_id</code> from Claude's request:</p>
+<pre><code><span class="c">// Successful tool result</span>
+{
+  "role": "user",
+  "content": [{
+    "type": "tool_result",
+    "tool_use_id": "toolu_01A09q90qw90lq917835lq9",
+    "content": "{\"status\": \"shipped\", \"tracking\": \"1Z999AA\"}"
+  }]
+}
+
+<span class="c">// Failed tool result — set is_error: true</span>
+{
+  "role": "user",
+  "content": [{
+    "type": "tool_result",
+    "tool_use_id": "toolu_01A09q90qw90lq917835lq9",
+    "is_error": true,
+    "content": "Order not found. The order ID may be invalid."
+  }]
+}</code></pre>
+<div class="warn"><b>isError Flag:</b> When <code>is_error</code> is <code>true</code>, Claude knows the tool failed and can reason about recovery — retry, try a different approach, or inform the user. Without this flag, Claude may treat the error message as a successful result and produce incorrect output.</div></div>
+</section>
+
+<section class="page" id="p9" data-t="Exam Patterns &amp; Traps" data-g="2 · Agentic Loop &amp; stop_reason">
+<h2>Agentic Loop — Exam Patterns &amp; Traps</h2>
+<div class="card"><h3>Most Frequently Tested Concepts</h3>
+<div class="tip"><b>#1 — stop_reason is the ONLY reliable signal:</b> The <code>stop_reason</code> field is deterministic and unambiguous. Never use natural language parsing, text content checks, or arbitrary iteration caps as your primary stopping mechanism. <code>tool_use</code> = continue looping. <code>end_turn</code> = stop.</div>
+<h4>Three Loop Termination Anti-Patterns (Know These Cold)</h4>
+<div class="trap"><b>Anti-Pattern 1 — Parsing natural language:</b> Checking if Claude said "I'm done" or "task complete" to end the loop. Natural language is ambiguous — Claude might say "I've finished analysing the first file" while intending to continue. The <code>stop_reason</code> field exists precisely to eliminate this ambiguity.</div>
+<div class="trap"><b>Anti-Pattern 2 — Arbitrary iteration caps as PRIMARY control:</b> Setting "stop after 10 loops" as the main termination mechanism. This either cuts off useful work (task needs 12) or wastes iterations (task finishes in 3). Caps are acceptable as a <i>safety net</i> (maximum bound), never as the primary control. The exam rejects iteration caps as fixes for premature termination.</div>
+<div class="trap"><b>Anti-Pattern 3 — Checking content[0].type == "text":</b> Using text presence to decide the loop is finished. Claude can return text <i>alongside</i> <code>tool_use</code> blocks in the same response — "Let me look up your order" followed by a <code>lookup_order</code> tool call. Text presence does not mean the agent is done.</div>
+<div class="tip"><b>#2 — tool_choice Parameter:</b> <code>tool_choice: "auto"</code> (default) — Claude may call a tool OR return text. <code>tool_choice: "any"</code> — Claude MUST call a tool (guaranteed <code>stop_reason: tool_use</code>). <code>tool_choice: {"type":"tool","name":"X"}</code> — forces a specific tool. Forcing <code>"any"</code> to prevent text returns creates infinite loops when the agent is genuinely finished.</div></div>
+</section>
+
+<section class="page" id="p10" data-t="Claude Code: CI/CD &amp; Modes" data-g="2 · Agentic Loop &amp; stop_reason">
+<h2>Claude Code Specific — CI/CD Integration</h2>
+<div class="card">
+<div class="trap"><b>The -p Flag Trap:</b> When running Claude Code in a CI/CD pipeline (GitHub Actions, Jenkins), you MUST use the <code>-p</code> (or <code>--print</code>) flag for non-interactive mode. Without it, Claude Code waits for interactive terminal input — which never comes in a CI environment, causing the pipeline to hang indefinitely. This is one of the most commonly tested CI/CD questions.</div>
+<p>Related CI/CD patterns tested on the exam:</p>
+<ul><li><code>--output-format json</code> — Machine-parseable output for CI pipeline consumption</li><li><code>--json-schema</code> — Enforce structured output format for automated processing</li><li><b>Session isolation</b> — Code generator and code reviewer MUST be separate Claude instances. Self-review inherits the generator's blind spots.</li></ul></div>
+<div class="card"><h3>Plan Mode vs Direct Execution vs TDD Iteration</h3>
+<p>The exam tests three Claude Code operating modes — each suited to different task complexity:</p>
+<table><tr><th>Mode</th><th>When to use</th><th>How it works</th></tr>
+<tr><td><b>Direct Execution</b></td><td>Scoped, well-defined fixes (rename a variable, fix a typo, update a config value)</td><td>Claude edits the file directly. Fast, minimal context needed. No planning overhead.</td></tr>
+<tr><td><b>Plan Mode</b></td><td>Complex, multi-file changes with interdependencies (refactor auth across 14 files)</td><td>Claude maps all file dependencies, produces a change plan, then executes in dependency order. Prevents the 23-regression-bug scenario.</td></tr>
+<tr><td><b>TDD Iteration</b></td><td>New feature development where correctness must be verified incrementally</td><td>Write test → implement code → run test → fix failures → loop. Claude uses the agentic loop to iterate until tests pass. The <code>stop_reason: tool_use</code> drives each test-run-fix cycle.</td></tr></table>
+<div class="tip"><b>Exam Pattern:</b> When the scenario describes writing new functionality with testable outputs, TDD iteration is correct. When the scenario describes refactoring existing code with cross-file dependencies, Plan mode is correct. When the scenario is a simple edit, Direct execution is correct.</div></div>
+</section>
+
+<section class="page" id="p11" data-t="Extraction &amp; Attention Dilution" data-g="2 · Agentic Loop &amp; stop_reason">
+<h2>Agentic Extraction &amp; Attention Dilution</h2>
+<div class="card"><h3>Agentic Extraction &amp; Confidence Calibration</h3>
+<p>The exam tests how the agentic loop applies to structured data extraction (D1×S6):</p>
+<div class="warn"><b>Extraction → Validation → Retry:</b> The loop extracts data from a document, validates against a JSON schema, and retries with error feedback if validation fails. This works for <i>mis-extraction</i> (data exists but was read wrong). It <i>fails</i> when information is genuinely absent from the source — no amount of retrying can extract what isn't there.</div>
+<h4>Field-Level Confidence Calibration</h4><p>For production extraction systems, the exam expects you to implement:</p>
+<ul><li><b>Per-field confidence scores</b> — Not a single document-level score, but individual confidence for each extracted field (e.g., invoice_date: 0.98, purchase_order: 0.45)</li>
+<li><b>Stratified human review</b> — Route low-confidence fields to human review rather than reviewing entire documents</li>
+<li><b>Accuracy by document type</b> — Track extraction accuracy per document category (standard invoices vs handwritten receipts) to identify where the system struggles</li>
+<li><b>Optional field handling</b> — Use <code>type: ['string', 'null']</code> for fields that may not exist, and add <code>'unclear'</code> or <code>'other'</code> enum values to prevent fabrication</li></ul></div>
+<div class="card"><h3>Attention Dilution — The Multi-Pass Fix</h3>
+<p>Attention dilution is a specific failure mode when an agent processes too many items in a single pass. The result: thorough analysis for early items, increasingly shallow analysis for later items, and contradictory evaluations (flagging a pattern in File 3 but approving identical code in File 11).</p>
+<div class="warn"><b>The Fix Is Structural, Not Model-Level:</b> A larger context window, a more powerful model, or a better prompt does NOT solve attention dilution. It is an architectural problem. The fix is <b>multi-pass architecture</b>: (1) per-item local analysis passes — each item gets the full attention budget, and (2) a cross-item integration pass — checks for cross-cutting concerns like data flow issues and pattern consistency.</div>
+<p>The exam uses a 14-file code review example: Files 1-5 get detailed feedback, Files 10-14 miss obvious null-pointer bugs. Batching files into smaller groups helps within each batch but misses cross-batch issues — you still need the integration pass.</p></div>
+</section>
+
+<section class="page" id="p12" data-t="API Exchange Timeline" data-g="2 · Agentic Loop &amp; stop_reason">
+<h2>API Exchange Timeline — Refund Processing</h2><p class="sub">Step through each iteration of the agentic loop. You'll complete the code for this exact loop in the next activity.</p>
+<div class="card"><b>Scenario:</b> Customer writes: <i>"I want to return my order #4521 and get a refund."</i> Watch the loop process this multi-step request.</div>
+<div class="card" style="background:var(--code);padding:0;overflow:hidden">
+<div style="padding:10px 18px;color:#8fa8ba;border-bottom:1px solid #223;font:13px Consolas,monospace"><span id="tl-a" style="cursor:pointer;color:#4dd8e3">loop_state</span> &nbsp;&nbsp; <span id="tl-b" style="cursor:pointer">api_response</span></div>
+<div class="term" id="tl" style="border-radius:0"></div>
+<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 18px;color:#8fa8ba;border-top:1px solid #223"><span id="tl-n"></span><span><button class="btn2" id="tl-p">← Prev</button><button class="btn" id="tl-x" style="margin-left:8px;background:#4dd8e3;color:#0d1b2a">Next Step →</button></span></div></div>
+<div class="tip"><b>Key Observation:</b> 3 iterations. First two: <code>stop_reason: "tool_use"</code> (continue). Third: <code>stop_reason: "end_turn"</code> (stop). Now complete the code that drives this loop.</div>
+</section>
+
+<section class="page" id="p13" data-t="Loop Code Completion" data-g="2 · Agentic Loop &amp; stop_reason">
+<h2>Agentic Loop — Code Completion</h2><p class="sub">Goal: Complete the agentic loop code that produced the 3-iteration refund flow you just watched. Pick the correct code fragment for each numbered blank.</p>
+<div class="card"><pre class="codebox"><code><span class="c">// The agentic loop for the refund processing flow</span>
+while (true) {
+  const response = await claude.messages.create({
+    model: "claude-sonnet-4-6",
+    tools: [lookup_order, initiate_refund, transfer_to_agent],
+    messages: messages
+  });
+
+  <span class="c">// Check the control signal</span>
+  if (response.<span id="b0"></span>) {
+    return response.content;  <span class="c">// Loop ends — return to customer</span>
+  }
+
+  const toolResults = [];
+  for (const block of response.content) {
+    if (block.type === "tool_use") {
+      try {
+        const result = await executeTool(block.name, block.input);
+        toolResults.push({ type: "tool_result", <span id="b1"></span>, content: JSON.stringify(result) });
+      } catch (error) {
+        toolResults.push({ type: "tool_result", tool_use_id: block.id, <span id="b2"></span>, content: error.message });
+      }
+    }
+  }
+
+  <span class="c">// Append and loop back</span>
+  messages.push({ role: "assistant", content: <span id="b3"></span> });
+  messages.push({ role: "user", content: toolResults });
+}</code></pre>
+<button class="btn" id="chk">Check My Code</button><button class="btn2" id="rst">Reset</button>
+<div class="res" id="cres"></div></div>
+</section>
+
+<section class="page" id="p14" data-t="Programmatic vs Prompt-Based Enforcement" data-g="3 · Programmatic Enforcement"><h2>Programmatic vs Prompt-Based Enforcement</h2><p class="sub">The overriding philosophy that spans every domain of the CCA-F exam</p>
+<div class="def"><b class="t">Programmatic Enforcement (Deterministic)</b>Rules enforced through <b>code that executes unconditionally</b> — hooks, validators, middleware, or application logic that runs before or after tool calls. These rules cannot be bypassed by prompt engineering, user manipulation, or model behaviour. They are deterministic: given the same input, they always produce the same enforcement decision. Implemented via <b>PreToolUse</b> and <b>PostToolUse</b> hooks.</div>
+<div class="def"><b class="t">Prompt-Based Enforcement (Probabilistic)</b>Behavioural guidance provided through <b>instructions in the system prompt or user messages</b>. Claude will follow these instructions in the vast majority of cases, but they are inherently probabilistic — a sufficiently creative input can cause Claude to deviate. Appropriate for soft preferences like tone, style, response structure, and non-critical guidance.</div>
+<div class="card"><h3>Why This Distinction Is the Core Exam Philosophy</h3><p>The CCA-F exam tests this distinction across <b>all five domains</b>, not just Domain 1. Every scenario where a rule "must never be violated" expects the programmatic answer. Every scenario where a preference "should generally be followed" expects the prompt answer.</p><p>The examiners use specific language cues:</p>
+<table><tr><th>Language in question</th><th>Expected answer</th><th>Mechanism</th></tr>
+<tr><td>"must never," "always enforce," "guaranteed," "compliance requirement"</td><td>Programmatic</td><td>PreToolUse/PostToolUse hooks, code validators</td></tr>
+<tr><td>"should," "prefer," "guide," "encourage," "when possible"</td><td>Prompt-based</td><td>System prompt instructions</td></tr>
+<tr><td>"be conservative" (without specific criteria)</td><td>Distractor — too vague</td><td>Neither — must define explicit criteria</td></tr></table>
+<div class="warn"><b>The Vagueness Trap:</b> "Be conservative with refunds" is NOT a valid enforcement mechanism — prompt-based or programmatic. The exam expects you to recognise that vague instructions do not reduce false positives. You must define <i>explicit criteria</i> (e.g., "block refunds &gt; $500 without identity verification") and enforce them programmatically.</div></div></section>
+
+<section class="page" id="p15" data-t="Hooks: PreToolUse &amp; PostToolUse" data-g="3 · Programmatic Enforcement"><h2>Hooks — PreToolUse &amp; PostToolUse Mechanics</h2><p class="sub">How hooks intercept tool calls in the agentic loop, with implementation patterns</p>
+<div class="card"><h3>Hook Execution Flow</h3><p>Hooks intercept the agentic loop at two precise points — before a tool executes (PreToolUse) and after it returns (PostToolUse):</p>
+<pre><code>// The agentic loop WITH hooks
+while (true) {
+  const response = await claude.messages.create({ ... });
+  if (response.stop_reason === "end_turn") break;
+
+  for (const block of response.content) {
+    if (block.type === "tool_use") {
+      // ① PreToolUse: Run BEFORE execution
+      const preResult = await runPreToolUseHooks(block.name, block.input);
+      if (preResult.action === "block") {
+        results.push({ type: "tool_result", tool_use_id: block.id,
+                       is_error: true, content: preResult.reason });
+        continue;  // Skip execution
+      }
+
+      // ② Execute the tool
+      const output = await executeTool(block.name, preResult.input);
+
+      // ③ PostToolUse: Run AFTER execution
+      const sanitized = await runPostToolUseHooks(block.name, output);
+      results.push({ type: "tool_result", tool_use_id: block.id,
+                     content: sanitized });
+    }
+  }
+}</code></pre></div></section>
+
+<section class="page" id="p16" data-t="Hook Mechanics in Detail" data-g="3 · Programmatic Enforcement"><div class="card"><h3>PreToolUse Hook — Detailed Mechanics</h3>
+<p><b>When it fires:</b> After Claude returns a <code>tool_use</code> block, before the tool executes.</p><p><b>What it receives:</b> Tool name, tool input parameters.</p><p><b>What it can do:</b></p>
+<table><tr><th>Action</th><th>When to use</th><th>Example</th></tr>
+<tr><td><b>Allow</b></td><td>Input passes all checks</td><td>Refund ≤ $500 with verified identity → proceed</td></tr>
+<tr><td><b>Block</b></td><td>Input violates a hard rule</td><td>Refund &gt; $500 without identity → block with error message</td></tr>
+<tr><td><b>Modify</b></td><td>Input needs sanitisation before execution</td><td>Strip whitespace from email, normalise phone format</td></tr></table>
+<h3>PostToolUse Hook — Detailed Mechanics</h3>
+<p><b>When it fires:</b> After the tool executes and returns output, before the result is sent to Claude.</p><p><b>What it receives:</b> Tool name, tool input, tool output.</p><p><b>What it can do:</b></p>
+<table><tr><th>Action</th><th>When to use</th><th>Example</th></tr>
+<tr><td><b>Sanitise</b></td><td>Remove sensitive data from output</td><td>Replace full SSN with "***-**-1234"</td></tr>
+<tr><td><b>Validate</b></td><td>Check output meets business rules</td><td>Verify returned price is positive, dates are valid</td></tr>
+<tr><td><b>Transform</b></td><td>Restructure output for Claude</td><td>Trim verbose API response to key fields only</td></tr>
+<tr><td><b>Audit</b></td><td>Log tool usage for compliance</td><td>Record tool name, params, result hash, timestamp</td></tr></table></div></section>
+
+<section class="page" id="p17" data-t="Error Categories in Tool Calls" data-g="3 · Programmatic Enforcement"><div class="card"><h3>Error Categories in Tool Calls</h3><p>The exam distinguishes four types of tool errors, each requiring different handling:</p>
+<table><tr><th>Error type</th><th>Description</th><th>Correct response</th></tr>
+<tr><td><b>Transient</b></td><td>Temporary failure (timeout, rate limit)</td><td>Retry with backoff</td></tr>
+<tr><td><b>Validation</b></td><td>Invalid input (bad format, missing field)</td><td>Return error to Claude for self-correction</td></tr>
+<tr><td><b>Business</b></td><td>Valid request but business rule prevents it</td><td>Return structured error explaining why</td></tr>
+<tr><td><b>Permission</b></td><td>Caller lacks authorisation</td><td>Block and escalate — do not retry</td></tr></table></div></section>
+
+<section class="page" id="p18" data-t="Enforcement: Exam Patterns" data-g="3 · Programmatic Enforcement"><h2>Enforcement — Exam Patterns &amp; Distractors</h2>
+<div class="card"><h3>Escalation Triggers — What the Exam Tests</h3><p>The exam presents customer support scenarios and asks what should trigger escalation to a human agent. There are reliable and unreliable triggers:</p>
+<table><tr><th>Trigger</th><th>Reliable?</th><th>Why</th></tr>
+<tr><td>Customer explicitly requests a human</td><td class="okc">✓ Reliable</td><td>Clear, unambiguous signal</td></tr>
+<tr><td>Policy gap requiring human judgment</td><td class="okc">✓ Reliable</td><td>Defined business boundary</td></tr>
+<tr><td>Agent unable to progress after tool calls</td><td class="okc">✓ Reliable</td><td>Observable, deterministic state</td></tr>
+<tr><td>Sentiment analysis detects frustration</td><td class="noc">✗ Unreliable</td><td>Sentiment analysis is probabilistic, not deterministic</td></tr>
+<tr><td>Model self-confidence is low</td><td class="noc">✗ Unreliable</td><td>Model confidence scores are not calibrated for this purpose</td></tr>
+<tr><td>Automatic classifier flags the request</td><td class="noc">✗ Unreliable</td><td>Classifiers produce false positives/negatives</td></tr></table>
+<div class="tip"><b>Exam Pattern:</b> When the question asks "which is the MOST reliable escalation trigger," the unreliable options (sentiment, confidence, classifiers) are distractors. The correct answer is always one of the deterministic triggers — explicit request, policy gap, or inability to progress.</div></div></section>
+
+<section class="page" id="p19" data-t="The 8% Failure Rate &amp; Handoff" data-g="3 · Programmatic Enforcement"><div class="card"><h3>The 8% Failure Rate — Why Prompts Are Not Enough</h3>
+<p>A customer support agent's system prompt says "Always verify identity before processing refunds." It works 92% of the time — but the 8% failure rate has caused refunds to wrong accounts. This is the exam's signature enforcement scenario.</p>
+<div class="trap"><b>Wrong Fixes (Exam Distractors):</b> "Add stronger prompt language," "include few-shot examples," "add a routing classifier." All probabilistic — they reduce but never eliminate the failure rate.</div>
+<div class="good"><b>Correct Fix:</b> A PreToolUse hook that blocks <code>process_refund</code> until <code>get_customer</code> has returned a verified customer ID. The refund tool physically cannot execute without verification — 0% bypass rate.</div></div>
+<div class="card"><h3>Structured Handoff — 5 Required Fields</h3><p>When escalating to a human agent, the handoff summary must be <b>self-contained</b> — the human agent does NOT have access to the conversation transcript. The exam tests these 5 required fields:</p>
+<ul><li><b>Customer ID</b> — so the human can pull up the account</li><li><b>Conversation summary</b> — what the customer asked and what was attempted</li><li><b>Root cause analysis</b> — the agent's assessment of the underlying issue</li><li><b>Refund amount</b> — the specific figure, not a vague reference</li><li><b>Recommended action</b> — what the agent believes the human should do</li></ul></div></section>
+
+<section class="page" id="p20" data-t="Quick-Fire Verdicts" data-g="3 · Programmatic Enforcement"><h2>Quick-Fire Verdicts — Hook or Prompt?</h2><p class="sub">5 requirements from the RetailCo support system. For each one, vote whether it needs a Hook (deterministic) or System Prompt (probabilistic). See your score at the end.</p>
+<div class="card grp">
+<div class="qz" data-a="H"><p>1/5: "Identity verification must be completed before processing any refund over $500 — no exceptions, regardless of what the customer says."</p><div class="opts"><button class="o" data-v="H">🔒 Hook</button><button class="o" data-v="P">📝 Prompt</button></div></div>
+<div class="qz" data-a="P"><p>2/5: "When a customer seems frustrated, the agent should use a more empathetic tone and offer to connect them with a manager."</p><div class="opts"><button class="o" data-v="H">🔒 Hook</button><button class="o" data-v="P">📝 Prompt</button></div></div>
+<div class="qz" data-a="H"><p>3/5: "All SSN and credit card numbers in tool outputs must be masked before Claude sees them — PII must never enter the model context."</p><div class="opts"><button class="o" data-v="H">🔒 Hook</button><button class="o" data-v="P">📝 Prompt</button></div></div>
+<div class="qz" data-a="P"><p>4/5: "The agent should prefer suggesting self-service options before offering to process requests manually."</p><div class="opts"><button class="o" data-v="H">🔒 Hook</button><button class="o" data-v="P">📝 Prompt</button></div></div>
+<div class="qz" data-a="H"><p>5/5: "Every tool call must be logged with parameters and timestamp for regulatory compliance audit — no tool call can execute unlogged."</p><div class="opts"><button class="o" data-v="H">🔒 Hook</button><button class="o" data-v="P">📝 Prompt</button></div></div>
+<button class="chk">Show my score</button><span class="score"></span></div></section>
+
+<section class="page" id="p21" data-t="Enforcement Category Sorter" data-g="3 · Programmatic Enforcement"><h2>Enforcement Category Sorter</h2><p class="sub">Goal: You've identified Hook vs Prompt. Now get specific — sort 6 requirements into the correct mechanism bucket: PreToolUse, PostToolUse, or System Prompt.</p>
+<div class="card grp"><h3>Requirements to sort</h3>
+<div class="qz" data-a="pre">A. Block DELETE operations on production tables <select><option value="">— choose —</option><option value="pre">🔒 PreToolUse Hook</option><option value="post">🔍 PostToolUse Hook</option><option value="sys">📝 System Prompt</option></select></div>
+<div class="qz" data-a="post">B. Mask SSN values in API responses <select><option value="">— choose —</option><option value="pre">🔒 PreToolUse Hook</option><option value="post">🔍 PostToolUse Hook</option><option value="sys">📝 System Prompt</option></select></div>
+<div class="qz" data-a="sys">C. Respond with empathetic, professional tone <select><option value="">— choose —</option><option value="pre">🔒 PreToolUse Hook</option><option value="post">🔍 PostToolUse Hook</option><option value="sys">📝 System Prompt</option></select></div>
+<div class="qz" data-a="post">D. Log tool calls with timestamps for audit <select><option value="">— choose —</option><option value="pre">🔒 PreToolUse Hook</option><option value="post">🔍 PostToolUse Hook</option><option value="sys">📝 System Prompt</option></select></div>
+<div class="qz" data-a="pre">E. Validate refund amount ≤ $500 before execution <select><option value="">— choose —</option><option value="pre">🔒 PreToolUse Hook</option><option value="post">🔍 PostToolUse Hook</option><option value="sys">📝 System Prompt</option></select></div>
+<div class="qz" data-a="sys">F. Suggest FAQ links when appropriate <select><option value="">— choose —</option><option value="pre">🔒 PreToolUse Hook</option><option value="post">🔍 PostToolUse Hook</option><option value="sys">📝 System Prompt</option></select></div>
+<button class="chk">Check My Sort</button> <button class="o rst" style="display:inline;width:auto">Reset</button><span class="score"></span></div></section>
+
+<section class="page" id="p22" data-t="Hub-and-Spoke Architecture" data-g="4 · Multi-Agent Architecture"><h2>Hub-and-Spoke Multi-Agent Architecture</h2><p class="sub">Designing coordinator-subagent systems with context isolation, tool distribution, and error propagation</p>
+<div class="def"><b class="t">Hub-and-Spoke (Coordinator-Subagent) Model</b>An architectural pattern where a <b>central coordinator agent</b> (the hub) receives a complex task, decomposes it into discrete subtasks, and dispatches each subtask to a <b>specialised subagent</b> (a spoke). Each subagent operates with its own isolated context, scoped tools, and focused instructions. The coordinator collects results, handles errors, and synthesises the final output. This is the multi-agent pattern tested on the CCA-F exam.</div>
+<div class="def"><b class="t">Context Isolation</b>Each agent receives <b>only the context it needs</b> to complete its specific subtask. Two critical rules the exam tests: (1) Subagents do <b>NOT automatically inherit the coordinator's conversation history</b> — they start with only what the coordinator explicitly includes in the prompt. (2) Subagents do <b>NOT share memory between invocations</b> — if the coordinator calls the search subagent twice, the second invocation has no knowledge of the first. Every piece of information a subagent needs must be explicitly passed.</div></section>
+
+<section class="page" id="p23" data-t="Coordinator &amp; Subagent Design" data-g="4 · Multi-Agent Architecture"><div class="card"><h3>Coordinator Responsibilities</h3><ul>
+<li><b>Dynamic Subagent Selection</b> — Analyse query requirements and select which subagents to invoke. Do NOT always route through the full pipeline — a simple factual question might only need one subagent.</li>
+<li><b>Research Scope Partitioning</b> — When delegating to multiple subagents, partition the scope to minimise duplication. Assign distinct subtopics or source types to each.</li>
+<li><b>Context Packing</b> — For each subagent, explicitly include the specific question, relevant data, and output format. Nothing is inherited automatically.</li>
+<li><b>Iterative Refinement</b> — Evaluate synthesis output for gaps. If incomplete, re-delegate to subagents with targeted queries and re-invoke synthesis until coverage is sufficient.</li>
+<li><b>Error Handling</b> — Handle partial failures gracefully. Use results from successful subagents and report the gap transparently.</li></ul>
+<h3>Subagent Design Principles</h3>
+<table><tr><th>Principle</th><th>Guideline</th><th>Why</th></tr>
+<tr><td><b>Tool Limit</b></td><td>4-5 tools per subagent maximum</td><td>18+ tools degrades selection accuracy — Claude struggles to pick the right tool from a large set</td></tr>
+<tr><td><b>Context Scope</b></td><td>Only what's needed for this subtask</td><td>Irrelevant context pollutes reasoning and wastes tokens</td></tr>
+<tr><td><b>Role Focus</b></td><td>One clear role per subagent</td><td>"Search agent" with search tools, "data agent" with database tools — not a generalist</td></tr>
+<tr><td><b>Independent Instances</b></td><td>Separate Claude instance per subagent</td><td>Prevents context leakage and enables parallel execution</td></tr></table></div></section>
+
+<section class="page" id="p24" data-t="Implementation: Agent SDK" data-g="4 · Multi-Agent Architecture"><h2>Multi-Agent — Implementation &amp; Error Propagation</h2>
+<div class="card"><h3>Agent SDK — AgentDefinition</h3><p>Anthropic's Agent SDK provides a structured way to define subagents with scoped tools and context:</p>
+<pre><code>// Defining a subagent with scoped tools and context
+const searchAgent = {
+  name: "research_search",
+  description: "Searches academic databases and web sources",
+  allowedTools: ["search_arxiv", "search_web", "fetch_page"],
+  context: "fork",  // Isolated context — does not see coordinator's full state
+  instructions: "Search for papers and articles on the given topic. "
+              + "Return: title, authors, year, key findings, source URL."
+};
+
+const dataAgent = {
+  name: "data_analyst",
+  description: "Analyses structured data and produces statistics",
+  allowedTools: ["query_database", "run_python", "create_chart"],
+  context: "fork",
+  instructions: "Analyse the provided dataset. Return summary statistics "
+              + "and key trends with source attribution."
+};
+
+// Coordinator dispatches with explicitly packed context
+const coordinator = {
+  name: "research_coordinator",
+  allowedTools: ["dispatch_subagent", "synthesise_report"],
+  subagents: [searchAgent, dataAgent]
+};</code></pre></div></section>
+
+<section class="page" id="p25" data-t="Error Propagation &amp; Sessions" data-g="4 · Multi-Agent Architecture"><div class="card"><h3>Error Propagation Patterns</h3><p>The exam tests three error-handling patterns — one correct, two anti-patterns:</p>
+<div class="good"><b>✓ Correct: Structured Error Context</b> — When a subagent fails, it returns a structured error containing: failure type, attempted query, partial results (if any), and suggested next action. The coordinator can retry, reassign, or report the gap to the user with full transparency.</div>
+<div class="trap"><b>✗ Anti-Pattern: Silent Suppression</b> — Dropping the failed subagent's results and presenting the remaining results as if they are complete. The user never knows that one source or aspect was missed. This is the most commonly tested anti-pattern in D1 multi-agent questions.</div>
+<div class="trap"><b>✗ Anti-Pattern: Full Workflow Termination</b> — Killing the entire research task because one subagent out of five failed. If four subagents succeeded, their results are valuable. Terminating everything wastes the successful work.</div>
+<h3>Subagent Lifecycle Hooks</h3><p>The Agent SDK provides lifecycle hooks specifically for subagent management:</p><ul>
+<li><b>SubagentStart</b> — fires when a subagent is spawned. Use to log, validate, or enforce rate limits on subagent invocations before they begin.</li>
+<li><b>SubagentStop</b> — fires when a subagent completes and returns results. Use to validate output schema, strip sensitive data, or log performance.</li>
+<li><b>Subagent-scoped hooks</b> — Subagents can define their own PreToolUse/PostToolUse hooks in their AgentDefinition frontmatter. These are scoped to that subagent only.</li>
+<li><b>Stop hook auto-conversion</b> — Stop hooks in subagent frontmatter automatically convert to SubagentStop events at runtime.</li></ul>
+<h3>PostToolUse for Data Normalisation</h3><p>Different MCP tools return data in different formats — Unix timestamps vs ISO dates vs DD/MM/YYYY, numeric status codes vs strings. Without normalisation, the model must interpret heterogeneous formats on every iteration, introducing inconsistency. A PostToolUse hook normalises all formats before the model sees them: all dates to ISO 8601, all status codes to human-readable strings.</p>
+<h3>Session Management</h3><ul>
+<li><code>--resume &lt;n&gt;</code> — Resume a previous session by ID, maintaining context continuity</li>
+<li><code>fork_session</code> — Create a branching session for exploratory subagent work</li>
+<li><code>/compact</code> — Compress context when the window fills, preserving key facts while reducing token count</li></ul></div></section>
+
+<section class="page" id="p26" data-t="The Five Anti-Patterns" data-g="4 · Multi-Agent Architecture"><h2>Multi-Agent — The Five Anti-Patterns</h2>
+<div class="card"><h3>Anti-Patterns the Exam Tests</h3>
+<table><tr><th>#</th><th>Anti-pattern</th><th>What goes wrong</th><th>Root cause</th></tr>
+<tr><td>1</td><td><b>Narrow Decomposition</b></td><td>Research on "AI in creative industries" covers only visual art, missing music, writing, film</td><td>Coordinator scoped the task too narrowly — not a subagent failure</td></tr>
+<tr><td>2</td><td><b>Tool Overloading</b></td><td>Agent with 18 tools frequently picks the wrong one</td><td>Too many tools on a single agent — distribute across subagents (4-5 each)</td></tr>
+<tr><td>3</td><td><b>Self-Review</b></td><td>Code review misses the same bugs the generator missed</td><td>Same instance reviews its own work — use independent review instance</td></tr>
+<tr><td>4</td><td><b>Silent Suppression</b></td><td>Report presented as complete but one source failed silently</td><td>Error was dropped — must report partial failures with structured context</td></tr>
+<tr><td>5</td><td><b>Full Termination</b></td><td>Entire workflow killed because one subagent failed</td><td>Overreaction to partial failure — use results from successful subagents</td></tr></table>
+<div class="tip"><b>Root Cause Analysis Pattern:</b> When the exam describes incomplete output from a multi-agent system and all subagents succeeded, the root cause is ALWAYS the coordinator's decomposition — not the subagents, not the tools, not the synthesis. The coordinator defined the scope, so the coordinator is at fault.</div>
+<h3>Provenance Tracking</h3><p>In multi-source research systems, the exam expects:</p><ul>
+<li>Every claim annotated with its source (which subagent, which document, which page)</li>
+<li>When statistics from different sources conflict, present both with attribution and publication dates — do not silently pick one</li>
+<li>Require publication dates so the coordinator can weight recency</li>
+<li>Claim-source mappings must be preserved through synthesis</li></ul></div></section>
+
+<section class="page" id="p27" data-t="Dispatch Flow Viewer" data-g="4 · Multi-Agent Architecture"><h2>Multi-Agent Research System — Dispatch Flow Viewer</h2><p class="sub">Watch a coordinator decompose, dispatch, handle an error, and synthesise. Step through each phase of the architecture you'll build in the next activity.</p>
+<div class="card"><b>Scenario:</b> A consulting firm's multi-agent system receives: <i>"Analyse AI impact on creative industries."</i> The coordinator must decompose this across 4 creative domains, dispatch subagents, handle a partial failure, and synthesise with provenance.</div>
+<div class="tabs"><button class="on">◐ Decompose</button><button>◐ Dispatch</button><button>◐ Error</button><button>◐ Synthesise</button></div>
+<div class="card" style="border-radius:0 0 14px 14px;margin-top:0">
+<div class="tp on"><h3>Phase 1: Coordinator Decomposes the Task</h3><p style="text-align:center"><b>COORDINATOR</b> ↓ decomposes into 4 subtasks ↓</p>
+<div class="boxes"><div><b>Visual Art</b><br>3 search tools</div><div><b>Music</b><br>3 search tools</div><div><b>Writing</b><br>3 search tools</div><div><b>Film</b><br>3 search tools</div></div>
+<div class="good">✓ <b>Comprehensive decomposition</b> — All 4 creative domains covered. The anti-pattern would be only dispatching "Visual Art" (narrow decomposition).</div></div>
+<div class="tp"><h3>Phase 2: Coordinator Dispatches Subagents</h3><p>Each subagent is a separate, isolated instance. The coordinator packs the specific question, relevant data, and output format into each prompt — nothing is inherited. Subagents run in parallel.</p><div class="boxes"><div>Visual Art ✓ running</div><div>Music ✓ running</div><div>Writing ✓ running</div><div>Film ✓ running</div></div></div>
+<div class="tp"><h3>Phase 3: Partial Failure Handled</h3><p>One subagent (e.g. Film) fails. It returns a <b>structured error</b>: failure type, attempted query, partial results, suggested next action. The coordinator keeps the three successful results and retries or reports the gap.</p><div class="good">✓ Structured error context — not silent suppression, not full termination.</div></div>
+<div class="tp"><h3>Phase 4: Synthesis with Provenance</h3><p>The synthesis step merges findings from all successful subagents, keeps every claim mapped to its source and publication date, presents conflicting statistics with attribution, and transparently reports any coverage gap.</p></div></div>
+<div class="tip"><b>Build This Next:</b> You've seen all 4 phases of the research system. In the next activity, you'll assemble the architectural components — placing the coordinator, subagents, error handling, and synthesis layer into the correct positions.</div></section>
+
+<section class="page" id="p28" data-t="Anti-Pattern Investigator" data-g="4 · Multi-Agent Architecture"><h2>Anti-Pattern Investigator</h2><p class="sub">Goal: 3 multi-agent systems are failing. Read each scenario, diagnose the anti-pattern, and select the correct root cause. These map directly to the 5 anti-patterns from the Certification Focus.</p>
+<div class="card grp">
+<div class="warn"><b>Case 1: The Incomplete Report</b><br>A research system is tasked with "Analyse global renewable energy trends." The coordinator dispatches 5 subagents — solar, wind, hydro, nuclear, and geothermal. All 5 subagents return successfully with 8-12 findings each. However, the final report only covers solar energy in depth. The coordinator's synthesis output contains 12 findings from the solar subagent and zero from the other four.</div>
+<div class="qz" data-a="B"><button class="o" data-v="A">A) Silent Suppression — the coordinator dropped the other 4 subagents' results</button><button class="o" data-v="B">B) Narrow Decomposition — the coordinator only included solar results in the synthesis prompt</button><button class="o" data-v="C">C) Tool Overloading — each subagent had too many tools</button><button class="o" data-v="D">D) Full Termination — the wind subagent failed and killed the pipeline</button></div>
+<div class="warn"><b>Case 2: The Wrong Tool</b><br>A developer productivity assistant has 18 tools covering code search, database, API testing, deployment, and documentation. When a developer asks "find all usages of the processPayment function," Claude calls <code>query_database</code> instead of <code>grep_codebase</code>. This happens frequently — Claude picks tools from the wrong category about 30% of the time.</div>
+<div class="qz" data-a="C"><button class="o" data-v="A">A) Self-Review — Claude is reviewing its own tool selection</button><button class="o" data-v="B">B) Narrow Decomposition — the coordinator broke the task too narrowly</button><button class="o" data-v="C">C) Tool Overloading — 18 tools on one agent exceeds the 4-5 optimal range</button><button class="o" data-v="D">D) Silent Suppression — the database tool silently returned empty results</button></div>
+<div class="warn"><b>Case 3: The Missed Bug</b><br>A CI/CD pipeline uses Claude Code for automated code review. The same Claude instance first generates code, then reviews it. The review consistently misses a class of off-by-one errors that the generator introduced. An external human reviewer catches these bugs in every PR.</div>
+<div class="qz" data-a="A"><button class="o" data-v="A">A) Self-Review — the same instance reviews its own code, inheriting its blind spots</button><button class="o" data-v="B">B) Full Termination — the review step crashes and skips validation</button><button class="o" data-v="C">C) Narrow Decomposition — the review was scoped too narrowly to catch off-by-one errors</button><button class="o" data-v="D">D) Tool Overloading — the reviewer has too many linting tools and picks the wrong one</button></div>
+<button class="chk">Check All Diagnoses</button><span class="score"></span></div></section>
+
+<section class="page" id="p29" data-t="Scenario-Based Assessment" data-g="Assessment"><h2>Scenario-Based Assessment</h2><p class="sub">6 questions at CCA-F certification difficulty · 70% to pass · Select the best answer</p>
+<div class="card grp">
+<div class="qz" data-a="B"><small>QUESTION 1 OF 6 · CUSTOMER SUPPORT RESOLUTION AGENT</small><p>A financial services company deploys a Claude-powered customer support agent. Regulatory compliance mandates that identity verification must be completed before processing any refund exceeding $500. During penetration testing, the security team discovers that a carefully crafted customer message causes the agent to skip the identity check — even though the system prompt states "always verify identity before processing refunds." The team needs a solution that guarantees the check cannot be bypassed under any circumstances. <br><b>What should the architect implement?</b></p>
+<button class="o" data-v="A">A) Rewrite the system prompt with stronger language: "You MUST ALWAYS verify identity. This is a non-negotiable compliance requirement. NEVER skip this step."</button>
+<button class="o" data-v="B">B) Implement a PreToolUse hook on the refund tool that programmatically checks the identity_verified flag and blocks the call if it is not set</button>
+<button class="o" data-v="C">C) Add 10 few-shot examples to the system prompt showing the agent always verifying identity before processing refunds</button>
+<button class="o" data-v="D">D) Deploy a sentiment analysis classifier that detects when customers are attempting to socially engineer the agent</button></div>
+
+<div class="qz" data-a="B"><small>QUESTION 2 OF 6 · MULTI-AGENT RESEARCH SYSTEM</small><p>A consulting firm builds a multi-agent research system to produce a comprehensive report on "AI impact on creative industries." The coordinator dispatches four subagents to research visual art, music, writing, and film respectively. All four subagents complete successfully with no errors. However, the final report covers visual art in excellent depth (12 findings) but completely omits music, writing, and film. The client rejects the report as incomplete. <br><b>What is the root cause of this incomplete output?</b></p>
+<button class="o" data-v="A">A) The subagents' context windows were too small to hold research findings for all creative industries simultaneously</button>
+<button class="o" data-v="B">B) The coordinator's task decomposition was too narrow — it only dispatched the visual art subtask despite being designed for four</button>
+<button class="o" data-v="C">C) The search tools had a bias toward visual art content, returning insufficient results for other creative fields</button>
+<button class="o" data-v="D">D) The synthesis agent's output format had a token limit that truncated the music, writing, and film sections</button></div>
+
+<div class="qz" data-a="C"><small>QUESTION 3 OF 6 · CLAUDE CODE FOR CI/CD</small><p>A DevOps team integrates Claude Code into their GitHub Actions CI/CD pipeline for automated code review. The workflow step runs <code>claude-code "Review this PR for security vulnerabilities" --output-format json</code>. During local development, the command works perfectly. After deployment to GitHub Actions, the Claude Code step hangs indefinitely and the pipeline times out after 30 minutes. <br><b>What is the most likely cause of the pipeline hanging?</b></p>
+<button class="o" data-v="A">A) The --output-format json flag is incompatible with CI environments and causes a parsing deadlock</button>
+<button class="o" data-v="B">B) GitHub Actions rate-limits API calls and the review request was throttled before it could start</button>
+<button class="o" data-v="C">C) The <code>-p</code> flag was not included — without it, Claude Code waits for interactive terminal input that never arrives in CI</button>
+<button class="o" data-v="D">D) The CLAUDE.md file in the repository contains conflicting instructions that create an infinite review loop</button></div>
+
+<div class="qz" data-a="B"><small>QUESTION 4 OF 6 · CODE GENERATION WITH CLAUDE CODE</small><p>A senior engineer needs to refactor the authentication module in a large enterprise application. The change involves migrating from session-based tokens to JWT across 14 files: 5 middleware files, 4 service files, 3 controller files, and 2 test suites. The files have complex interdependencies — the middleware changes affect how services authenticate, which in turn changes the controller request validation. A previous attempt using file-by-file changes introduced 23 regression bugs because dependency order was not planned. <br><b>Which Claude Code approach should the engineer use?</b></p>
+<button class="o" data-v="A">A) Direct execution mode — open each file sequentially and make changes, running tests after each file</button>
+<button class="o" data-v="B">B) Plan mode — have Claude map all 14 file dependencies and produce a change plan before executing any modifications</button>
+<button class="o" data-v="C">C) Batch mode — submit all 14 files as a batch processing job for parallel modification</button>
+<button class="o" data-v="D">D) Headless mode with --json-schema to generate a machine-parseable diff for each file independently</button></div>
+
+<div class="qz" data-a="C"><small>QUESTION 5 OF 6 · DEVELOPER PRODUCTIVITY WITH CLAUDE</small><p>An engineering team configures a Claude-powered development assistant with 18 tools: 5 code search tools (grep, ripgrep, ast-search, symbol-lookup, definition-finder), 4 database tools (query, schema, migration, seed), 3 API testing tools (http-request, mock-server, contract-test), 3 deployment tools (deploy, rollback, health-check), and 3 documentation tools (search-docs, update-docs, link-checker). Developers report that Claude frequently selects the wrong tool category — using a database query tool to search code, or a deployment tool when an API test was needed. <br><b>What architectural change would MOST improve tool selection accuracy?</b></p>
+<button class="o" data-v="A">A) Expand every tool description to 500+ words with comprehensive usage examples and edge cases</button>
+<button class="o" data-v="B">B) Add a machine learning routing classifier that pre-selects the correct tool category before calling Claude</button>
+<button class="o" data-v="C">C) Distribute tools across role-specific subagents — a search subagent (5 tools), data subagent (4 tools), test subagent (3 tools) — and have the coordinator dispatch to the right agent</button>
+<button class="o" data-v="D">D) Increase the model temperature to 0.9 to encourage more diverse and exploratory tool selection behaviour</button></div>
+
+<div class="qz" data-a="C"><small>QUESTION 6 OF 6 · STRUCTURED DATA EXTRACTION</small><p>An enterprise builds an agentic invoice extraction system. The system uses a validation-retry loop: extract data from the invoice image → validate against the JSON schema → if validation fails, retry extraction with the error feedback. The system achieves 98% accuracy on most fields. However, the field "purchase_order_number" consistently returns empty/null across an entire category of invoices, even after 5 retry attempts with detailed error feedback explaining that the field is required. <br><b>Why does the validation-retry pattern fail to extract "purchase_order_number" for this category?</b></p>
+<button class="o" data-v="A">A) The JSON schema defines purchase_order_number as a required string, but it should be typed as ['string', 'null'] for optional fields</button>
+<button class="o" data-v="B">B) The model temperature is too low for creative interpretation of non-standard invoice layouts</button>
+<button class="o" data-v="C">C) The purchase order number is genuinely absent from these invoices — the information does not exist in the source document, and no amount of retrying can extract what isn't there</button>
+<button class="o" data-v="D">D) The retry feedback is phrased too aggressively, causing the model to hallucinate a value rather than return null</button></div>
+<button class="chk" style="background:#0f9d6b">Submit Assessment</button><span class="score"></span></div></section>
+
+<div class="pager" id="pager"></div>
+</main>
+
+<script>
+const pages=[...document.querySelectorAll('.page')],nav=document.getElementById('nav');
+let lastG='';
+pages.forEach((p,i)=>{
+  if(p.dataset.g!==lastG){lastG=p.dataset.g;const g=document.createElement('div');g.className='g';g.textContent=lastG;nav.appendChild(g)}
+  const a=document.createElement('a');a.href='#'+p.id;a.textContent=p.dataset.t;a.dataset.i=i;nav.appendChild(a);
+});
+function show(){
+  let id=location.hash.slice(1)||'p1',i=pages.findIndex(p=>p.id===id);if(i<0)i=0;
+  pages.forEach((p,k)=>p.classList.toggle('on',k===i));
+  nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',+a.dataset.i===i));
+  const pg=document.getElementById('pager');
+  pg.innerHTML=(i>0?`<a href="#${pages[i-1].id}">← ${pages[i-1].dataset.t}</a>`:'<span></span>')+(i<pages.length-1?`<a href="#${pages[i+1].id}">${pages[i+1].dataset.t} →</a>`:'<span></span>');
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',show);show();
+
+/* Decision matrix */
+const mq=[['Is the path predetermined?','Can you define every step at design time, or does the path depend on what the customer says?'],
+['Is the number of steps fixed?','Does every session use the same number of tool calls, or does it vary from 1 to 15?'],
+['Does your code decide what happens next?','Or does the model need to reason about the conversation to decide the next action?'],
+['Is cost predictable per session?','Can you estimate token usage in advance, or does it vary wildly by conversation?']];
+const ma=[null,null,null,null],mx=document.getElementById('matrix');
+mq.forEach((q,i)=>{const d=document.createElement('div');d.className='q';
+d.innerHTML=`<div><b>${q[0]}</b><br>${q[1]}</div><div class="yn"><button data-v="1">Yes</button><button data-v="0">No</button></div>`;
+d.querySelectorAll('button').forEach(b=>b.onclick=()=>{ma[i]=+b.dataset.v;d.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));mr()});mx.appendChild(d)});
+function mr(){const r=document.getElementById('mres'),n=ma.filter(v=>v!==null).length,yes=ma.filter(v=>v===1).length;
+r.style.display='block';
+if(n<4){r.textContent=`${n} of 4 answered — ${yes} point to a workflow so far.`;return}
+r.innerHTML=yes>=3?'<b>Recommendation: Workflow.</b> The path is known at design time, so use prompt chaining or routing.':yes<=1?'<b>Recommendation: Agent.</b> The path depends on the customer, the number of steps varies, the model must reason about what comes next, and cost varies. For RetailCo support, answering No to all four is the expected result.':'<b>Mixed signals.</b> Consider routing (fixed handlers, dynamic selection) or an orchestrator-workers hybrid.'}
+
+/* Pattern matcher */
+const pats=['Prompt Chaining','Routing','Parallelisation','Orchestrator-Workers','Autonomous Agent'];
+const ms=[['Nightly CSV → validate → transform → load. Same 3 steps every run.',0],['Email arrives → classify billing/shipping/technical → dispatch to handler.',1],['Analyse 5 contract sections simultaneously, merge findings.',2],['Break complex research into sub-tasks, dispatch workers, synthesise.',3],['RetailCo customer support — the scenario you just evaluated. Path depends on customer.',4]];
+const mt=document.getElementById('matcher');
+mt.innerHTML=ms.map((s,i)=>`<div class="row" id="r${i}"><b>${i+1}</b><span>${s[0]}</span><select><option value="">Select pattern…</option>${pats.map((p,k)=>`<option value="${k}">${p}</option>`).join('')}</select></div>`).join('')+'<button class="btn" id="mchk">Check My Design</button><button class="btn2" id="mrst">Reset</button><div class="res" id="mfb"></div>';
+document.getElementById('mchk').onclick=()=>{let ok=0;ms.forEach((s,i)=>{const r=document.getElementById('r'+i),v=r.querySelector('select').value;r.classList.remove('ok','no');if(v!==''){const g=+v===s[1];r.classList.add(g?'ok':'no');ok+=g}});const f=document.getElementById('mfb');f.style.display='block';f.textContent=ok===5?'All 5 correct. Fixed steps → chaining; fixed routes → routing; independent sub-tasks → parallelisation; model-planned sub-tasks → orchestrator-workers; open-ended path → agent.':`${ok} of 5 correct. Re-check path predictability for the red items.`};
+document.getElementById('mrst').onclick=()=>{mt.querySelectorAll('select').forEach(s=>s.value='');mt.querySelectorAll('.row').forEach(r=>r.classList.remove('ok','no'));document.getElementById('mfb').style.display='none'};
+
+/* Timeline */
+const T=[
+{s:'ITERATION 1: Customer sends refund request',st:'messages = [ {role:"user", content:"I want to return order #4521 and get a refund."} ] → Sending to API with 4 tools…',r:'{ "stop_reason": "tool_use", "content": [ {"type":"text","text":"Let me look up that order."}, {"type":"tool_use","id":"toolu_01","name":"lookup_order","input":{"order_id":"ORD-4521"}} ] }',f:'[Loop] stop_reason: tool_use → CONTINUE  [Tool] Executing: lookup_order(ORD-4521)'},
+{s:'ITERATION 2: Order found, tool result appended',st:'messages = [ user request, assistant(tool_use lookup_order), user(tool_result: order eligible) ] → Sending to API…',r:'{ "stop_reason": "tool_use", "content": [ {"type":"tool_use","id":"toolu_02","name":"initiate_refund","input":{"order_id":"ORD-4521"}} ] }',f:'[Loop] stop_reason: tool_use → CONTINUE  [Tool] Executing: initiate_refund(ORD-4521)'},
+{s:'ITERATION 3: Refund confirmed, tool result appended',st:'messages = [ …previous 4 messages, assistant(tool_use initiate_refund), user(tool_result: refund initiated) ] → Sending to API…',r:'{ "stop_reason": "end_turn", "content": [ {"type":"text","text":"Your refund for order #4521 has been initiated."} ] }',f:'[Loop] stop_reason: end_turn → STOP  Return text to customer'}];
+let ti=0,tv='st';
+function tr(){const t=T[ti];document.getElementById('tl').innerHTML=`<span class="k">${t.s}</span><br><br>${tv==='st'?t.st:t.r}<br><br><span class="m">${t.f}</span>`;document.getElementById('tl-n').textContent=`Step ${ti+1} of 3`;
+document.getElementById('tl-a').style.color=tv==='st'?'#4dd8e3':'';document.getElementById('tl-b').style.color=tv==='r'?'#4dd8e3':''}
+document.getElementById('tl-x').onclick=()=>{ti=Math.min(2,ti+1);tr()};document.getElementById('tl-p').onclick=()=>{ti=Math.max(0,ti-1);tr()};
+document.getElementById('tl-a').onclick=()=>{tv='st';tr()};document.getElementById('tl-b').onclick=()=>{tv='r';tr()};tr();
+
+/* Code completion */
+const B=[
+['stop_reason === "end_turn"','stop_reason === "tool_use"','content[0].type === "text"','text.includes("done")'],
+['tool_use_id: block.id','tool_use_id: response.id','id: block.name','tool_use_id: messages.length'],
+['is_error: true','is_error: false','status: "ok"','retry: true'],
+['response.content','response.content[0].text','toolResults','response.stop_reason']];
+const BA=[0,0,0,0];
+B.forEach((o,i)=>{const s=document.createElement('select');s.innerHTML='<option value="">select…</option>'+o.map((t,k)=>`<option value="${k}">${t}</option>`).join('');document.getElementById('b'+i).appendChild(s)});
+document.getElementById('chk').onclick=()=>{let ok=0;B.forEach((o,i)=>{const s=document.querySelector('#b'+i+' select');s.style.background=s.value===''?'':(+s.value===BA[i]?'#d6f5e1':'#fddcd5');ok+=+s.value===BA[i]&&s.value!==''});
+const f=document.getElementById('cres');f.style.display='block';f.innerHTML=ok===4?'<b>All 4 correct.</b> end_turn terminates the loop, tool_use_id links each result to its request, is_error: true flags failures, and the full assistant content (including tool_use blocks) is appended before the results.':`<b>${ok} of 4 correct.</b> Review the stop_reason table and the tool result format.`};
+document.getElementById('rst').onclick=()=>{document.querySelectorAll('#p13 select').forEach(s=>{s.value='';s.style.background=''});document.getElementById('cres').style.display='none'};
+
+/* ---- Pages 14-29: tabs + quiz engine ---- */
+document.querySelectorAll('.tabs').forEach(t=>{const bs=[...t.querySelectorAll('button')],ps=[...t.parentElement.querySelectorAll('.tp')];
+ bs.forEach((b,i)=>b.onclick=()=>{bs.forEach((x,j)=>x.classList.toggle('on',i===j));ps.forEach((x,j)=>x.classList.toggle('on',i===j))})});
+document.querySelectorAll('.grp').forEach(g=>{
+ g.querySelectorAll('.qz').forEach(q=>q.querySelectorAll('.o').forEach(o=>o.onclick=()=>{
+  q.querySelectorAll('.o').forEach(x=>x.classList.remove('sel','right','wrong'));o.classList.add('sel');q.dataset.v=o.dataset.v}));
+ g.querySelectorAll('.qz select').forEach(s=>s.onchange=()=>{s.closest('.qz').dataset.v=s.value});
+ g.querySelector('.chk').onclick=()=>{let n=0,qs=g.querySelectorAll('.qz');
+  qs.forEach(q=>{const ok=q.dataset.v===q.dataset.a;if(ok)n++;
+   const s=q.querySelector('select');if(s){s.classList.remove('right','wrong');s.classList.add(ok?'right':'wrong')}
+   q.querySelectorAll('.o').forEach(o=>{o.classList.remove('sel');if(o.dataset.v===q.dataset.a)o.classList.add('right');else if(o.dataset.v===q.dataset.v)o.classList.add('wrong')})});
+  g.querySelector('.score').textContent='Score: '+n+'/'+qs.length+' ('+Math.round(100*n/qs.length)+'%)'};
+ const r=g.querySelector('.rst');if(r)r.onclick=()=>{g.querySelectorAll('.qz').forEach(q=>{delete q.dataset.v;const s=q.querySelector('select');if(s){s.value='';s.classList.remove('right','wrong')}});g.querySelector('.score').textContent=''};
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,2272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Domain 1 - Agentic Architecture and Orchestration | CCAR-F Certification</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;background:#eef2f5;color:#24343a}
+
+/* ---------- Sidebar (from page-1) ---------- */
+.sidebar{position:fixed;top:0;left:0;z-index:30;width:315px;height:100vh;background:#003b4b;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#237083 #003b4b;color:#d0e0e6;transition:transform .25s ease}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-track{background:#003b4b}
+.sidebar::-webkit-scrollbar-thumb{background:#267286;border-radius:5px}
+.side-header{padding:19px 18px 14px;background:#003b4b}
+.brand{color:#a6bec6;font-size:12px;font-weight:bold;letter-spacing:.4px;margin-bottom:9px}
+.domain-title{color:#f1f7fa;font-size:16px;line-height:21px;font-weight:bold;margin-bottom:9px}
+.badges{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.badge{padding:5px 13px;border-radius:20px;font-size:12px;font-weight:bold;white-space:nowrap}
+.badge-reading{background:#464bc1;color:#fff}
+.badge-progress{background:#00a5b2;color:#e9ffff}
+.overview{margin-top:29px;padding:12px 18px;background:#034657;color:#91abb5;font-size:12px;font-weight:bold;letter-spacing:.8px}
+.nav-top,.nav-item{text-decoration:none;display:flex;align-items:center}
+.nav-top{gap:13px;padding:11px 18px;border-left:3px solid transparent;color:#c3d7df;font-size:13px;font-weight:bold}
+.nav-top.active{background:#07596a;border-left-color:#00a9b8;color:#f1f7fa}
+.section{padding-top:17px}
+.section:last-child{padding-bottom:25px}
+.section-title{padding:0 18px;margin-bottom:13px;color:#91aeb8;font-size:12px;font-weight:bold;letter-spacing:.7px}
+.nav-item{gap:12px;min-height:35px;padding:8px 36px 8px 33px;border-left:3px solid transparent;color:#c3d7df;font-size:13px;line-height:18px;cursor:pointer;transition:background .2s}
+.nav-item:hover,.nav-top:hover{background:#075263;color:#fff}
+.nav-item.active{background:#07596a;border-left-color:#00a9b8;color:#f1f7fa;font-weight:bold}
+.nav-icon{width:14px;min-width:14px;text-align:center;font-size:12px}
+
+/* ---------- Content ---------- */
+.content{margin-left:315px;min-height:100vh}
+.menu-btn{display:none;position:fixed;top:10px;left:10px;z-index:40;border:0;border-radius:8px;background:#003b4b;color:#fff;font-size:20px;line-height:1;width:42px;height:42px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.overlay{display:none;position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45)}
+.course-header{background:#003b4b;color:#fff;padding:34px max(4vw,24px) 30px}
+.course-header .eyebrow{color:#a6bec6;font-size:12px;font-weight:bold;letter-spacing:.8px;margin-bottom:10px}
+.course-header h1{font-size:clamp(24px,3.4vw,36px);line-height:1.2;margin-bottom:14px}
+.course-header .badge{font-size:12px}
+.page-label{max-width:1050px;margin:0 auto;padding:18px 18px 0;display:flex;align-items:center;gap:12px;color:#5d7780;font-size:12px;font-weight:bold;letter-spacing:.06em;text-transform:uppercase}
+.page-label span{background:#dbe7ec;color:#0b4a5d;padding:4px 12px;border-radius:999px;white-space:nowrap}
+.page-label em{font-style:normal;font-weight:600;text-transform:none;letter-spacing:0;font-size:13px}
+.page-label:after{content:"";flex:1;height:1px;background:#cfdde3}
+.doc-page{border-bottom:1px solid transparent}
+.page-host{display:block}
+.end-note{text-align:center;padding:26px 16px 40px;color:#64767b;font-size:13px}
+
+@media (max-width:900px){
+  .sidebar{transform:translateX(-100%);width:min(315px,86vw)}
+  body.nav-open .sidebar{transform:none}
+  body.nav-open .overlay{display:block}
+  .content{margin-left:0}
+  .menu-btn{display:block}
+  .course-header{padding-left:64px}
+}
+@media print{
+  .sidebar,.menu-btn,.overlay{display:none!important}
+  .content{margin:0}
+  body{background:#fff}
+  .doc-page{break-after:page;page-break-after:always}
+  .page-label{display:none}
+}
+</style>
+</head>
+<body>
+
+<button class="menu-btn" id="menuBtn" aria-label="Open navigation">&#9776;</button>
+<div class="overlay" id="overlay"></div>
+
+<aside class="sidebar" id="sidebar" aria-label="Course navigation">
+  <div class="side-header">
+    <div class="brand">CCAR-F CERTIFICATION</div>
+    <div class="domain-title">Domain 1 - Agentic Architecture and Orchestration</div>
+    <div class="badges">
+      <span class="badge badge-reading">📖 Deep Reading</span>
+      <span class="badge badge-progress">27% · ~16 Qs</span>
+    </div>
+  </div>
+  <div class="overview">OVERVIEW</div>
+<a class="nav-top" href="#" data-host="p2-1" data-find=""><span>📋</span><span>Reading Guide</span></a>
+<div class="section"><div class="section-title">1 - AGENTIC LOOPS</div>
+<a class="nav-item" href="#" data-host="p2-2" data-find="What Is an Agentic Loop?"><span class="nav-icon">📘</span><span>What Is an Agentic Loop?</span></a>
+<a class="nav-item" href="#" data-host="p2-4" data-find="The Only Reliable Signal"><span class="nav-icon">⚙️</span><span>stop_reason Deep Dive</span></a>
+<a class="nav-item" href="#" data-host="p3" data-find="Three Anti-Patterns the Exam"><span class="nav-icon">🎯</span><span>Three Anti-Patterns</span></a>
+<a class="nav-item" href="#" data-host="p3" data-find="The Premature Termination Bug"><span class="nav-icon">🔬</span><span>The Premature Termination Bug</span></a>
+<a class="nav-item" href="#" data-host="p4" data-find="Concept 1"><span class="nav-icon">📚</span><span>Watch &amp; Read Resources</span></a>
+</div>
+<div class="section"><div class="section-title">2 - MULTI-AGENT SYSTEMS</div>
+<a class="nav-item" href="#" data-host="p4" data-find="Hub-and-Spoke Multi-Agent Architecture"><span class="nav-icon">📘</span><span>Hub-and-Spoke Architecture</span></a>
+<a class="nav-item" href="#" data-host="p4" data-find="Context Isolation &amp; Explicit Passing"><span class="nav-icon">⚙️</span><span>Context Isolation &amp; Passing</span></a>
+<a class="nav-item" href="#" data-host="p5" data-find="The Narrow Decomposition Trap"><span class="nav-icon">🎯</span><span>Narrow Decomposition Trap</span></a>
+<a class="nav-item" href="#" data-host="p5" data-find="The Incomplete Report"><span class="nav-icon">🔬</span><span>The Incomplete Report</span></a>
+<a class="nav-item" href="#" data-host="p5" data-find="Concept 2"><span class="nav-icon">📚</span><span>Watch &amp; Read Resources</span></a>
+</div>
+<div class="section"><div class="section-title">3 - ENFORCEMENT &amp; HOOKS</div>
+<a class="nav-item" href="#" data-host="p5" data-find="Programmatic vs Prompt"><span class="nav-icon">📘</span><span>Programmatic vs Prompt</span></a>
+<a class="nav-item" href="#" data-host="p6" data-find="PreToolUse &amp; PostToolUse Hook Mechanics"><span class="nav-icon">⚙️</span><span>PreToolUse &amp; PostToolUse</span></a>
+<a class="nav-item" href="#" data-host="p6" data-find="The 8% Failure Rate"><span class="nav-icon">🎯</span><span>The 8% Failure Rate</span></a>
+<a class="nav-item" href="#" data-host="p6" data-find="Hook Decision Framework"><span class="nav-icon">🔬</span><span>Hook Decision Framework</span></a>
+<a class="nav-item" href="#" data-host="p6" data-find="Concept 3"><span class="nav-icon">📚</span><span>Watch &amp; Read Resources</span></a>
+</div>
+<div class="section"><div class="section-title">4 - DECOMPOSITION &amp; SESSIONS</div>
+<a class="nav-item" href="#" data-host="p7" data-find="Task Decomposition Strategies"><span class="nav-icon">📘</span><span>Task Decomposition</span></a>
+<a class="nav-item" href="#" data-host="p7" data-find="Session State, Resumption"><span class="nav-icon">⚙️</span><span>Session State &amp; CI/CD</span></a>
+<a class="nav-item" href="#" data-host="p7" data-find="Attention Dilution"><span class="nav-icon">🎯</span><span>Attention Dilution Fix</span></a>
+<a class="nav-item" href="#" data-host="p7" data-find="Claude Code Operating Modes in Practice"><span class="nav-icon">🔬</span><span>Claude Code Operating Modes</span></a>
+<a class="nav-item" href="#" data-host="p7" data-find="Concept 4"><span class="nav-icon">📚</span><span>Watch &amp; Read Resources</span></a>
+</div>
+</aside>
+
+<div class="content">
+  <header class="course-header">
+    <div class="eyebrow">CCAR-F CERTIFICATION</div>
+    <h1>Domain 1 - Agentic Architecture and Orchestration</h1>
+    <div class="badges">
+      <span class="badge badge-reading">📖 Deep Reading</span>
+      <span class="badge badge-progress">27% · ~16 Qs</span>
+    </div>
+  </header>
+
+<section class="doc-page" id="page-2"><div class="page-label"><span>Page 2 of 7</span><em>Reading Module Overview, Agentic Loop &amp; stop_reason</em></div><div class="page-host" id="p2-1"></div><div class="page-host" id="p2-2"></div><div class="page-host" id="p2-3"></div><div class="page-host" id="p2-4"></div></section>
+<section class="doc-page" id="page-3"><div class="page-label"><span>Page 3 of 7</span><em>Agentic Loop in Code, Anti-Patterns &amp; Case Study</em></div><div class="page-host" id="p3"></div></section>
+<section class="doc-page" id="page-4"><div class="page-label"><span>Page 4 of 7</span><em>Learning Resources &amp; Hub-and-Spoke Architecture</em></div><div class="page-host" id="p4"></div></section>
+<section class="doc-page" id="page-5"><div class="page-label"><span>Page 5 of 7</span><em>Multi-Agent Orchestration &amp; Enforcement</em></div><div class="page-host" id="p5"></div></section>
+<section class="doc-page" id="page-6"><div class="page-label"><span>Page 6 of 7</span><em>Hooks, Workflow Enforcement &amp; Resources</em></div><div class="page-host" id="p6"></div></section>
+<section class="doc-page" id="page-7"><div class="page-label"><span>Page 7 of 7</span><em>Task Decomposition, Sessions &amp; Practice Check</em></div><div class="page-host" id="p7"></div></section>
+
+  <div class="end-note">End of Domain 1 &mdash; Agentic Architecture and Orchestration</div>
+</div>
+
+<template id="tpl-p2-1"><style>
+    :host {
+      --bg-page: #f5f7fa;
+      --bg-card: #ffffff;
+      --hero-bg-top: #eef6fa;
+      --badge-green: #1b6b50;
+      --badge-blue: #3b4f8c;
+      --text-primary: #0f172a;
+      --text-body: #334155;
+      --text-accent: #1e7898;
+      --table-header: #12485c;
+      --border-light: #e2e8f0;
+      --row-alt: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    .pg {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-body);
+      line-height: 1.6;
+      padding: 2.5rem 1.25rem;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 2rem 2.25rem;
+      margin-bottom: 1.75rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    /* Hero Banner */
+    .hero-card {
+      background: linear-gradient(180deg, var(--hero-bg-top) 0%, #ffffff 100%);
+      text-align: center;
+    }
+
+    .badge-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.1rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .badge-green {
+      background-color: var(--badge-green);
+    }
+
+    .badge-blue {
+      background-color: var(--badge-blue);
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.4rem;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      color: var(--text-accent);
+      font-size: 0.98rem;
+      font-weight: 500;
+      margin-bottom: 1.75rem;
+    }
+
+    /* 2x2 Task Cards Grid */
+    .task-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      text-align: left;
+    }
+
+    .task-item {
+      background-color: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      font-size: 0.9rem;
+      color: var(--text-body);
+    }
+
+    .task-item strong {
+      color: var(--text-primary);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background-color: #e2e8f0;
+      color: #0f172a;
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      font-size: 0.86em;
+    }
+
+    /* How to Use Section */
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--table-header);
+      margin-bottom: 0.85rem;
+    }
+
+    p {
+      margin-bottom: 0.9rem;
+      font-size: 0.96rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    p strong {
+      color: var(--text-primary);
+    }
+
+    /* Seven Task Statements Table */
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    thead {
+      background-color: var(--table-header);
+      color: #ffffff;
+    }
+
+    th {
+      text-align: left;
+      padding: 0.8rem 1rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: var(--row-alt);
+    }
+
+    .task-num {
+      font-weight: 600;
+      color: var(--text-primary);
+      width: 12%;
+    }
+
+    .heat-cell {
+      white-space: nowrap;
+      font-weight: 500;
+      color: var(--text-primary);
+      width: 28%;
+    }
+
+    @media (max-width: 680px) {
+      .task-grid {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 1.5rem;
+      }
+      h1 {
+        font-size: 1.6rem;
+      }
+    }
+  
+:host{display:block}.pg{background:transparent!important;margin:0!important;min-height:0!important}</style><div class="pg">
+
+  <div class="container">
+
+    <!-- Top Hero Card -->
+    <section class="card hero-card">
+      <div class="badge-row">
+        <span class="badge badge-green">Domain 1 &middot; 27% of Exam &middot; 16 of 60 Questions</span>
+        <span class="badge badge-blue">&#128214; Deep Reading Companion</span>
+      </div>
+
+      <h1>Agentic Architecture &amp; Orchestration</h1>
+      <p class="subtitle">The definitive reading guide &mdash; with embedded videos, real scenarios, and exam-trap walkthroughs</p>
+
+      <div class="task-grid">
+        <div class="task-item">
+          <strong>Task 1.1 &mdash; Agentic Loops</strong> &mdash; The lifecycle, <code>stop_reason</code> as the only reliable signal, and three anti-patterns the exam always tests
+        </div>
+        <div class="task-item">
+          <strong>Tasks 1.2 &amp; 1.3 &mdash; Multi-Agent</strong> &mdash; Hub-and-spoke architecture, context isolation, coordinator responsibilities, and the narrow decomposition trap
+        </div>
+        <div class="task-item">
+          <strong>Tasks 1.4 &amp; 1.5 &mdash; Enforcement</strong> &mdash; Hooks vs prompts, PreToolUse/PostToolUse mechanics, structured handoffs, and the exam's overriding philosophy
+        </div>
+        <div class="task-item">
+          <strong>Tasks 1.6 &amp; 1.7 &mdash; Decomposition</strong> &mdash; Task breakdown strategies, session state management, Claude Code modes, and attention dilution fixes
+        </div>
+      </div>
+    </section>
+
+    <!-- How to Use This Reading Module -->
+    <section class="card">
+      <h2>How to Use This Reading Module</h2>
+      <p>
+        This is not a wall of text. Each section mixes concept reading, production scenarios, myth busters, and video resources you can watch alongside. The <strong>Architect's Notebook</strong> callouts contain insights that experienced architects have found essential &mdash; they're the margin notes you'd write yourself after your first read-through.
+      </p>
+      <p>
+        The assessment at the end contains 6 scenario-based questions at CCAR-F difficulty. You need 70% (4/6) to pass. These questions reward reading comprehension, not memorisation.
+      </p>
+      <p>
+        <strong>Estimated reading time:</strong> 45&ndash;60 minutes. Budget 90 minutes if you watch the recommended videos inline.
+      </p>
+    </section>
+
+    <!-- Seven Task Statements Covered -->
+    <section class="card">
+      <h2>Seven Task Statements Covered</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th>Topic</th>
+              <th>Exam Heat</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="task-num">1.1</td>
+              <td>Agentic Loops &amp; <code>stop_reason</code></td>
+              <td class="heat-cell">&#128293;&#128293;&#128293; Very High</td>
+            </tr>
+            <tr>
+              <td class="task-num">1.2</td>
+              <td>Multi-Agent Orchestration</td>
+              <td class="heat-cell">&#128293;&#128293;&#128293; Very High</td>
+            </tr>
+            <tr>
+              <td class="task-num">1.3</td>
+              <td>Subagent Invocation &amp; Context Passing</td>
+              <td class="heat-cell">&#128293;&#128293; High</td>
+            </tr>
+            <tr>
+              <td class="task-num">1.4</td>
+              <td>Workflow Enforcement &amp; Handoff</td>
+              <td class="heat-cell">&#128293;&#128293;&#128293; Very High</td>
+            </tr>
+            <tr>
+              <td class="task-num">1.5</td>
+              <td>Agent SDK Hooks</td>
+              <td class="heat-cell">&#128293;&#128293; High</td>
+            </tr>
+            <tr>
+              <td class="task-num">1.6</td>
+              <td>Task Decomposition Strategies</td>
+              <td class="heat-cell">&#128293;&#128293; High</td>
+            </tr>
+            <tr>
+              <td class="task-num">1.7</td>
+              <td>Session State &amp; Resumption</td>
+              <td class="heat-cell">&#128293; Moderate</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+
+</div></template>
+<template id="tpl-p2-2"><style>
+    :host {
+      --bg-page: #f5f7fa;
+      --bg-card: #ffffff;
+      --text-primary: #0f172a;
+      --text-body: #334155;
+      --text-accent: #1e7898;
+      --table-header: #12485c;
+      --border-light: #e2e8f0;
+      --row-alt: #f8fafc;
+      --info-bg: #eef7fb;
+      --info-border: #1e7898;
+      --notebook-bg: #fffbeb;
+      --notebook-border: #f59e0b;
+      --notebook-title: #b45309;
+      --heat-bg: #fef3c7;
+      --heat-border: #fde68a;
+      --heat-text: #92400e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    .pg {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-body);
+      line-height: 1.6;
+      padding: 2.5rem 1.25rem;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 2rem 2.25rem;
+      margin-bottom: 1.75rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    /* Page Header */
+    .page-header {
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--table-header);
+      margin-bottom: 0.25rem;
+    }
+
+    .subtitle {
+      color: var(--text-accent);
+      font-size: 0.96rem;
+      font-weight: 500;
+      margin-bottom: 0.85rem;
+    }
+
+    .freq-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background-color: var(--heat-bg);
+      border: 1px solid var(--heat-border);
+      color: var(--heat-text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+    }
+
+    /* Blue Left-Border Definition Box */
+    .definition-box {
+      background-color: var(--info-bg);
+      border-left: 4px solid var(--info-border);
+      border-radius: 0 8px 8px 0;
+      padding: 1.15rem 1.35rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .definition-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--table-header);
+      margin-bottom: 0.4rem;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--table-header);
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      margin-bottom: 0.95rem;
+      font-size: 0.96rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    p strong, td strong {
+      color: var(--text-primary);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background-color: #e2e8f0;
+      color: #0f4c81;
+      padding: 0.12rem 0.38rem;
+      border-radius: 4px;
+      font-size: 0.86em;
+    }
+
+    /* Lifecycle Table */
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+      margin: 1rem 0 1.5rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    thead {
+      background-color: var(--table-header);
+      color: #ffffff;
+    }
+
+    th {
+      text-align: left;
+      padding: 0.8rem 1rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: var(--row-alt);
+    }
+
+    .col-step {
+      width: 24%;
+      white-space: nowrap;
+    }
+
+    .col-owner {
+      width: 22%;
+      color: #475569;
+    }
+
+    /* Architect's Notebook & Exception Callouts */
+    .notebook {
+      background-color: var(--notebook-bg);
+      border: 1px solid var(--heat-border);
+      border-left: 4px solid var(--notebook-border);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+      margin-top: 1.25rem;
+    }
+
+    .notebook-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--notebook-title);
+      margin-bottom: 0.4rem;
+    }
+
+    @media (max-width: 680px) {
+      .card {
+        padding: 1.5rem;
+      }
+      h1 {
+        font-size: 1.55rem;
+      }
+      .col-step {
+        white-space: normal;
+      }
+    }
+  
+:host{display:block}.pg{background:transparent!important;margin:0!important;min-height:0!important}</style><div class="pg">
+
+  <div class="container">
+
+    <!-- Top Card: Agentic Loop & Lifecycle -->
+    <section class="card">
+      <header class="page-header">
+        <h1>What Is an Agentic Loop?</h1>
+        <p class="subtitle">Task 1.1 &mdash; The core execution cycle that powers every Claude-based agent</p>
+        <span class="freq-badge">Exam Frequency: &#9679;&#9679;&#9679;&#9679; Very High</span>
+      </header>
+
+      <div class="definition-box">
+        <div class="definition-title">Agentic Loop</div>
+        <p>
+          The core execution cycle behind every Claude-based agent. It is <strong>deterministic control flow defined in code</strong> &mdash; not a prompt trick, not a retry loop, not a chatbot turn. Your code sends a request to Claude, inspects the <code>stop_reason</code> field on every response, executes any requested tools, feeds results back, and repeats until Claude signals completion. Get this lifecycle right and most of Domain 1 falls into place.
+        </p>
+      </div>
+
+      <h2>The Four-Step Lifecycle</h2>
+      <p>Every agentic loop repeats these four steps until the task is complete:</p>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Step</th>
+              <th>What Happens</th>
+              <th>Who Controls It</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-step"><strong>1. Send Request</strong></td>
+              <td>Call the Messages API with the full conversation history &mdash; system prompt, prior messages, and any tool results from the last iteration.</td>
+              <td class="col-owner">Your code</td>
+            </tr>
+            <tr>
+              <td class="col-step"><strong>2. Inspect <code>stop_reason</code></strong></td>
+              <td>Read <code>stop_reason</code> in the response. This is the only reliable signal for what happens next.</td>
+              <td class="col-owner">Your code reads it;<br />Claude sets it</td>
+            </tr>
+            <tr>
+              <td class="col-step"><strong>3. If <code>tool_use</code> &rarr; Execute</strong></td>
+              <td>Claude wants to call one or more tools. Execute them, append results to conversation history, and loop back to Step 1.</td>
+              <td class="col-owner">Your code executes;<br />Claude chose</td>
+            </tr>
+            <tr>
+              <td class="col-step"><strong>4. If <code>end_turn</code> &rarr; Stop</strong></td>
+              <td>Claude has finished. The loop terminates. Present the final response to the user.</td>
+              <td class="col-owner">Claude signals;<br />your code stops</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="notebook">
+        <div class="notebook-label">&#128221; Architect's Notebook</div>
+        <p>
+          Step 3 is where loops break in production. Tool results <strong>must</strong> be appended to conversation history. If you miss that, Claude can't reason about new information on the next iteration &mdash; the model never sees what the tool returned, so it has nothing new to act on. This is the single most common implementation bug.
+        </p>
+      </div>
+    </section>
+
+    <!-- Bottom Card: Model-Driven vs Pre-Configured Decision-Making -->
+    <section class="card">
+      <h2>Model-Driven vs Pre-Configured Decision-Making</h2>
+      <p>
+        In an agentic loop, Claude decides which tool to call based on the current context. That's <strong>model-driven decision-making</strong> &mdash; the model reads the task, evaluates the available tools, and picks one. Compare that to <strong>pre-configured decision trees</strong> or <strong>fixed tool sequences</strong>, where the developer hard-codes which tool runs when.
+      </p>
+      <p>
+        The exam favours model-driven approaches because they adapt to situations the developer never mapped out. Claude handles edge cases and chains tools in orders nobody planned. There is one critical exception worth memorising:
+      </p>
+
+      <div class="notebook">
+        <p>
+          <strong>The Exception:</strong> When business logic demands deterministic compliance &mdash; financial operations, security checks, regulatory requirements &mdash; <strong>programmatic enforcement (hooks)</strong> overrides model-driven flexibility. This is the exam's overriding philosophy and appears across all five domains. Task 1.4 covers this in detail.
+        </p>
+      </div>
+    </section>
+
+  </div>
+
+</div></template>
+<template id="tpl-p2-3"><style>
+    :host {
+      --bg-page: #f5f7fa;
+      --bg-card: #ffffff;
+      --text-primary: #0f172a;
+      --text-body: #334155;
+      --table-header: #12485c;
+      --border-light: #e2e8f0;
+      --row-alt: #f8fafc;
+      --misconception-bg: #fef2f2;
+      --misconception-border: #fca5a5;
+      --misconception-title: #b91c1c;
+      --reward-bg: #f0fdf4;
+      --reward-border: #86efac;
+      --reward-title: #15803d;
+      --cue-bg: #eef7fb;
+      --cue-border: #1e7898;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    .pg {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-body);
+      line-height: 1.6;
+      padding: 2.5rem 1.25rem;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 2rem 2.25rem;
+      margin-bottom: 1.75rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--table-header);
+      margin-bottom: 0.6rem;
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--table-header);
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      margin-bottom: 0.95rem;
+      font-size: 0.96rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    p strong, td strong {
+      color: var(--text-primary);
+    }
+
+    /* Tables */
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+      margin: 1rem 0 1.5rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    thead {
+      background-color: var(--table-header);
+      color: #ffffff;
+    }
+
+    th {
+      text-align: left;
+      padding: 0.8rem 1rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: var(--row-alt);
+    }
+
+    /* Two-Column Misconception vs Exam Reward Grid */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .misconception-box {
+      background-color: var(--misconception-bg);
+      border: 1px solid var(--misconception-border);
+      border-radius: 8px;
+      padding: 1.15rem 1.3rem;
+    }
+
+    .misconception-box .label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--misconception-title);
+      margin-bottom: 0.45rem;
+    }
+
+    .reward-box {
+      background-color: var(--reward-bg);
+      border: 1px solid var(--reward-border);
+      border-radius: 8px;
+      padding: 1.15rem 1.3rem;
+    }
+
+    .reward-box .label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--reward-title);
+      margin-bottom: 0.45rem;
+    }
+
+    /* Exam Language Cue Callout */
+    .exam-cue {
+      background-color: var(--cue-bg);
+      border-left: 4px solid var(--cue-border);
+      border-radius: 0 8px 8px 0;
+      padding: 1rem 1.3rem;
+      margin-top: 1.25rem;
+      font-size: 0.94rem;
+    }
+
+    @media (max-width: 680px) {
+      .compare-grid {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 1.5rem;
+      }
+    }
+  
+:host{display:block}.pg{background:transparent!important;margin:0!important;min-height:0!important}</style><div class="pg">
+
+  <div class="container">
+
+    <!-- Top Card: Workflows vs Agents — The Spectrum -->
+    <section class="card">
+      <h1>Workflows vs Agents &mdash; The Spectrum</h1>
+      <p>
+        Workflows and agents are not a binary choice &mdash; they exist on a spectrum of model autonomy. Anthropic's documentation identifies five patterns along this spectrum:
+      </p>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Pattern</th>
+              <th>Autonomy</th>
+              <th>How It Works</th>
+              <th>When to Use</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Prompt Chaining</strong></td>
+              <td>Lowest</td>
+              <td>Output of one call feeds into the next. Each step predetermined.</td>
+              <td>ETL pipelines, document processing</td>
+            </tr>
+            <tr>
+              <td><strong>Routing</strong></td>
+              <td>Low</td>
+              <td>Classifier examines input and routes to specialised handler.</td>
+              <td>Email triage, ticket classification</td>
+            </tr>
+            <tr>
+              <td><strong>Parallelisation</strong></td>
+              <td>Low</td>
+              <td>Multiple calls run simultaneously. Aggregator combines results.</td>
+              <td>Multi-section document analysis</td>
+            </tr>
+            <tr>
+              <td><strong>Orchestrator-Workers</strong></td>
+              <td>Medium</td>
+              <td>Central instance decomposes task, workers execute.</td>
+              <td>Complex research, code refactoring</td>
+            </tr>
+            <tr>
+              <td><strong>Autonomous Agent</strong></td>
+              <td>Highest</td>
+              <td>Claude decides tools, interprets results, iterates until done.</td>
+              <td>Customer support, debugging, open-ended investigation</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="compare-grid">
+        <div class="misconception-box">
+          <div class="label">&#10007; Common Misconception</div>
+          <p>"If the task is complex, always use an agent &mdash; agents handle everything better."</p>
+        </div>
+
+        <div class="reward-box">
+          <div class="label">&#10003; What the Exam Rewards</div>
+          <p>
+            <strong>Use the simplest architecture that solves the problem.</strong> If prompt chaining works, don't build an agent. Agents add power but also unpredictability, cost variability, and debugging complexity.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Card: Decision Criteria -->
+    <section class="card">
+      <h2>Decision Criteria: When to Use Each Pattern</h2>
+      <p>
+        The exam tests whether you choose the <strong>minimum viable architecture</strong>. Here are the decision criteria:
+      </p>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Criterion</th>
+              <th>&rarr; Workflow</th>
+              <th>&rarr; Agent</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Path predictability</strong></td>
+              <td>Steps known at design time</td>
+              <td>Steps depend on intermediate results</td>
+            </tr>
+            <tr>
+              <td><strong>Decision authority</strong></td>
+              <td>Your code decides next step</td>
+              <td>Claude decides next step</td>
+            </tr>
+            <tr>
+              <td><strong>Error handling</strong></td>
+              <td>Explicit handlers per step</td>
+              <td>Agent reasons about recovery</td>
+            </tr>
+            <tr>
+              <td><strong>Auditability</strong></td>
+              <td>Fully traceable &mdash; code controls branches</td>
+              <td>Harder &mdash; Claude's reasoning drives path</td>
+            </tr>
+            <tr>
+              <td><strong>Cost predictability</strong></td>
+              <td>Token usage is predictable</td>
+              <td>Variable &mdash; 3 or 30 tool calls</td>
+            </tr>
+            <tr>
+              <td><strong>Complexity threshold</strong></td>
+              <td>Fewer than ~5 well-defined steps</td>
+              <td>Open-ended, steps unpredetermined</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="exam-cue">
+        <p>
+          <strong>Exam Language Cue:</strong> When the question says <em>"the same steps every time"</em> or <em>"predetermined path"</em> &rarr; <strong>workflow</strong>. When it says <em>"depends on what Claude discovers"</em> or <em>"cannot be determined in advance"</em> &rarr; <strong>agent</strong>.
+        </p>
+      </div>
+    </section>
+
+  </div>
+
+</div></template>
+<template id="tpl-p2-4"><style>
+    :host {
+      --bg-page: #f5f7fa;
+      --bg-card: #ffffff;
+      --text-primary: #0f172a;
+      --text-body: #334155;
+      --text-accent: #1e7898;
+      --table-header: #12485c;
+      --border-light: #e2e8f0;
+      --row-alt: #f8fafc;
+      --notebook-bg: #fffbeb;
+      --notebook-border: #f59e0b;
+      --notebook-title: #b45309;
+      --heat-border: #fde68a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    .pg {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-body);
+      line-height: 1.6;
+      padding: 2.5rem 1.25rem;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 2rem 2.25rem;
+      margin-bottom: 1.75rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    .page-header {
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--table-header);
+      margin-bottom: 0.3rem;
+    }
+
+    h1 code {
+      font-size: 0.92em;
+      background-color: #e6f2f7;
+      color: var(--table-header);
+      padding: 0.15rem 0.45rem;
+      border-radius: 6px;
+    }
+
+    .subtitle {
+      color: var(--text-accent);
+      font-size: 0.96rem;
+      font-weight: 500;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--table-header);
+      margin-bottom: 0.6rem;
+    }
+
+    h2 code {
+      font-size: 0.92em;
+    }
+
+    p {
+      margin-bottom: 1rem;
+      font-size: 0.96rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    p strong, td strong {
+      color: var(--text-primary);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background-color: #e2e8f0;
+      color: #0f4c81;
+      padding: 0.12rem 0.38rem;
+      border-radius: 4px;
+      font-size: 0.86em;
+    }
+
+    .val-code {
+      background-color: #fef3c7;
+      color: #92400e;
+      font-weight: 600;
+    }
+
+    /* Table */
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+      margin: 1.15rem 0 1.5rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    thead {
+      background-color: var(--table-header);
+      color: #ffffff;
+    }
+
+    th {
+      text-align: left;
+      padding: 0.8rem 1rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: var(--row-alt);
+    }
+
+    .col-val {
+      width: 18%;
+      white-space: nowrap;
+    }
+
+    .col-meaning {
+      width: 36%;
+    }
+
+    /* Architect's Notebook Callout */
+    .notebook {
+      background-color: var(--notebook-bg);
+      border: 1px solid var(--heat-border);
+      border-left: 4px solid var(--notebook-border);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+    }
+
+    .notebook-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--notebook-title);
+      margin-bottom: 0.4rem;
+    }
+
+    @media (max-width: 680px) {
+      .card {
+        padding: 1.5rem;
+      }
+      h1 {
+        font-size: 1.45rem;
+      }
+    }
+  
+:host{display:block}.pg{background:transparent!important;margin:0!important;min-height:0!important}</style><div class="pg">
+
+  <div class="container">
+
+    <section class="card">
+      <header class="page-header">
+        <h1><code>stop_reason</code> &mdash; The Only Reliable Signal</h1>
+        <p class="subtitle">Understanding the API-level control mechanism that makes agentic loops work</p>
+      </header>
+
+      <h2>The <code>stop_reason</code> Field</h2>
+      <p>
+        Every Messages API response includes a <code>stop_reason</code> field. This field is the <strong>authoritative, deterministic, unambiguous signal</strong> for what your code should do next. The exam tests two values for agentic loops:
+      </p>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Value</th>
+              <th>Meaning</th>
+              <th>Your Code Does</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-val"><code class="val-code">"tool_use"</code></td>
+              <td class="col-meaning">Claude wants to call one or more tools.</td>
+              <td>Execute the tools, append results to history, loop back.</td>
+            </tr>
+            <tr>
+              <td class="col-val"><code class="val-code">"end_turn"</code></td>
+              <td class="col-meaning">Claude has finished its work.</td>
+              <td>Terminate the loop. Return the final response.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="notebook">
+        <div class="notebook-label">&#128221; Architect's Notebook</div>
+        <p>
+          The live Messages API actually returns additional values beyond these two: <code>pause_turn</code> (for long-running server-tool turns), <code>max_tokens</code> (context limit hit), <code>stop_sequence</code> (custom stop string matched), and <code>refusal</code> (model declined the request). For the exam, focus on <code>tool_use</code> and <code>end_turn</code>. In production, treat any value other than <code>end_turn</code> as <em>"not finished &mdash; investigate why."</em>
+        </p>
+      </div>
+    </section>
+
+  </div>
+
+</div></template>
+<template id="tpl-p3"><style>
+:host{--teal:#12485c;--accent:#1e7898;--line:#e2e8f0;--ink:#0f172a;--body:#334155}
+.pg{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--body);line-height:1.6;padding:2.5rem 1.25rem}
+*{box-sizing:border-box}
+.container{max-width:920px;margin:0 auto}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:2rem 2.25rem;margin-bottom:1.75rem;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+h1,h2{color:var(--teal);margin:0 0 .35rem;line-height:1.25}
+h1{font-size:1.85rem}h2{font-size:1.6rem}
+h3{color:#0b6b7a;font-size:1.1rem;margin:0 0 .7rem}
+h4{color:#0b6b7a;font-size:1.02rem;margin:0 0 .6rem}
+p{margin:0 0 .95rem;font-size:.96rem}p:last-child{margin-bottom:0}
+.subtitle{color:var(--accent);font-weight:500;font-size:.96rem;margin:0 0 .85rem}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#e3f1f1;color:#0f6a6e;padding:.12rem .38rem;border-radius:4px;font-size:.86em}
+pre.code{background:#0e1c2b;color:#e6edf3;border-radius:9px;padding:1.2rem 1.35rem;overflow-x:auto;font:13px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:1rem 0 1.1rem;white-space:pre}
+pre.code code{background:none;color:inherit;padding:0;font-size:inherit}
+.c{color:#5d7ba6;font-style:italic}.k{color:#ff7ab0}.s{color:#e5e68a}.f{color:#5fd3c1}.err{color:#ffd166;font-weight:600}
+.hl{display:block;background:rgba(0,169,184,.13);border-left:3px solid #00a9b8;padding-left:.7rem;margin-left:-.7rem}
+ul.notes{margin:.4rem 0 0;padding-left:1.3rem;font-size:.9rem}ul.notes li{margin:.45rem 0}
+.callout{border-radius:8px;padding:1rem 1.2rem;margin-top:1.25rem;font-size:.9rem;border-left:4px solid}
+.callout p{font-size:.9rem}
+.callout.bad{background:#fdeeed;border-color:#e2776c}.callout.bad strong.lead{color:#b4412f}
+.callout.info{background:#eef0fb;border-color:#4b55b8;color:#2b3270}.callout.info strong.lead{color:#3b45a6}
+.callout.trap{background:#e7f1fb;border-color:#2b7bc4}.callout.trap strong.lead{color:#1f64a8}
+.freq{display:inline-flex;align-items:center;gap:.45rem;background:#fff3c8;border:1px solid #f1d98a;color:#8a5a0a;font-size:.76rem;font-weight:600;padding:.28rem .8rem;border-radius:999px}
+.scenario{position:relative;background:linear-gradient(135deg,#e9f7f8,#e2f3f3);border:1px solid #1b9aa6;border-radius:14px;padding:1.5rem 1.4rem 1.1rem;margin:1.3rem 0 1.1rem}
+.scenario .tagline{position:absolute;top:-.8rem;left:1rem;background:#0c8f9c;color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.25rem .8rem;border-radius:999px}
+.scenario p{font-size:.92rem}.scenario strong{color:var(--ink)}
+.fix{background:#fdeeed;border-left:4px solid #e2776c;border-radius:8px;padding:.95rem 1.2rem;font-size:.9rem}
+.fix strong.lead{color:#b4412f}
+.versus{display:grid;grid-template-columns:1fr 1fr;border:1px solid #cfe0e0;border-radius:10px;overflow:hidden;margin-top:1rem}
+.versus>div{padding:1rem 1.2rem;font-size:.88rem}
+.versus .no{background:#fdeeed;border-right:1px solid #e6b8b3}.versus .yes{background:#e8f6ee}
+.versus h4{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.6rem}
+.versus .no h4{color:#c0463a}.versus .yes h4{color:#1f8a5c}
+.versus p{font-size:.88rem;margin-bottom:.5rem}
+.band-title{margin:2.2rem 0 1.2rem}
+.band-title .subtitle{margin-bottom:1rem}
+details{background:#fff;border:1px solid #d9e2e8;border-radius:10px;margin:.8rem 0;padding:0 1.1rem}
+summary{cursor:pointer;list-style:none;padding:1rem 1.6rem 1rem 0;color:#0b4a5d;font-weight:700;font-size:.95rem;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"\25BE";position:absolute;right:0;color:#12485c}
+details[open] summary:after{content:"\25B4"}
+details p{font-size:.9rem;margin:0 0 1rem}
+.case-tag{display:inline-block;background:#f6dff0;color:#9b2c86;font-size:.68rem;font-weight:700;letter-spacing:.06em;padding:.25rem .75rem;border-radius:999px;margin-bottom:.8rem}
+.quote{font-style:italic}
+.white-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1.8rem 2rem;margin-top:1.4rem}
+@media(max-width:680px){.card{padding:1.4rem}.versus{grid-template-columns:1fr}.versus .no{border-right:0;border-bottom:1px solid #e6b8b3}h1{font-size:1.5rem}}
+
+:host{display:block}</style>
+<div class="pg"><div class="container">
+
+<section class="card">
+  <h3>The Agentic Loop in Code</h3>
+  <p>Here is the canonical agentic loop implementation that every CCAR-F candidate should be able to read fluently:</p>
+<pre class="code"><code><span class="c">// The canonical agentic loop</span>
+<span class="k">let</span> messages = [{ role: <span class="s">"user"</span>, content: userQuery }];
+
+<span class="k">while</span> (<span class="k">true</span>) {
+  <span class="k">const</span> response = <span class="k">await</span> claude.messages.create({
+    model: <span class="s">"claude-sonnet-4-6"</span>,
+    tools: availableTools,
+    messages: messages
+  });
+
+<span class="hl">  <span class="c">// CRITICAL: Check stop_reason on EVERY response</span></span><span class="hl">  <span class="k">if</span> (response.stop_reason === <span class="s">"end_turn"</span>) {</span><span class="hl">    <span class="k">return</span> response.content;  <span class="c">// Loop terminates</span></span><span class="hl">  }</span>
+  <span class="k">if</span> (response.stop_reason === <span class="s">"tool_use"</span>) {
+    <span class="k">const</span> toolResults = [];
+    <span class="k">for</span> (<span class="k">const</span> block <span class="k">of</span> response.content) {
+      <span class="k">if</span> (block.type === <span class="s">"tool_use"</span>) {
+        <span class="k">const</span> result = <span class="k">await</span> <span class="f">executeTool</span>(block.name, block.input);
+        toolResults.push({
+          type: <span class="s">"tool_result"</span>,
+          tool_use_id: block.id,   <span class="c">// Must match!</span>
+          content: JSON.stringify(result)
+        });
+      }
+    }
+    <span class="c">// Append BOTH the assistant response AND tool results</span>
+    messages.push({ role: <span class="s">"assistant"</span>, content: response.content });
+    messages.push({ role: <span class="s">"user"</span>, content: toolResults });
+  }
+}</code></pre>
+  <p>Three things to notice in this code:</p>
+  <ul class="notes">
+    <li>The <code>stop_reason</code> check happens <strong>on every iteration</strong> &mdash; not once, not at the end, but every single time.</li>
+    <li>Tool results are wrapped as a <code>"user"</code> message with <code>tool_result</code> type &mdash; this is the API&rsquo;s expected format.</li>
+    <li>The <code>tool_use_id</code> in the result <strong>must match</strong> the <code>id</code> from Claude&rsquo;s request &mdash; this links each result to its corresponding tool call.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h3>Error Handling in the Loop</h3>
+  <p>When a tool execution fails, you must still return a result to Claude &mdash; but with <code>is_error: true</code>. This lets Claude reason about the failure and decide whether to retry, try a different approach, or report the error to the user.</p>
+<pre class="code"><code><span class="k">try</span> {
+  <span class="k">const</span> result = <span class="k">await</span> <span class="f">executeTool</span>(block.name, block.input);
+  toolResults.push({
+    type: <span class="s">"tool_result"</span>,
+    tool_use_id: block.id,
+    content: JSON.stringify(result)
+  });
+} <span class="k">catch</span> (error) {
+  toolResults.push({
+    type: <span class="s">"tool_result"</span>,
+    tool_use_id: block.id,
+<span class="hl">    <span class="err">is_error: true,</span></span>
+    content: error.message
+  });
+}</code></pre>
+  <div class="callout bad"><p><strong class="lead">Anti-Pattern:</strong> Silently swallowing tool errors and returning an empty result. Claude will assume the tool succeeded with no data, leading to hallucinated responses. Always propagate errors explicitly.</p></div>
+</section>
+
+<div class="callout info" style="margin:0 0 2rem"><p><strong class="lead">&#128279; Connect the Dots:</strong> This same <code>stop_reason</code> loop appears in Domain 3 (Claude Code Workflows) where Claude Code uses the agentic loop internally. Understanding it here means you already understand how Claude Code executes multi-step tasks.</p></div>
+
+<div class="band-title">
+  <h2>Three Anti-Patterns the Exam Always Tests</h2>
+  <p class="subtitle">Learn to spot these &mdash; they appear as plausible distractors in nearly every D1 question</p>
+  <span class="freq">Exam Frequency: &#9679;&#9679;&#9679;&#9679;&#9679; Extremely High</span>
+</div>
+
+<section class="card">
+  <h3>Anti-Pattern 1: Parsing Natural Language Signals</h3>
+  <div class="scenario"><span class="tagline">&#128221; Production Scenario</span>
+    <p><strong>What it looks like:</strong> Your loop checks if Claude said &ldquo;I&rsquo;m done&rdquo; or &ldquo;task complete&rdquo; to decide whether to stop.</p>
+    <p><strong>Why it fails:</strong> Natural language is inherently ambiguous. Claude might say &ldquo;I&rsquo;ve finished analysing the first file&rdquo; while intending to continue with more files. The phrase &ldquo;finished&rdquo; appeared, but the task isn&rsquo;t done.</p>
+  </div>
+  <div class="fix"><strong class="lead">The Fix:</strong> Replace any text-content check with a <code>stop_reason</code> check. <code>stop_reason</code> is deterministic and unambiguous &mdash; it exists precisely to eliminate this kind of ambiguity.</div>
+</section>
+
+<section class="card">
+  <h3>Anti-Pattern 2: Arbitrary Iteration Caps as Primary Control</h3>
+  <div class="scenario"><span class="tagline">&#128221; Production Scenario</span>
+    <p><strong>What it looks like:</strong> Setting &ldquo;stop after 10 loops&rdquo; as the main way to terminate the agent.</p>
+    <p><strong>Why it fails:</strong> It either cuts off useful work (if the task genuinely needs 12 iterations) or runs unnecessary iterations (if the task finishes in 3). The model signals completion via <code>stop_reason</code> &mdash; use that signal.</p>
+  </div>
+  <div class="versus">
+    <div class="no"><h4>&#10007; Iteration Cap as Primary Control</h4><p><code>for (let i = 0; i &lt; 10; i++) { ... }</code></p><p>The loop runs exactly 10 times regardless of task completion.</p></div>
+    <div class="yes"><h4>&#10003; Safety Cap as Fallback</h4><p><code>while (iterations &lt; MAX_SAFE) { ... check stop_reason ... }</code></p><p>The loop uses <code>stop_reason</code> as primary control. The cap is a safety net for runaway agents, not the stopping mechanism.</p></div>
+  </div>
+</section>
+
+<section class="card">
+  <h3>Anti-Pattern 3: Checking Content Type as Completion Indicator</h3>
+  <div class="scenario"><span class="tagline">&#128221; Production Scenario</span>
+    <p><strong>What it looks like:</strong> Using <code>response.content[0].type == "text"</code> to decide the loop is finished.</p>
+    <p><strong>Why it fails:</strong> Claude can return text <em>alongside</em> <code>tool_use</code> blocks in the same response. A response might contain &ldquo;I&rsquo;ll now search for the customer&rsquo;s order history&rdquo; (text) immediately followed by a tool call. Checking for text presence tells you nothing about whether the agent is finished.</p>
+  </div>
+  <div class="callout trap" style="margin-top:0"><p><strong class="lead">Exam Trap Alert:</strong> The exam frequently presents iteration caps as a plausible fix for premature termination. Reject these answers. Caps address <em>runaway loops</em>, not <em>premature exits</em>. The fix for premature termination is always to check <code>stop_reason</code> correctly.</p></div>
+</section>
+
+<section class="card">
+  <h3>Exam Question Patterns for Task 1.1</h3>
+  <p>Questions about agentic loops typically follow one of these patterns:</p>
+  <details open><summary>Pattern A: &ldquo;The agent stops mid-task. What&rsquo;s wrong?&rdquo;</summary><p>You&rsquo;re shown code that checks content type or parses text. The answer is always: switch to <code>stop_reason</code>. Distractors offer iteration caps or stronger prompts &mdash; reject both.</p></details>
+  <details open><summary>Pattern B: &ldquo;How should this agent determine completion?&rdquo;</summary><p>You&rsquo;re given a new system design. The answer is always: check <code>stop_reason === "end_turn"</code>. Distractors offer tool_choice forcing, arbitrary limits, or text parsing.</p></details>
+  <details open><summary>Pattern C: &ldquo;Which safety mechanism is appropriate?&rdquo;</summary><p>The answer allows iteration caps as a <em>safety net</em> (fallback), but not as the primary stopping mechanism. The nuance matters &mdash; the exam uses &ldquo;primary&rdquo; and &ldquo;fallback&rdquo; deliberately.</p></details>
+</section>
+
+<div class="band-title" style="margin-bottom:.8rem">
+  <span class="case-tag">CASE STUDY</span>
+  <h2>The Premature Termination Bug</h2>
+  <p class="subtitle">A production scenario that maps directly to exam questions</p>
+</div>
+<div class="scenario" style="margin-top:0"><span class="tagline">&#128221; Production Scenario</span>
+  <p>A developer builds a customer support agent. It works perfectly for simple queries like &ldquo;What&rsquo;s my order status?&rdquo; but sometimes stops mid-task on complex requests like &ldquo;I want to return my order and get a refund.&rdquo;</p>
+  <p>The code checks <code>if (response.content[0].type == "text")</code> to determine completion.</p>
+</div>
+<section class="white-card">
+  <h3>What Goes Wrong</h3>
+  <p>A customer writes: <span class="quote">&ldquo;I want to return my order #4521 and get a refund.&rdquo;</span></p>
+  <p>Claude&rsquo;s first response contains:</p>
+<pre class="code"><code><span class="c">// Claude's response has BOTH text and tool_use</span>
+{
+  stop_reason: <span class="s">"tool_use"</span>,
+  content: [
+    { type: <span class="s">"text"</span>, text: <span class="s">"Let me look up your order."</span> },
+    { type: <span class="s">"tool_use"</span>, name: <span class="s">"lookup_order"</span>,
+      input: { order_id: <span class="s">"4521"</span> } }
+  ]
+}</code></pre>
+  <p>The buggy code sees <code>content[0].type == "text"</code>, concludes the agent is finished, and returns the incomplete response: <span class="quote">&ldquo;Let me look up your order.&rdquo;</span> &mdash; with no actual lookup happening.</p>
+  <p>The customer sees a promise with no follow-through. The agent never looked up the order, never processed the refund, never completed the task.</p>
+</section>
+
+</div></div>
+</template>
+<template id="tpl-p4"><style>
+:host{--ink:#17313b;--teal:#07566a;--teal2:#167b80;--muted:#587078;--paper:#f2f5f7;--line:#dce4e7;--blue:#eaf3fb;--yellow:#fff8df;--green:#e5f6ee;--red:#fff0ef}
+*{box-sizing:border-box}.pg{margin:0;background:#e9eef1;color:#26363c;font:15px/1.6 Inter,Segoe UI,Arial,sans-serif}
+main{max-width:1050px;margin:28px auto;padding:0 18px}
+section{background:#f3f6f8;border:1px solid #e1e8eb;border-radius:12px;padding:24px;margin:0 0 22px;box-shadow:0 2px 8px #18343d0b}
+h1,h2,h3,h4{color:var(--teal);line-height:1.25;margin-top:0}h1{font-size:28px;margin-bottom:6px}h2{font-size:23px;margin-bottom:6px}h3{font-size:18px;margin-bottom:12px}h4{font-size:16px;margin-bottom:8px}
+.subtitle{color:var(--teal2);margin:0 0 20px;font-size:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;margin:16px 0;box-shadow:0 2px 7px #18343d0a}
+.code{background:#0e2030;color:#e5edf3;border-radius:9px;padding:18px 20px;overflow:auto;font:13px/1.65 Consolas,Monaco,monospace;white-space:pre}
+.comment{color:#9baec0}.keyword{color:#ff8c9b}.string{color:#b8df9e}
+.note{background:var(--yellow);border:1px solid #eadca9;border-radius:12px;padding:18px;margin:14px 0;position:relative}
+.note strong.tag{display:inline-block;background:#f2b83e;color:#fff;border-radius:20px;padding:3px 10px;font-size:11px;letter-spacing:.04em;margin:-30px 0 10px}
+.callout{background:var(--blue);border-left:4px solid #397da4;padding:15px 18px;margin:12px 0;border-radius:0 9px 9px 0}
+.callout p:last-child,.note p:last-child{margin-bottom:0}
+.info{background:#eef3ff;border-left:4px solid #6689c5;padding:14px 18px;border-radius:0 9px 9px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.video{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:white}
+.video-head{height:92px;background:#171b39;display:flex;align-items:center;justify-content:center;position:relative}
+.play{width:42px;height:42px;border-radius:50%;background:#fff;color:#222;display:grid;place-items:center;font-size:19px}
+.duration{position:absolute;right:10px;bottom:9px;background:#050505;color:white;border-radius:4px;padding:2px 6px;font-size:11px}
+.video-body{padding:12px;font-size:13px}.video-body small{display:block;color:var(--muted);margin-top:4px}
+a{color:#236879;text-decoration:underline;overflow-wrap:anywhere}a:hover{color:#0b4657}
+.resource{border:1px solid var(--line);border-radius:9px;padding:13px;background:#fff;font-size:13px}
+.resource b{display:block;color:var(--teal);margin-bottom:3px}
+ul{padding-left:22px}li{margin:5px 0}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:13px;margin:14px 0}
+th{background:#064b5d;color:#fff;text-align:left;padding:12px}td{padding:12px;border-bottom:1px solid #dce3e6;vertical-align:top}tbody tr:nth-child(even){background:#f5f7f8}
+.rule{background:#eef5ff;border-left:4px solid #397da4;padding:16px 18px;border-radius:0 9px 9px 0;margin:12px 0}
+.rule h4{margin-bottom:7px}
+.compare{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:16px 0}
+.compare>div{padding:15px}.compare .wrong{background:var(--red)}.compare .right{background:var(--green)}
+.compare h4{font-size:13px;letter-spacing:.04em}
+details{background:#fff;border:1px solid #d7e0e3;border-radius:10px;margin:12px 0;padding:0 16px}
+summary{cursor:pointer;list-style:none;padding:15px 24px 15px 0;color:var(--teal);font-weight:700;position:relative}
+summary::-webkit-details-marker{display:none}summary:after{content:"▾";position:absolute;right:0;color:#294b55}
+details[open] summary:after{content:"▴"}details p{margin:0 0 16px}
+.pill{display:inline-block;background:#fff1d7;border:1px solid #ecd49b;color:#88631d;border-radius:20px;padding:4px 10px;font-size:12px;margin:8px 0 14px}
+footer{text-align:center;color:#6d7f85;font-size:12px;padding:4px 0 24px}
+@media(max-width:680px){main{padding:0 10px;margin:12px auto}section{padding:16px}.card{padding:16px}.grid,.compare{grid-template-columns:1fr}h1{font-size:24px}h2{font-size:21px}table{font-size:12px}th,td{padding:9px}}
+
+:host{display:block}.pg{background:transparent!important;margin:0!important;min-height:0!important}</style><div class="pg">
+<main>
+
+<section aria-label="The Fix and learning resources">
+  <div class="card">
+    <h3>The Fix</h3>
+    <div class="code"><span class="comment">// WRONG: content-type check</span>
+<span class="keyword">if</span> (response.content[0].type === <span class="string">"text"</span>) {
+  <span class="keyword">return</span> response.content;  <span class="comment">// Premature termination!</span>
+}
+
+<span class="comment">// RIGHT: stop_reason check</span>
+<span class="keyword">if</span> (response.stop_reason === <span class="string">"end_turn"</span>) {
+  <span class="keyword">return</span> response.content;  <span class="comment">// Only stops when Claude is done</span>
+}</div>
+    <p>This works because <code>stop_reason</code> reflects Claude’s intent, not the structure of its response. Even when Claude includes explanatory text, if it still needs to call tools, <code>stop_reason</code> will be <code>"tool_use"</code>.</p>
+  </div>
+  <div class="note">
+    <strong class="tag">📒 ARCHITECT’S NOTEBOOK</strong>
+    <p>This exact scenario — customer support agent stops after “Let me look up your order” — appears in multiple exam practice sets. It’s the canonical example of Anti-Pattern 3. When you see it on the exam, the answer is always: check <code>stop_reason</code> instead of content type.</p>
+  </div>
+  <div class="info"><strong>🔗 Connect the Dots:</strong> This bug connects to Domain 5 (Context Management). When tool results aren’t appended to conversation history, Claude loses context — a reliability failure, not just a loop control bug.</div>
+</section>
+
+<section>
+  <h2>Concept 1 — Learning Resources</h2>
+  <p class="subtitle">Recommended videos and reading to solidify your understanding of agentic loops</p>
+  <div class="card">
+    <h3>🎬 Recommended Videos</h3>
+    <div class="grid">
+      <article class="video"><div class="video-head"><span class="play">▶</span><span class="duration">~25 min</span></div><div class="video-body"><a href="https://www.youtube.com/watch?v=IdqOnjIDINc" target="_blank" rel="noopener">Ep 01: Agentic Loops &amp; stop_reason Explained</a><small>Peace Of Code - Claude Certified Architect Full Course</small></div></article>
+      <article class="video"><div class="video-head"><span class="play">▶</span><span class="duration">~30 min</span></div><div class="video-body"><a href="https://www.youtube.com/watch?v=RVEaDvh6f5A" target="_blank" rel="noopener">Agent Loops: Complete Guide (Claude Code + Codex)</a><small>AI Engineer - Comprehensive loop patterns</small></div></article>
+      <article class="video"><div class="video-head"><span class="play">▶</span><span class="duration">~20 min</span></div><div class="video-body"><a href="https://www.youtube.com/watch?v=JoXbk2fm7jM" target="_blank" rel="noopener">How to Write AI Agent loops in Claude Code</a><small>Heartbeat, cron, hook, and goal loop types</small></div></article>
+      <article class="video"><div class="video-head"><span class="play">▶</span><span class="duration">~15 min</span></div><div class="video-body"><a href="https://www.youtube.com/watch?v=-DOPSFelnNs" target="_blank" rel="noopener">Domain 1 Practice Questions — Agentic Architecture</a><small>10 exam-style questions with explanations</small></div></article>
+    </div>
+  </div>
+  <div class="card">
+    <h3>📚 Essential Reading</h3>
+    <div class="grid">
+      <div class="resource"><b>📗 Task 1.1 — Agentic Loops (Study Guide)</b>Claude Certification Guide: Free community study guide with practice scenarios</div>
+      <div class="resource"><b>📘 Building Effective Agents</b>Anthropic Engineering Blog · Workflows vs agents, patterns, and design principles</div>
+      <div class="resource"><b>📄 Messages API Reference</b>Anthropic Official Docs · <code>stop_reason</code> values, request/response format</div>
+      <div class="resource"><b>📄 Tool Use Documentation</b>Anthropic Official Docs · How tool calls and results work</div>
+    </div>
+    <p><a href="https://aicertguides.com/learn/1-agentic-architecture/1-1-agentic-loops" target="_blank" rel="noopener">https://aicertguides.com/learn/1-agentic-architecture/1-1-agentic-loops</a></p>
+    <p><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">https://www.anthropic.com/research/building-effective-agents</a></p>
+    <p><a href="https://platform.claude.com/docs/en/api/messages" target="_blank" rel="noopener">https://platform.claude.com/docs/en/api/messages</a></p>
+    <p><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview" target="_blank" rel="noopener">https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview</a></p>
+  </div>
+  <div class="card">
+    <h3>☑️ Reading Checkpoint</h3>
+    <p>Before moving to Concept 2, make sure you can confidently answer:</p>
+    <ul>
+      <li>What are the four steps of the agentic loop lifecycle?</li>
+      <li>Why is <code>stop_reason</code> the only reliable signal for loop control?</li>
+      <li>Name the three anti-patterns and explain why each one fails.</li>
+      <li>What must happen to tool results before the next loop iteration?</li>
+      <li>When are iterations capped acceptable, and when are they not?</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Hub-and-Spoke Multi-Agent Architecture</h2>
+  <p class="subtitle">Tasks 1.2 &amp; 1.3 — How multiple Claude agents work together on complex tasks</p>
+  <span class="pill">Exam Frequency: ●●●●● Very High</span>
+  <div class="callout">
+    <h3>Hub-and-Spoke (Coordinator-Subagent) Model</h3>
+    <p>A central coordinator agent (the hub) receives a complex task, decomposes it into discrete subtasks, and dispatches each to a specialised subagent (a spoke). Each subagent operates with its own isolated context, scoped tools, and focused instructions. The coordinator collects results, handles errors, and synthesises the final output. <strong>All communication flows through the coordinator — subagents never communicate directly with each other.</strong></p>
+  </div>
+  <div class="card">
+    <h3>The Architecture at a Glance</h3>
+    <p>The hub-and-spoke pattern has two roles:</p>
+    <table>
+      <thead><tr><th>ROLE</th><th>RESPONSIBILITIES</th><th>EXAMPLE</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Coordinator<br>(Hub)</strong></td><td>Receives task, decomposes, selects subagents, passes context, aggregates results, handles errors, routes information</td><td>Research coordinator that breaks “AI impact on creative industries” into subtopics</td></tr>
+        <tr><td><strong>Subagent<br>(Spoke)</strong></td><td>Handles one specialised subtask with scoped tools and focused instructions, returns results to coordinator</td><td>Web search agent, document analysis agent, synthesis agent</td></tr>
+      </tbody>
+    </table>
+    <div class="note"><strong>Cardinal Rule:</strong> All communication flows through the coordinator. Subagents never communicate directly with each other. Never for efficiency, not for convenience, not for any reason the exam might suggest. This centralisation provides three things: <strong>observability</strong> (log everything in one place), <strong>consistent error handling</strong> (uniform recovery), and <strong>controlled information flow</strong> (coordinator decides what each subagent sees).</div>
+  </div>
+</section>
+
+<section>
+  <h2>Four Coordinator Responsibilities</h2>
+  <p>The exam tests whether you understand each of these:</p>
+  <details open>
+    <summary>1. Dynamic Subagent Selection</summary>
+    <p>The coordinator analyses query requirements and dynamically selects which subagents to invoke. It does <strong>NOT</strong> always route through the full pipeline. A simple factual question might only need the web search subagent, not the full research-analysis-synthesis chain. Routing every query through every subagent wastes time and resources.</p>
+  </details>
+  <details open>
+    <summary>2. Research Scope Partitioning</summary>
+    <p>When delegating to multiple subagents, the coordinator partitions the research scope to minimise duplication. It assigns distinct subtopics or source types to each agent. One agent searches academic papers while another searches news articles — they do not both search the same sources.</p>
+  </details>
+  <details open>
+    <summary>3. Iterative Refinement Loops</summary>
+    <p>The coordinator evaluates synthesis output for gaps. If the synthesis is incomplete, it re-delegates to search and analysis subagents with targeted queries. It re-invokes synthesis until coverage is sufficient. This is not a single-shot process — it is an iterative cycle.</p>
+  </details>
+  <details open>
+    <summary>4. Centralised Communication Routing</summary>
+    <p>All subagent communication routes through the coordinator. Even if two subagents need to share information, it goes through the hub. This enables uniform logging, consistent error handling, and controlled information flow.</p>
+  </details>
+</section>
+
+<section>
+  <h2>Context Isolation &amp; Explicit Passing</h2>
+  <p class="subtitle">The single most misunderstood idea in multi-agent systems</p>
+  <div class="card">
+    <h3>The Critical Isolation Principle</h3>
+    <p>This principle is tested heavily on the exam, and the examiners lean on its common misunderstandings hard:</p>
+    <div class="rule">
+      <h4>Rule 1: No Automatic Inheritance</h4>
+      <p>Subagents do <strong>NOT</strong> automatically inherit the coordinator’s conversation history. When the coordinator spawns a subagent, that subagent starts with only what the coordinator explicitly includes in its prompt. It has no access to the coordinator’s system prompt, previous messages, other subagents’ results, or any “shared memory.”</p>
+    </div>
+    <div class="rule">
+      <h4>Rule 2: No Shared Memory Between Invocations</h4>
+      <p>If the coordinator calls the web search subagent twice, the second invocation has <strong>no knowledge of the first</strong>. Every invocation is independent. There is no shared store, no session state, no persistent memory between subagent calls.</p>
+    </div>
+    <div class="compare">
+      <div class="wrong"><h4>✗ WHAT PEOPLE ASSUME</h4><p>“The synthesis agent can access the search results from the search agent because they’re part of the same system.”</p></div>
+      <div class="right"><h4>✓ HOW IT ACTUALLY WORKS</h4><p>The synthesis agent only sees what the coordinator explicitly passes in its prompt. If the coordinator doesn’t include search results, the synthesis agent has nothing to synthesise.</p></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Subagent Design Principles</h3>
+    <table>
+      <thead><tr><th>PRINCIPLE</th><th>GUIDELINE</th><th>WHY</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Tool Limit</strong></td><td>4–5 tools per subagent maximum</td><td>18+ tools degrades selection accuracy — Claude struggles to pick the right tool from a large set</td></tr>
+        <tr><td><strong>Context Scope</strong></td><td>Only what’s needed for this subtask</td><td>Irrelevant context pollutes reasoning and wastes tokens</td></tr>
+        <tr><td><strong>Role Focus</strong></td><td>One clear role per subagent</td><td>“Search agent” with search tools, not a generalist with 15 capabilities</td></tr>
+        <tr><td><strong>Independent Instances</strong></td><td>Separate Claude instance per subagent</td><td>Prevents context leakage and enables parallel execution</td></tr>
+      </tbody>
+    </table>
+    <div class="note"><strong class="tag">📒 ARCHITECT’S NOTEBOOK</strong><p>The 4–5 tool limit is one of the most commonly tested numbers on the exam. If a scenario describes an agent with 18 tools and a 30% wrong-tool-selection rate, the answer is always: distribute across role-specific subagents with 4–5 tools each. Never “add better tool descriptions” or “use a more powerful model” — the fix is architectural.</p></div>
+  </div>
+</section>
+
+<footer>End of Section 3</footer>
+</main>
+</div></template>
+<template id="tpl-p5"><style>
+:host{--ink:#183746;--teal:#087d7b;--pale:#f1f6f8;--line:#d9e3e7;--navy:#0d1d2c;--green:#dff5eb;--green-line:#20a77c;--red:#fdecec;--red-line:#e4776d;--blue:#e4f2fb;--yellow:#fff8df}
+*{box-sizing:border-box}.pg{margin:0;background:#eef2f4;color:#26343a;font:16px/1.62 Arial,Helvetica,sans-serif}
+main{max-width:1000px;margin:28px auto;padding:0 18px}
+section.page{background:var(--pale);padding:28px;margin:0 0 28px;border:1px solid #e5ecef}
+h1,h2,h3{color:var(--ink);line-height:1.25;margin:0 0 12px}h1{font-size:30px}h2{font-size:25px}h3{font-size:19px;color:#086d70}
+.subtitle{color:#258b8b;margin:0 0 22px;font-weight:600}
+.panel{background:white;border:1px solid #e7ecee;border-radius:12px;padding:24px;margin:18px 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--navy);color:#e8f1f5;padding:22px;border-radius:9px;font:14px/1.65 Consolas,Monaco,monospace;overflow-x:auto}
+code{font-family:Consolas,Monaco,monospace}.note{font-size:14px;color:#45565d;margin:12px 0}
+.callout{padding:14px 16px;border-radius:9px;margin:12px 0;border-left:4px solid}
+.good{background:var(--green);border-color:var(--green-line)}.bad{background:var(--red);border-color:var(--red-line)}
+.info{background:var(--blue);border-left:4px solid #3983ad;padding:14px 16px;border-radius:8px;margin:12px 0}
+.yellow{background:var(--yellow);border:1px solid #e8d99b;padding:16px;border-radius:9px;margin:14px 0}
+ul{padding-left:22px}li{margin:8px 0}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.compare>div{padding:18px}.compare .bad{border:0;border-radius:0}.compare .good{border:0;border-radius:0}
+table{width:100%;border-collapse:collapse;background:white;margin:14px 0;font-size:14px}
+th{background:#06485a;color:white;text-align:left}th,td{padding:12px;border:1px solid #d7e1e5;vertical-align:top}
+.resource-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.resource{border:1px solid var(--line);border-radius:9px;padding:16px;background:#fff}
+.resource a,.links a{color:#26728a;overflow-wrap:anywhere}
+.video{background:#171d38;color:white;text-align:center;padding:26px;border-radius:8px 8px 0 0;font-size:25px}
+.resource .meta{font-size:13px;color:#607078}
+.links p{margin:12px 0}
+@media(max-width:650px){main{padding:0 10px;margin:10px auto}section.page{padding:18px}.panel{padding:16px}.resource-grid,.compare{grid-template-columns:1fr}h1{font-size:25px}h2{font-size:22px}pre{font-size:12px}}
+@media print{body{background:white}main{max-width:none;margin:0;padding:0}section.page{break-after:page;border:0;margin:0}.panel{break-inside:avoid}}
+
+:host{display:block}.pg{background:transparent!important;margin:0!important;min-height:0!important}</style><div class="pg">
+<main>
+
+<section class="page">
+  <h3>Agent SDK — Defining Subagents in Code</h3>
+  <pre><code>// Defining a subagent with scoped tools and context
+const searchAgent = {
+  name: "research_search",
+  description: "Searches academic databases and web",
+  allowedTools: ["search_arxiv", "search_web", "fetch_page"],
+  context: "fork", // Isolated — no coordinator context
+  instructions: "Search for papers on the given topic. " +
+                "Return: title, authors, year, key findings."
+};
+
+// Coordinator dispatches with EXPLICIT context
+const coordinator = {
+  name: "research_coordinator",
+  allowedTools: ["dispatch_subagent", "synthesise"],
+  subagents: [searchAgent, dataAgent]
+};</code></pre>
+  <p class="note"><strong>Notice:</strong> <code>context: "fork"</code> means the subagent gets its own isolated context. The coordinator must explicitly include everything the subagent needs in its instructions or dispatch message.</p>
+
+  <h3>Error Propagation Patterns</h3>
+  <p>The exam tests three error-handling patterns — one correct, two anti-patterns:</p>
+  <div class="callout good"><strong>✓ Correct: Structured Error Context</strong> — When a subagent fails, it returns a structured error with failure type, attempted query, partial results, and suggested next action. The coordinator can retry, reassign, or report the gap transparently.</div>
+  <div class="callout bad"><strong>✕ Anti-Pattern: Silent Suppression</strong> — Dropping the failed subagent's results and presenting remaining results as complete. The user never knows a source was missed. This is the most commonly tested D1 multi-agent anti-pattern.</div>
+  <div class="callout bad"><strong>✕ Anti-Pattern: Full Workflow Termination</strong> — Killing the entire task because one subagent out of five failed. If four subagents succeeded, their results are valuable. Terminating wastes successful work.</div>
+</section>
+
+<section class="page">
+  <h1>The Narrow Decomposition Trap</h1>
+  <p class="subtitle">The specific exam pattern you must recognise — it appears in every practice set</p>
+  <div class="callout info"><strong>Production Scenario</strong><p>A multi-agent research system is tasked with “Analyse the impact of AI on creative industries.” The coordinator dispatches 5 subagents — one each for visual arts, music, writing, film, and gaming. All 5 return successfully with 8–12 findings each.</p><p>However, the final report only covers visual arts in depth. The coordinator's synthesis contains 12 findings from the visual arts subagent and zero from the other four.</p></div>
+  <div class="panel">
+    <h3>Tracing Failures to Their Origin</h3>
+    <p>When the exam shows you an incomplete multi-agent output, it expects you to trace the failure to its origin. Do <strong>NOT</strong> blame downstream agents:</p>
+    <div class="callout bad"><strong>✕ Wrong Diagnosis:</strong> “The web search subagent used queries that were too narrow.” — The search agent searched thoroughly for what it was assigned.</div>
+    <div class="callout bad"><strong>✕ Wrong Diagnosis:</strong> “The synthesis subagent failed to identify gaps.” — The synthesis agent synthesised everything it received.</div>
+    <div class="callout good"><strong>✓ Correct Diagnosis:</strong> “The coordinator’s decomposition only scoped synthesis to visual arts results.” — The coordinator only included visual arts findings in the synthesis prompt, so music, writing, and film were never synthesised. The root cause is the coordinator's task decomposition, not any downstream agent.</div>
+    <div class="yellow">This pattern applies broadly: if the output is incomplete in scope (not depth), the coordinator's decomposition is almost always the root cause. The fix is not better search queries, not a more capable synthesis agent, and not more subagents. The fix is better coordinator decomposition that covers the full breadth of the topic.</div>
+  </div>
+  <h3>Exam Trap Checklist for Multi-Agent Questions</h3>
+  <div class="info"><strong>Trap 1:</strong> Blaming downstream subagents for coverage gaps when the coordinator’s decomposition was too narrow.</div>
+  <div class="info"><strong>Trap 2:</strong> Assuming subagents share memory or inherit the coordinator’s conversation history.</div>
+  <div class="info"><strong>Trap 3:</strong> Proposing direct inter-subagent communication as an efficiency improvement.</div>
+  <div class="info"><strong>Trap 4:</strong> Adding more subagents to fix a decomposition problem — they’ll receive equally narrow assignments.</div>
+</section>
+
+<section class="page">
+  <h1>The Incomplete Report — A Provenance Walkthrough</h1>
+  <p class="subtitle">How a coordinator synthesises results from multiple subagents with proper attribution</p>
+  <div class="panel">
+    <h3>The Correct Pattern: Synthesis with Provenance</h3>
+    <p>When a coordinator merges findings from all subagents, the output must include full attribution. Every claim must have a source and date. Conflicting statistics must be presented with both attributions — never silently pick one.</p>
+    <pre><code>// Correct synthesis output structure
+{
+  "findings": [
+    {
+      "claim": "AI-generated art sales grew 340% in 2025",
+      "source": "Art Market Report 2025",
+      "date": "2025-03",
+      "subagent": "visual_art"
+    }
+    // ... more findings with provenance ...
+  ],
+  "coverage_gaps": [
+    {
+      "domain": "writing",
+      "reason": "search timeout",
+      "partial_results": 2
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "AI music market size",
+      "source_a": {"value": "$4.2B", "source": "MusicTech Q"},
+      "source_b": {"value": "$3.8B", "source": "RIAA"},
+      "resolution": "Both presented — dates differ"
+    }
+  ]
+}</code></pre>
+    <p>Key elements the exam expects: provenance tracking per claim, transparent coverage gaps, and conflict resolution with both sources presented.</p>
+    <h3>Partial Failure — The Correct Response</h3>
+    <p>Imagine 4 of 5 subagents succeed, but the writing subagent times out with 2 partial results:</p>
+    <div class="compare">
+      <div class="bad"><strong>✕ Silent Suppression</strong><p>Present 26 findings as a complete report. The user never knows writing coverage was missed.</p></div>
+      <div class="good"><strong>✓ Transparent Reporting</strong><p>Use 26 findings + 2 partial. Report: "Writing coverage is partial — 2 of ~10 findings retrieved due to timeout."</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <h1>Concept 2 — Learning Resources</h1>
+  <p class="subtitle">Videos and reading on multi-agent orchestration and context isolation</p>
+  <div class="panel">
+    <h3>▣ Recommended Videos</h3>
+    <div class="resource-grid">
+      <div class="resource"><div class="video">▶ <small>~25 min</small></div><strong>Ep 02: Multi-Agent Systems &amp; Coordinator Patterns</strong><div class="meta">Peace Of Code - Full Course Series</div></div>
+      <div class="resource"><div class="video">▶ <small>~20 min</small></div><strong>Claude Architect: Multi-Agent Orchestration</strong><div class="meta">Deep dive into coordinator patterns</div></div>
+      <div class="resource"><div class="video">▶ <small>~15 min</small></div><strong>Practice Questions: Domain 1 Agentic Architecture</strong><div class="meta">Exam traps and structural failure patterns</div></div>
+      <div class="resource"><div class="video">▶ <small>~39 min</small></div><strong>Anthropic’s NEW Claude Architect Guide in 39 Minutes</strong><div class="meta">Comprehensive overview of all domains</div></div>
+    </div>
+    <div class="links">
+      <p><strong>EP 02: Multi-Agent Systems &amp; Coordinator Patterns</strong><br><a href="https://www.youtube.com/watch?v=ejPWvBcc_DU" target="_blank" rel="noopener">https://www.youtube.com/watch?v=ejPWvBcc_DU</a></p>
+      <p><strong>Claude Architect: Multi-Agent Orchestration</strong><br><a href="https://www.youtube.com/watch?v=vRYBG_R8JAI" target="_blank" rel="noopener">https://www.youtube.com/watch?v=vRYBG_R8JAI</a></p>
+      <p><strong>Practice Questions: Domain 1 Agentic Architecture</strong><br><a href="https://www.youtube.com/watch?v=qPrAprVU2jw" target="_blank" rel="noopener">https://www.youtube.com/watch?v=qPrAprVU2jw</a></p>
+      <p><strong>Anthropic’s NEW Claude Architecture Guide</strong><br><a href="https://www.youtube.com/watch?v=vizgFWixquE" target="_blank" rel="noopener">https://www.youtube.com/watch?v=vizgFWixquE</a></p>
+    </div>
+    <h3>▤ Essential Reading</h3>
+    <div class="resource-grid">
+      <div class="resource"><strong>Task 1.2 — Multi-Agent Orchestration</strong><div class="meta">Claude Certification Guide · Hub-and-spoke, coordinator responsibilities</div></div>
+      <div class="resource"><strong>Task 1.3 — Subagent Invocation &amp; Context</strong><div class="meta">Claude Certification Guide · Context isolation, explicit passing</div></div>
+      <div class="resource"><strong>Community Study Materials (GitHub)</strong><div class="meta">Practice exams, domain cheat sheets, sample questions</div></div>
+      <div class="resource"><strong>Slide Decks — Claude Certified Architect</strong><div class="meta">Visual concept slides from Peace Of Code’s full course</div></div>
+    </div>
+    <div class="links">
+      <p><strong>Task 1.2 — Multi-Agent Orchestration</strong> <a href="https://aicertguides.com/learn/1-agentic-architecture/1-2-orchestration-patterns" target="_blank" rel="noopener">https://aicertguides.com/learn/1-agentic-architecture/1-2-orchestration-patterns</a></p>
+      <p><strong>Task 1.3 — Subagent Invocation &amp; Context</strong> <a href="https://aicertguides.com/learn/1-agentic-architecture/1-3-subagent-invocation-context" target="_blank" rel="noopener">https://aicertguides.com/learn/1-agentic-architecture/1-3-subagent-invocation-context</a></p>
+      <p><strong>Community Study Materials (GitHub)</strong> <a href="https://github.com/hamzafarooq/claude-certified-architect" target="_blank" rel="noopener">https://github.com/hamzafarooq/claude-certified-architect</a></p>
+      <p><strong>Slide Decks — Claude Certified Architect</strong> <a href="https://github.com/aakash1999/claude-certified-architect/tree/main/slide%20decks" target="_blank" rel="noopener">https://github.com/aakash1999/claude-certified-architect/tree/main/slide%20decks</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="panel">
+    <h3>☑ Reading Checkpoint</h3>
+    <ul>
+      <li>What are the two roles in hub-and-spoke architecture?</li>
+      <li>Why must all communication flow through the coordinator?</li>
+      <li>Do subagents inherit the coordinator’s conversation history?</li>
+      <li>What is the optimal tool count per subagent?</li>
+      <li>If a multi-agent report misses entire categories, where is the root cause?</li>
+    </ul>
+  </div>
+  <section>
+    <h1>Programmatic vs Prompt-Based Enforcement</h1>
+    <p class="subtitle">Tasks 1.4 &amp; 1.5 — The overriding philosophy that spans every domain of the CCAR-F exam</p>
+    <div class="yellow"><strong>Exam Frequency: ●●●●● The Theme</strong></div>
+    <div class="info"><strong>Programmatic Enforcement (Deterministic)</strong><p>Rules enforced through code that executes unconditionally — hooks, validators, middleware. These rules cannot be bypassed by prompt engineering, user manipulation, or model behaviour. Given the same input, they always produce the same enforcement decision. Implemented via <code>PreToolUse</code> and <code>PostToolUse</code> hooks.</p></div>
+    <div class="info"><strong>Prompt-Based Enforcement (Probabilistic)</strong><p>Behavioural guidance through instructions in the system prompt. Claude follows these in the vast majority of cases, but they are inherently probabilistic — a sufficiently creative input can cause deviation. Appropriate for soft preferences like tone, style, response structure, and non-critical guidance.</p></div>
+  </section>
+  <div class="panel">
+    <h3>Why This Is the Core Exam Philosophy</h3>
+    <p>The CCAR-F exam tests this distinction across all five domains, not just Domain 1. Every scenario where a rule “must never be violated” expects the programmatic answer. Every scenario where a preference “should generally be followed” expects the prompt answer.</p>
+    <div class="yellow"><strong>The Language Cue Framework:</strong></div>
+    <table>
+      <thead><tr><th>Language in Question</th><th>Expected Answer</th><th>Mechanism</th></tr></thead>
+      <tbody>
+        <tr><td>“must never,” “always enforce,” “guaranteed,” “compliance”</td><td>Programmatic</td><td>PreToolUse/PostToolUse hooks</td></tr>
+        <tr><td>“should,” “prefer,” “guide,” “encourage,” “when possible”</td><td>Prompt-based</td><td>System prompt instructions</td></tr>
+        <tr><td>“be conservative” (without specific criteria)</td><td>Distractor — too vague</td><td>Neither — must define explicit criteria</td></tr>
+      </tbody>
+    </table>
+    <div class="yellow"><strong>Architect’s Notebook</strong><p>The “be conservative” trap deserves special attention. “Be conservative with refunds” is NOT a valid enforcement mechanism — it’s too vague to produce consistent behaviour. The exam expects you to recognise this and choose an answer that defines explicit criteria (e.g., “block refunds &gt; $500 without identity verification”) enforced programmatically.</p></div>
+  </div>
+</section>
+
+</main>
+</div></template>
+<template id="tpl-p6"><style>
+:host{--navy:#073b50;--teal:#087f83;--ink:#20313b;--muted:#61727b;--paper:#f2f6f8;--line:#d9e2e6;--green:#e2f6eb;--red:#fff0ef;--yellow:#fff8dc;--blue:#e5f5f7}
+*{box-sizing:border-box}.pg{margin:0;background:#edf2f4;color:var(--ink);font:16px/1.65 Arial,Helvetica,sans-serif}.wrap{max-width:1050px;margin:28px auto;padding:0 18px}.section{background:#fff;margin:22px 0;padding:30px;border:1px solid #e2e9ec;border-radius:13px;box-shadow:0 4px 15px #1637460b}.section>h1,.section>h2{margin:0 0 6px;color:var(--navy);line-height:1.25}.section>h1{font-size:29px}.section>h2{font-size:25px}.subtitle{color:var(--teal);font-style:italic;margin:0 0 24px}.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px;margin:16px 0}.panel h3{color:#08736f;margin:0 0 10px;font-size:19px}.small-title{font-weight:700;color:var(--navy);margin-bottom:8px}ul{padding-left:22px}li{margin:7px 0}table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}th{background:#06475b;color:white;text-align:left;padding:12px}td{padding:12px;border-bottom:1px solid #d6dfe3;vertical-align:top}tbody tr:nth-child(even){background:#f3f7f9}code{font-family:Consolas,Monaco,monospace;background:#eaf1f3;padding:2px 5px;border-radius:4px;color:#9a345b}.codebox{background:#0c2030;color:#e7f1f6;border-radius:10px;padding:22px;overflow-x:auto;font:13px/1.75 Consolas,Monaco,monospace;white-space:pre}.codebox .comment{color:#8da6b8}.codebox .kw{color:#f08ac1}.codebox .fn{color:#7de0a7}.callout{padding:16px 18px;border-radius:9px;margin:13px 0;border-left:4px solid}.callout.blue{background:var(--blue);border-color:#2c9da2}.callout.green{background:var(--green);border-color:#35a879}.callout.red{background:var(--red);border-color:#db7771}.callout.yellow{background:var(--yellow);border-color:#e4b34e}.callout strong{color:var(--navy)}.tag{display:inline-block;background:#087e83;color:white;border-radius:20px;padding:3px 10px;font-size:11px;font-weight:bold;text-transform:uppercase;letter-spacing:.04em}.decision{background:#fff9df;border-left:4px solid #e3b34b;border-radius:8px;padding:16px;margin:13px 0}.decision strong{color:#80520a}.resource-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.resource{border:1px solid var(--line);border-radius:9px;padding:15px;background:#fff}.resource h4{margin:0 0 5px;color:var(--navy)}.resource p{margin:0;color:var(--muted);font-size:14px}.resource a,a{color:#087b91;overflow-wrap:anywhere}.video{background:#101b3c;color:#fff;border-radius:8px;padding:24px;text-align:center;margin-bottom:10px;font-size:25px}.muted{color:var(--muted)}.top-note{font-size:14px;color:var(--muted)}
+@media(max-width:700px){.wrap{padding:0 10px;margin:12px auto}.section{padding:19px;margin:14px 0}.section>h1{font-size:24px}.section>h2{font-size:22px}.resource-grid{grid-template-columns:1fr}table{font-size:12px}th,td{padding:8px}.codebox{font-size:11px;padding:14px}}
+
+:host{display:block}.pg{background:transparent!important;margin:0!important;min-height:0!important}</style><div class="pg"><main class="wrap">
+
+<section class="section">
+ <div class="panel">
+  <h3>Structured Handoff — 5 Required Fields</h3>
+  <p>When escalating to a human agent, the handoff summary must be <strong>self-contained</strong> — the human does NOT have access to the conversation transcript. The exam tests these 5 fields:</p>
+  <ul>
+   <li><strong>Customer ID</strong> — so the human can pull up the account</li>
+   <li><strong>Conversation summary</strong> — what was asked and attempted</li>
+   <li><strong>Root cause analysis</strong> — the agent’s assessment of the underlying issue</li>
+   <li><strong>Refund amount</strong> — the specific figure, not a vague reference</li>
+   <li><strong>Recommended action</strong> — what the agent believes the human should do</li>
+  </ul>
+ </div>
+</section>
+
+<section class="section">
+ <h2>PreToolUse &amp; PostToolUse Hook Mechanics</h2>
+ <p class="subtitle">How hooks intercept tool calls in the agentic loop</p>
+ <div class="panel">
+  <h3>Hook Execution Flow</h3>
+  <p>Hooks intercept the agentic loop at two precise points:</p>
+  <table><thead><tr><th>HOOK TYPE</th><th>WHEN IT RUNS</th><th>WHAT IT DOES</th><th>EXAMPLE</th></tr></thead><tbody>
+   <tr><td><strong>PreToolUse</strong></td><td>BEFORE tool executes</td><td>Block, modify, or allow the tool call</td><td>Block DELETE on production tables; validate refund amount ≤ $500</td></tr>
+   <tr><td><strong>PostToolUse</strong></td><td>AFTER tool returns</td><td>Transform, mask, or log the result</td><td>Mask SSN values in responses; log tool calls for audit</td></tr>
+  </tbody></table>
+ </div>
+ <div class="panel">
+  <h3>Hooks in the Agentic Loop</h3>
+  <div class="codebox"><span class="comment">// The agentic loop WITH hooks</span>
+<span class="kw">while</span> (true) {
+  <span class="kw">const</span> response = <span class="kw">await</span> claude.messages.create({...});
+  <span class="kw">if</span> (response.stop_reason === <span class="fn">"end_turn"</span>) <span class="kw">break</span>;
+
+  <span class="kw">for</span> (<span class="kw">const</span> block <span class="kw">of</span> response.content) {
+    <span class="kw">if</span> (block.type === <span class="fn">"tool_use"</span>) {
+      <span class="comment">// PreToolUse: BEFORE execution</span>
+      <span class="kw">const</span> preResult = <span class="fn">runPreToolUseHooks</span>(block);
+
+      <span class="kw">if</span> (preResult.action === <span class="fn">"block"</span>) {
+        results.push({ type: <span class="fn">"tool_result"</span>,
+          tool_use_id: block.id,
+          content: <span class="fn">"BLOCKED: "</span> + preResult.reason });
+        <span class="kw">continue</span>; <span class="comment">// Skip execution entirely</span>
+      }
+
+      <span class="comment">// Execute tool</span>
+      <span class="kw">const</span> result = <span class="kw">await</span> <span class="fn">executeTool</span>(block);
+
+      <span class="comment">// PostToolUse: AFTER execution</span>
+      <span class="kw">const</span> processed = <span class="fn">runPostToolUseHooks</span>(result);
+      results.push(processed);
+    }
+  }
+}</div>
+  <p class="top-note">The highlighted lines show exactly where hooks intercept. PreToolUse can <strong>block</strong> a tool call before it ever executes. PostToolUse can <strong>transform</strong> the result before Claude sees it.</p>
+ </div>
+ <div class="panel">
+  <h3>Agent SDK Hook Types</h3>
+  <p>The Agent SDK provides additional lifecycle hooks for subagent management:</p>
+  <ul>
+   <li><strong>SubagentStart</strong> — fires when a subagent is spawned. Validate, log, or enforce rate limits.</li>
+   <li><strong>SubagentStop</strong> — fires when a subagent returns results. Validate output schema, strip sensitive data.</li>
+   <li><strong>PostToolUse for Data Normalisation</strong> — Different tools return different formats (Unix timestamps vs ISO dates, numeric codes vs strings). A PostToolUse hook normalises all formats before Claude sees them.</li>
+  </ul>
+ </div>
+ <div class="callout blue"><strong>Connect the Dots:</strong> Hooks are not just a Domain 1 concept. In Domain 2, tool descriptions guide Claude’s selection (probabilistic) while hooks enforce constraints on those selections (deterministic). In Domain 3, CLAUDE.md configures soft behaviour, while hooks enforce hard rules.</div>
+</section>
+
+<section class="section">
+ <h2>The 8% Failure Rate — The Exam’s Signature Scenario</h2>
+ <p class="subtitle">Why prompts are not enough for critical business rules</p>
+ <div class="callout blue"><span class="tag">Production Scenario</span><p>A customer support agent’s system prompt says “Always verify identity before processing refunds.” It works 92% of the time — but the 8% failure rate has caused refunds to wrong accounts. The team needs to eliminate this failure.</p></div>
+ <div class="panel">
+  <h3>The Wrong Fixes (Exam Distractors)</h3>
+  <div class="callout red"><strong>✗ “Add stronger prompt language”</strong> — Still probabilistic. Maybe reduces to 4% failure. Not zero.</div>
+  <div class="callout red"><strong>✗ “Include few-shot examples”</strong> — Improves consistency but not to 100%. Still probabilistic.</div>
+  <div class="callout red"><strong>✗ “Add a routing classifier”</strong> — Classifiers can misroute. Still probabilistic.</div>
+  <div class="callout red"><strong>✗ “Use a more powerful model”</strong> — Better models still have failure rates on prompt-based instructions.</div>
+  <h3>The Correct Fix</h3>
+  <div class="callout green"><strong>✓ PreToolUse Hook:</strong> A code-level hook that blocks <code>process_refund</code> until <code>get_customer</code> has returned a verified customer ID. The refund tool physically cannot execute without this prerequisite — 0% bypass rate. Deterministic. Guaranteed.</div>
+  <div class="callout yellow"><span class="tag">Architect’s Notebook</span><p>This is the exam’s most reliable pattern. Whenever you see a scenario with a failure rate on a critical business rule (financial, security, compliance), the answer is always programmatic enforcement via hooks. Never prompts. Never models. Never classifiers. The exam rewards deterministic solutions over probabilistic ones when stakes are high.</p></div>
+ </div>
+ <div class="panel">
+  <h3>Quick-Reference: Hook or Prompt?</h3>
+  <table><thead><tr><th>REQUIREMENT</th><th>HOOK OR PROMPT?</th><th>WHY</th></tr></thead><tbody>
+   <tr><td>“Identity verification must be completed before refunds — no exceptions”</td><td>🔒 Hook</td><td>“must,” “no exceptions” = deterministic</td></tr>
+   <tr><td>“When a customer seems frustrated, use empathetic tone”</td><td>💬 Prompt</td><td>“seems,” “should” = soft guidance</td></tr>
+   <tr><td>“SSN must be masked before entering model context”</td><td>🔒 Hook</td><td>“must be masked,” “never enter” = deterministic PII protection</td></tr>
+   <tr><td>“Prefer suggesting self-service before manual processing”</td><td>💬 Prompt</td><td>“should prefer” = soft preference</td></tr>
+   <tr><td>“Every tool call must be logged for regulatory audit”</td><td>🔒 Hook</td><td>“must be logged,” “regulatory” = deterministic audit</td></tr>
+  </tbody></table>
+ </div>
+</section>
+
+<section class="section">
+ <h2>Hook Decision Framework</h2>
+ <p class="subtitle">A mental model for classifying any requirement on the exam</p>
+ <div class="panel">
+  <h3>The Decision Tree</h3>
+  <p>When you encounter a requirement on the exam, run it through this mental model:</p>
+  <div class="decision"><strong>Question 1:</strong> Does the requirement use words like “must,” “never,” “always,” “guaranteed,” “compliance” or “regulatory”?<br>→ <strong>Yes?</strong> Programmatic enforcement (Hook). Stop here.<br>→ <strong>No?</strong> Continue to Question 2.</div>
+  <div class="decision"><strong>Question 2:</strong> Would a failure have financial, security, or legal consequences?<br>→ <strong>Yes?</strong> Programmatic enforcement (Hook). Even if the language is soft, the stakes require deterministic control.<br>→ <strong>No?</strong> Continue to Question 3.</div>
+  <div class="decision"><strong>Question 3:</strong> Is it about tone, style, preference, or soft guidance?<br>→ <strong>Yes?</strong> Prompt-based enforcement (System prompt).<br>→ <strong>No?</strong> Re-read the requirement — it almost certainly fits into one of the above.</div>
+ </div>
+ <div class="panel">
+  <h3>PreToolUse vs PostToolUse — Which Hook Type?</h3>
+  <table><thead><tr><th>IF YOU NEED TO…</th><th>USE THIS HOOK</th><th>WHY</th></tr></thead><tbody>
+   <tr><td>Block a dangerous operation</td><td>PreToolUse</td><td>Stop it before it executes</td></tr>
+   <tr><td>Validate input parameters</td><td>PreToolUse</td><td>Check before execution</td></tr>
+   <tr><td>Enforce prerequisite completion</td><td>PreToolUse</td><td>Gate execution on prior steps</td></tr>
+   <tr><td>Mask PII in tool output</td><td>PostToolUse</td><td>Transform result after retrieval</td></tr>
+   <tr><td>Log tool calls for audit</td><td>PostToolUse</td><td>Record after execution</td></tr>
+   <tr><td>Normalise data formats</td><td>PostToolUse</td><td>Standardise before model sees it</td></tr>
+  </tbody></table>
+ </div>
+</section>
+
+<section class="section">
+ <h2>Concept 3 — Learning Resources</h2>
+ <p class="subtitle">Videos and reading on enforcement, hooks, and the exam’s overriding philosophy</p>
+ <div class="panel">
+  <h3>🎬 Recommended Videos</h3>
+  <div class="resource-grid">
+   <div class="resource"><div class="video">▶ <small>~30 min</small></div><h4>Claude Certified Architect — Full Breakdown</h4><p>Comprehensive overview of all domains and patterns.</p><p><a href="https://www.youtube.com/watch?v=mVHpPVE3070" target="_blank" rel="noopener">Watch on YouTube</a></p></div>
+   <div class="resource"><div class="video">▶ <small>~20 min</small></div><h4>Exam Questions Solved | Exam Traps Bonus Episode</h4><p>Peace Of Code - Applying concepts to real exam questions.</p><p><a href="https://www.youtube.com/watch?v=-NymqBCfY6E" target="_blank" rel="noopener">Watch on YouTube</a></p></div>
+   <div class="resource"><div class="video">▶ <small>Full Course</small></div><h4>Claude Certified Architect — Full Course Playlist</h4><p>Peace Of Code - 15 episodes covering all domains.</p><p><a href="https://www.youtube.com/playlist?list=PLviC8AFqAj5A9MHkRln2fU5Ac2IEdJxNf" target="_blank" rel="noopener">Open playlist</a></p></div>
+   <div class="resource"><div class="video">▶ <small>Course</small></div><h4>Building with the Claude API (Coursera)</h4><p>Anthropic Official - API, prompts, tools, agentic workflows.</p><p><a href="https://www.coursera.org/learn/building-with-the-claude-api" target="_blank" rel="noopener">Open course</a></p></div>
+  </div>
+ </div>
+ <div class="panel">
+  <h3>📚 Essential Reading</h3>
+  <div class="resource-grid">
+   <div class="resource"><h4>📗 Task 1.4 — Workflow Enforcement &amp; Handoff</h4><p>Claude Certification Guide</p><a href="https://aicertguides.com/learn/1-agentic-architecture/1-4-workflow-enforcement-handoff" target="_blank" rel="noopener">Read resource</a></div>
+   <div class="resource"><h4>📗 Task 1.5 — Agent SDK Hooks</h4><p>Claude Certification Guide</p><a href="https://aicertguides.com/learn/1-agentic-architecture/1-5-agent-sdk-hooks" target="_blank" rel="noopener">Read resource</a></div>
+   <div class="resource"><h4>📘 Unofficial Study Guide (GitHub)</h4><p>Detailed explanations, code examples, anti-patterns</p><a href="https://github.com/dnacenta/claude-certified-architect" target="_blank" rel="noopener">View on GitHub</a></div>
+   <div class="resource"><h4>📘 Claude Certifications — D1 Domain Guide</h4><p>Key concepts, anti-patterns, practice scenarios</p><a href="https://claudecertifications.com/claude-certified-architect/domains/agentic-architecture" target="_blank" rel="noopener">Read domain guide</a></div>
+  </div>
+ </div>
+</section>
+<footer class="muted" style="text-align:center;padding:12px 0 30px;font-size:13px">Section 5 · Workflow Enforcement, Hooks &amp; Learning Resources</footer>
+</main></div></template>
+<template id="tpl-p7"><style>
+:host{--ink:#173b46;--teal:#087e80;--pale:#eef5f8;--line:#d5e0e4;--blue:#e7f3fc;--gold:#fff7df;--red:#fff0ed;--green:#e8f6ef}
+*{box-sizing:border-box}.pg{margin:0;background:#f4f7f8;color:#24343a;font:16px/1.6 Arial,Helvetica,sans-serif}
+header{background:#073e50;color:white;padding:34px max(5vw,20px)}header h1{margin:0 0 8px;font-size:clamp(25px,4vw,38px)}header p{margin:0;color:#d5eeee}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px max(5vw,20px);display:flex;gap:14px;overflow-x:auto;white-space:nowrap}
+nav a{color:#075e69;text-decoration:none;font-weight:700;font-size:14px}
+main{max-width:1050px;margin:28px auto;padding:0 18px}.section{background:white;border:1px solid var(--line);border-radius:14px;margin:22px 0;padding:clamp(18px,3vw,30px);box-shadow:0 3px 12px #183c4610}
+h2{color:var(--ink);font-size:27px;margin:0 0 4px}h3{color:#087174;margin:22px 0 8px}h4{color:#14545e;margin:14px 0 6px}.sub{color:#168083;margin:0 0 18px;font-weight:600}
+.callout{padding:15px 18px;border-left:4px solid #2585b4;background:var(--blue);border-radius:7px;margin:14px 0}.warn{background:var(--red);border-color:#d76d5e}.good{background:var(--green);border-color:#3d9a70}.gold{background:var(--gold);border-color:#d6a53b}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px}th{background:#064b5c;color:white;text-align:left}th,td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}tr:nth-child(even) td{background:#f5f8f9}
+ul{padding-left:22px}li{margin:5px 0}code{background:#edf2f4;padding:2px 5px;border-radius:4px;color:#075d67}
+details{border:1px solid var(--line);border-radius:9px;padding:13px 16px;margin:12px 0;background:#fff}summary{cursor:pointer;font-weight:700;color:#14545e}details p{margin-bottom:4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.card{border:1px solid var(--line);border-radius:10px;padding:15px;background:#fff}.card h4{margin-top:0}
+a{color:#08748a;overflow-wrap:anywhere}.checkpoint{background:#f7fbf9;border:1px solid #cfe5d8;padding:16px;border-radius:10px}
+.question{padding:17px;border:1px solid var(--line);border-radius:10px;margin:18px 0}.stem{background:#f1f6f8;border-left:3px solid #55a6a0;padding:12px;border-radius:5px}
+.option{display:block;width:100%;text-align:left;padding:11px 13px;margin:8px 0;border:1px solid #cbd7db;border-radius:8px;background:white;cursor:pointer;font:inherit}
+.option:hover{background:#f0f8f8}.option.correct{background:#dff3f2;border-color:#278b89}.option.wrong{background:#fff0ed;border-color:#d76d5e}
+.feedback{font-weight:700;margin-top:8px}.small{font-size:13px;color:#62747a}
+footer{text-align:center;padding:30px;color:#64767b}
+@media(max-width:600px){table{font-size:12px}th,td{padding:8px 7px}nav{gap:10px}}
+
+nav{position:static!important}
+:host{display:block}.pg{background:transparent!important;margin:0!important;min-height:0!important}</style><div class="pg">
+<header><h1>Domain 1 — Task Decomposition, Sessions & Learning Resources</h1><p>Claude Code agentic architecture · Study notes, exam patterns, resources and practice questions</p></header>
+<nav>
+<a href="#decomposition">Task decomposition</a><a href="#sessions">Session state</a><a href="#exam-patterns">Exam patterns</a><a href="#anti-patterns">Anti-patterns</a><a href="#resources">Resources</a><a href="#checkpoint">Reading checkpoint</a><a href="#quiz">Practice check</a>
+</nav>
+<main>
+<section class="section">
+<div class="checkpoint"><strong>Reading Checkpoint</strong>
+<ul><li>What language cues distinguish programmatic from prompt-based enforcement?</li><li>Why is “be conservative” not a valid enforcement mechanism?</li><li>What are the 5 required fields in a structured handoff summary?</li><li>When do you use PreToolUse vs PostToolUse hooks?</li><li>Why does the 8% failure rate scenario always require a hook, not a better prompt?</li></ul>
+</div>
+</section>
+
+<section class="section" id="decomposition">
+<h2>Task Decomposition Strategies</h2><p class="sub">Tasks 1.6 &amp; 1.7 — Breaking complex tasks into manageable pieces and maintaining state</p>
+<h3>Agentic Extraction &amp; Confidence Calibration</h3>
+<p>The exam tests how the agentic loop applies to structured data extraction.</p>
+<div class="callout"><strong>Extraction — Validation — Retry Loop</strong><p>The loop extracts data from a document, validates against a JSON schema, and retries with error feedback if validation fails. This works for <strong>mis-extraction (data exists but was read wrong)</strong>. It fails when information is genuinely absent — no amount of retrying can extract what isn't there.</p></div>
+<h4>Field-Level Confidence Calibration</h4>
+<p>For production extraction systems, the exam expects:</p>
+<ul>
+<li><strong>Per-field confidence scores</strong> — Not a single document-level score, but individual confidence per extracted field (e.g., invoice_date: 0.98, purchase_order: 0.45).</li>
+<li><strong>Structured human review</strong> — Route low-confidence fields to human review rather than reviewing entire documents.</li>
+<li><strong>Accuracy by document type</strong> — Track extraction accuracy per category (standard invoices vs handwritten receipts).</li>
+<li><strong>Optional field handling</strong> — Use <code>{ "string": "null" }</code> for fields that may not exist and add <code>"unclear"</code> or <code>"other"</code> enum values to prevent fabrication.</li>
+</ul>
+<h3>Attention Dilution — The Multi-Pass Fix</h3>
+<p>Attention dilution is a specific failure mode when an agent processes too many items in a single pass.</p>
+<div class="callout"><strong>Production scenario</strong><p>A code review agent analyses 14 files in one pass. Files 1–5 get detailed feedback. Files 10–14 miss obvious null-pointer bugs. The agent even flags a pattern in File 3 but approves identical code in File 11.</p></div>
+<div class="cards">
+<div class="card callout warn"><h4>Warning sign</h4><p>Larger context window, more powerful model, better prompt. These don't solve attention dilution — it's an architectural problem, not a model-quality problem.</p></div>
+<div class="card callout good"><h4>Correct fix: multi-pass architecture</h4><p><strong>Pass 1:</strong> Per-item local analysis — each file gets the full attention budget.<br><strong>Pass 2:</strong> Cross-item integration — check for cross-cutting concerns, pattern consistency, data-flow issues.</p></div>
+</div>
+<div class="callout gold"><strong>Architect's metaphor</strong><p>Batching files into smaller groups helps with each batch but misses cross-batch issues. You still need the integration pass. The exam uses the 14-file code review as its canonical attention dilution example.</p></div>
+</section>
+
+<section class="section" id="sessions">
+<h2>Session State, Resumption &amp; CI/CD Patterns</h2><p class="sub">Managing agent state across sessions and non-interactive pipelines</p>
+<h3>Session Management</h3>
+<p>The Agent SDK provides session management for maintaining context across interactions:</p>
+<ul><li><code>--resume &lt;id&gt;</code> — Resume a previous session by ID, maintaining context continuity.</li><li><code>--continue</code> — Continue the most recent session automatically.</li><li>Sessions persist conversation history, so resumed sessions maintain full context from prior interactions.</li></ul>
+<div class="callout"><strong>Exam pattern</strong><p>When a question asks about maintaining context across multiple interactions with the same user or task, the answer involves session management (resume/continue), not re-sending the entire conversation history manually.</p></div>
+<h3>Claude Code CI/CD Integration</h3>
+<p>When running Claude Code in CI/CD pipelines (GitHub Actions, Jenkins), critical patterns include:</p>
+<div class="callout warn"><strong>The -p Flag Trap</strong><p>You MUST use the <code>-p</code> (or <code>--print</code>) flag for non-interactive mode. Without it, Claude Code waits for interactive terminal input — which never comes in a CI environment, causing the pipeline to hang indefinitely. This is one of the most commonly tested CI/CD questions.</p></div>
+<table><thead><tr><th>Flag</th><th>Purpose</th><th>When required</th></tr></thead><tbody>
+<tr><td><code>-p / --print</code></td><td>Non-interactive mode</td><td>Always in CI/CD — the pipeline has no terminal</td></tr>
+<tr><td><code>--output-format json</code></td><td>Machine-parsable output</td><td>When CI needs to parse Claude's response programmatically</td></tr>
+<tr><td><code>--json-schema</code></td><td>Enforce structured output format</td><td>When automated processing requires specific fields</td></tr>
+</tbody></table>
+<div class="callout gold"><strong>Session Isolation Rule</strong><p>Code generator and code reviewer MUST be separate Claude instances. Self-review inherits the generator's blind spots — the reviewer can't catch what the generator couldn't see. This is the same principle as context isolation in multi-agent systems.</p></div>
+</section>
+
+<section class="section" id="exam-patterns">
+<h2>Exam Patterns for Decomposition &amp; Sessions</h2><p class="sub">Specific question patterns and the correct architectural responses</p>
+<h3>Exam Pattern: Choosing the Right Operating Mode</h3>
+<table><thead><tr><th>Mode</th><th>When to use</th><th>How it works</th></tr></thead><tbody>
+<tr><td><strong>Direct Execution</strong></td><td>Scoped, well-defined fixes (rename variable, fix typo)</td><td>Claude edits directly. Fast, minimal context needed.</td></tr>
+<tr><td><strong>Plan Mode</strong></td><td>Complex, multi-file changes with interdependencies</td><td>Claude maps dependencies, produces change plan, then executes in order.</td></tr>
+<tr><td><strong>TDD Iteration</strong></td><td>New feature development with testable outputs</td><td>Write test → implement → run test → fix → loop until tests pass.</td></tr>
+</tbody></table>
+<div class="callout"><strong>Decision Framework</strong><p>New functionality with testable outputs → TDD. Refactoring with cross-file dependencies → Plan Mode. Simple edit → Direct Execution. The exam always tests whether you pick the proportionate response — never over-engineer.</p></div>
+<h3>Claude Code Operating Modes in Practice</h3>
+<h4>Scenario Analysis: Which Mode?</h4>
+<details open><summary>Scenario A: “Rename the getUserName function to fetchUserProfile across the codebase”</summary><p><strong>Direct Execution.</strong> This is a scoped, well-defined fix. The change is mechanical — find and replace with type awareness. No planning overhead needed.</p></details>
+<details><summary>Scenario B: “Refactor the authentication system from session-based to JWT across 14 files”</summary><p><strong>Plan Mode.</strong> Complex, multi-file change with interdependencies. Claude needs to map which files depend on the auth module, produce a change plan in dependency order, and execute without breaking intermediate states. Direct execution risks the 23-regression-bug scenario.</p></details>
+<details><summary>Scenario C: “Build a new payment processing endpoint with validation and error handling”</summary><p><strong>TDD Iteration.</strong> New feature development where correctness must be verified incrementally. Write test first, then implement, run tests, fix failures, repeat. The agentic loop (<code>stop_reason: tool_use</code>) drives each test-run-fix cycle.</p></details>
+</section>
+
+<section class="section" id="anti-patterns">
+<h2>Five Anti-Patterns Summary for D1</h2>
+<p>These five anti-patterns appear across all D1 questions. Memorise the pattern, the root cause, and the fix:</p>
+<table><thead><tr><th>Anti-pattern</th><th>Root cause</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Premature Loop Termination</td><td>Checking content type instead of <code>stop_reason</code></td><td>Use <code>stop_reason</code> as sole signal</td></tr>
+<tr><td>Narrow Decomposition</td><td>Coordinator scoped synthesis too narrowly</td><td>Improve coordinator decomposition</td></tr>
+<tr><td>Tool Overloading</td><td>18+ tools on one agent</td><td>Distribute across 4–5 tool subagents</td></tr>
+<tr><td>Self-Review</td><td>Same instance generates and reviews</td><td>Independent review instance</td></tr>
+<tr><td>Silent Suppression</td><td>Dropping failed subagent results</td><td>Report gaps transparently</td></tr>
+</tbody></table>
+</section>
+
+<section class="section" id="archetypes">
+<h2>The Six Exam Scenario Archetypes</h2>
+<p>The CCAR-F exam uses six recurring scenarios across all domains. Recognising which archetype you're in helps you narrow the answer quickly:</p>
+<table><thead><tr><th>#</th><th>Archetype</th><th>Key concepts tested</th></tr></thead><tbody>
+<tr><td>1</td><td>Customer Support Resolution Agent</td><td>Hooks, agentic loop, tool_use/end_turn</td></tr>
+<tr><td>2</td><td>Code Generation with Claude Code</td><td>CLAUDE.md, plan mode, slash commands</td></tr>
+<tr><td>3</td><td>Multi-Agent Research System</td><td>Coordinator-subagent, context isolation, decomposition</td></tr>
+<tr><td>4</td><td>Developer Productivity Tools</td><td>Tool descriptions, MCP, tool distribution</td></tr>
+<tr><td>5</td><td>Claude Code for CI/CD</td><td>-p flag, structured output, independent review</td></tr>
+<tr><td>6</td><td>Enterprise Data Pipeline</td><td>Batch API, cost optimisation, prompt caching</td></tr>
+</tbody></table>
+</section>
+
+<section class="section" id="resources">
+<h2>Concept 4 — Learning Resources</h2><p class="sub">Complete your D1 preparation with these final resources</p>
+<h3>Recommended Videos</h3>
+<div class="cards">
+<div class="card"><h4>EP 13: Claude Code CI/CD Pipelines</h4><p>Peace Of Code · The -p flag · non-interactive mode</p><a href="https://www.youtube.com/watch?v=GWCnDhgH840" target="_blank" rel="noopener">Watch video</a></div>
+<div class="card"><h4>Exam Questions Solved — Bonus Episode</h4><p>Peace Of Code · Real exam tips with explanations</p><a href="https://www.youtube.com/watch?v=-NymqBcFy6E" target="_blank" rel="noopener">Watch video</a></div>
+<div class="card"><h4>Domain 1 Practice Questions</h4><p>10 exam-style questions with full explanations</p><a href="https://www.youtube.com/watch?v=-D0PSFeInNs" target="_blank" rel="noopener">Watch video</a></div>
+<div class="card"><h4>Complete CCAR-F Full Course — All 16 Episodes</h4><p>Peace Of Code · Covers all 3 domains end to end</p><a href="https://www.youtube.com/playlist?list=PLviC8AFqAj5A9MHkRln2fU5Ac2IEdJxNf" target="_blank" rel="noopener">Open playlist</a></div>
+</div>
+<h3>Essential Reading — Complete D1 Library</h3>
+<div class="cards">
+<div class="card"><h4>Task 1.6 — Task Decomposition Strategies</h4><p>Claude Certification Guide</p><a href="https://aicertguides.com/learn/1-agentic-architecture/1-6-task-decomposition">Read resource</a></div>
+<div class="card"><h4>Task 1.7 — Session State &amp; Resumption</h4><p>Claude Certification Guide</p><a href="https://aicertguides.com/learn/1-agentic-architecture/1-7-session-state-resumption">Read resource</a></div>
+<div class="card"><h4>D1 Quick Reference Card</h4><p>Claude Certification Guide — One-page domain summary</p><a href="https://aicertguides.com/quick-reference/domain-1">Open reference</a></div>
+<div class="card"><h4>Full Mock Exam</h4><p>Claude Certification Guide — Timed practice across all 5 domains</p><a href="https://aicertguides.com/mock-exam">Take mock exam</a></div>
+<div class="card"><h4>Interactive Practice Exam (GitHub)</h4><p>All 5 domains, interactive HTML exam, no setup needed</p><a href="https://github.com/ankitharejagatech/claude-certified-architect-prep">Open GitHub</a></div>
+<div class="card"><h4>CCAR-F Courses — AnthropicCertifications.com</h4><p>Structured courses with build exercises and quizzes</p><a href="https://www.anthropiccertifications.com/courses">Browse courses</a></div>
+</div>
+<div class="checkpoint" id="checkpoint"><h3>Final Reading Checkpoint — All of D1</h3>
+<ul><li>Can you draw the 4-step agentic loop lifecycle from memory?</li><li>Can you name and explain all three loop termination anti-patterns?</li><li>What are the four coordinator responsibilities in hub-and-spoke?</li><li>What is the optimal tool count per subagent, and why?</li><li>How do you decide between hook and prompt enforcement?</li><li>What are the five anti-patterns that span all D1 questions?</li><li>When do you use Direct Execution vs Plan Mode vs TDD Iteration?</li><li>What is the fix for attention dilution, and why is it architectural?</li></ul>
+<strong>If you can answer all eight confidently, you are ready for the assessment.</strong></div>
+</section>
+
+<section class="section" id="quiz">
+<h2>Domain 1 — Reading Comprehension Check</h2><p class="sub">6 scenario-based questions at CCAR-F difficulty · 70% (4/6) to pass</p>
+<div id="quiz-questions">
+<div class="question" data-answer="C"><div class="small">QUESTION 1 OF 6</div><div class="stem">A developer's customer support agent sometimes terminates prematurely when Claude returns text alongside a tool call. The loop checks <code>response.content[0].type == "text"</code> to determine completion. Users report incomplete responses on complex queries.</div><p><strong>What should the developer change to fix premature termination?</strong></p>
+<button class="option">A) Add an iteration cap of 15 loops to ensure the agent runs long enough for complex queries</button><button class="option">B) Set tool_choice to “any” so Claude always calls a tool instead of returning text</button><button class="option">C) Check the stop_reason field instead of content type — continue when “tool_use”, terminate when “end_turn”</button><button class="option">D) Parse the assistant text for completion phrases like “I have finished” before terminating the loop</button><div class="feedback"></div></div>
+<div class="question" data-answer="C"><div class="small">QUESTION 2 OF 6</div><div class="stem">A multi-agent research system is tasked with “renewable energy technologies.” The coordinator decomposes this into “solar panel efficiency” and “wind turbine design.” Each subagent produces thorough, well-sourced research. The final report covers solar and wind comprehensively but says nothing about geothermal, tidal, biomass, or nuclear fusion.</div><p><strong>What is the most likely root cause of the coverage gap?</strong></p>
+<button class="option">A) The web search subagents used queries that were too narrow, missing results for other energy types</button><button class="option">B) The synthesis subagent failed to identify gaps in the research and request additional coverage</button><button class="option">C) The coordinator decomposed the topic into only solar and wind subtopics, never assigning other types to any subagent</button><button class="option">D) The subagents need access to a shared memory store so they can coordinate their research scope</button><div class="feedback"></div></div>
+<div class="question" data-answer="C"><div class="small">QUESTION 3 OF 6</div><div class="stem">A customer support agent's system prompt says “Always verify identity before processing refunds.” In production, it works 92% of the time but occasionally processes refunds without verification. The team needs to eliminate this failure mode completely.</div><p><strong>Which approach will achieve a 0% bypass rate?</strong></p>
+<button class="option">A) Add stronger language to the system prompt: “You MUST ALWAYS verify identity. This is a critical requirement.”</button><button class="option">B) Include few-shot examples showing the correct identity verification flow</button><button class="option">C) Implement a PreToolUse hook that blocks the process_refund tool until get_customer has returned a verified ID</button><button class="option">D) Add a routing classifier that detects refund requests and forces the verification step</button><div class="feedback"></div></div>
+<div class="question" data-answer="A"><div class="small">QUESTION 4 OF 6</div><div class="stem">A developer productivity assistant has 18 tools covering code search, database, API testing, deployment, and documentation. When asked “find all usages of processPayment,” Claude calls query_database instead of grep_codebase. This wrong-tool selection happens about 30% of the time.</div><p><strong>What is the most effective fix?</strong></p>
+<button class="option">A) Improve the tool descriptions to better differentiate code search from database query tools</button><button class="option">B) Distribute the 18 tools across role-specific subagents with 4–5 tools each</button><button class="option">C) Use a more powerful model that can better distinguish between similar tools</button><button class="option">D) Add a PreToolUse hook that validates tool selection based on the query keywords</button><div class="feedback"></div></div>
+<div class="question" data-answer="C"><div class="small">QUESTION 5 OF 6</div><div class="stem">A code review agent analyses 14 files in one pass. The review thoroughly covers Files 1–5 but misses obvious null-pointer bugs in Files 10–14. The agent even flags a pattern in File 3 but approves identical code in File 11.</div><p><strong>What architectural change fixes this inconsistency?</strong></p>
+<button class="option">A) Use a model with a larger context window so all 14 files get equal attention</button><button class="option">B) Add a stronger system prompt instructing Claude to review all files equally</button><button class="option">C) Implement multi-pass architecture: per-file analysis passes, then a cross-file integration pass</button><button class="option">D) Batch the files into groups of 3–4 and review each batch separately</button><div class="feedback"></div></div>
+<div class="question" data-answer="B"><div class="small">QUESTION 6 OF 6</div><div class="stem">A CI/CD pipeline runs Claude Code to generate automated code reviews on pull requests. The pipeline deploys via GitHub Actions. When the pipeline runs, it hangs indefinitely without producing any output.</div><p><strong>What is the most likely cause and fix?</strong></p>
+<button class="option">A) The model is overloaded — add retry logic with exponential backoff</button><button class="option">B) Claude Code is waiting for interactive input — add the -p flag for non-interactive mode</button><button class="option">C) The context window is too small for the PR diff — use a model with a larger context</button><button class="option">D) GitHub Actions blocks external API calls — add the API endpoint to the allowlist</button><div class="feedback"></div></div>
+</div>
+<p id="score" class="feedback" aria-live="polite">Choose an answer for each question to see your result.</p>
+<button class="option" id="reset" type="button" style="width:auto;background:#075568;color:white;padding:10px 18px">Reset answers</button>
+</section>
+</main>
+<footer>Study document converted from the supplied 8-page PDF.</footer>
+
+</div></template>
+
+<script>
+(function () {
+  // 1. Mount every page into its own shadow root so each source page keeps its original styling
+  document.querySelectorAll('.page-host').forEach(function (host) {
+    var tpl = document.getElementById('tpl-' + host.id);
+    if (!tpl) return;
+    host.attachShadow({ mode: 'open' }).appendChild(tpl.content.cloneNode(true));
+  });
+
+  // 2. Resolve a nav target (host + heading text) to an element
+  function norm(s) { return s.replace(/\s+/g, ' ').trim().toLowerCase(); }
+  function resolve(link) {
+    var host = document.getElementById(link.dataset.host);
+    var find = link.dataset.find;
+    if (!host) return null;
+    if (!find) return host;
+    var root = host.shadowRoot, needle = norm(find);
+    var els = root.querySelectorAll('h1,h2,h3,h4,summary');
+    for (var i = 0; i < els.length; i++) {
+      if (norm(els[i].textContent).indexOf(needle) !== -1) return els[i];
+    }
+    return host;
+  }
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-top, .nav-item'));
+  var sidebar = document.getElementById('sidebar');
+
+  function setActive(link) {
+    links.forEach(function (l) { l.classList.toggle('active', l === link); });
+    // keep the active item visible inside the sidebar without moving the page
+    var top = link.offsetTop, bottom = top + link.offsetHeight;
+    if (top < sidebar.scrollTop + 60) sidebar.scrollTop = Math.max(0, top - 120);
+    else if (bottom > sidebar.scrollTop + sidebar.clientHeight - 20) sidebar.scrollTop = bottom - sidebar.clientHeight + 80;
+  }
+
+  function closeNav() { document.body.classList.remove('nav-open'); }
+
+  links.forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      var el = resolve(link);
+      if (el) {
+        el.style.scrollMarginTop = '16px';
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      setActive(link);
+      closeNav();
+    });
+  });
+
+  // 3. Mobile menu
+  document.getElementById('menuBtn').addEventListener('click', function () { document.body.classList.toggle('nav-open'); });
+  document.getElementById('overlay').addEventListener('click', closeNav);
+
+  // 4. Scroll-spy: highlight the nav item whose target is closest above the top of the viewport
+  var targets = [], ticking = false;
+  function buildTargets() { targets = links.map(function (l) { return { link: l, el: resolve(l) }; }); }
+  function spy() {
+    ticking = false;
+    var best = null, bestTop = -Infinity;
+    targets.forEach(function (t) {
+      if (!t.el) return;
+      var top = t.el.getBoundingClientRect().top;
+      if (top <= 140 && top > bestTop) { best = t.link; bestTop = top; }
+    });
+    setActive(best || links[0]);
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(spy); }
+  }, { passive: true });
+  buildTargets();
+  spy();
+
+  // 5. In-page "#anchor" links inside the shadow roots (e.g. page 7's own nav bar)
+  document.querySelectorAll('.page-host').forEach(function (host) {
+    var root = host.shadowRoot;
+    if (!root) return;
+    root.querySelectorAll('a[href^="#"]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var id = a.getAttribute('href').slice(1);
+        var t = id && root.getElementById(id);
+        if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      });
+    });
+  });
+
+  // 6. Practice-check quiz (page 7), re-wired for the shadow root
+  var quizHost = document.getElementById('p7');
+  if (quizHost && quizHost.shadowRoot) {
+    var root = quizHost.shadowRoot;
+    var questions = root.querySelectorAll('.question');
+    var scoreEl = root.getElementById('score');
+    var fb = function (q) { return q.querySelector('.feedback'); };
+    function updateScore() {
+      var qs = Array.prototype.slice.call(questions);
+      var done = qs.filter(function (q) { return fb(q).textContent; }).length;
+      var correct = qs.filter(function (q) { return fb(q).textContent === 'Correct.'; }).length;
+      scoreEl.textContent = 'Score: ' + correct + '/' + qs.length + ' \u00b7 Answered: ' + done + '/' + qs.length +
+        (done === qs.length ? (correct >= 4 ? ' \u2014 Pass (4/6 or higher).' : ' \u2014 Not yet passed; review and try again.') : '');
+    }
+    questions.forEach(function (q) {
+      var buttons = q.querySelectorAll('.option'), answer = q.dataset.answer, feedback = fb(q);
+      buttons.forEach(function (b, i) {
+        b.addEventListener('click', function () {
+          buttons.forEach(function (x) { x.classList.remove('correct', 'wrong'); });
+          var letter = String.fromCharCode(65 + i);
+          if (letter === answer) {
+            b.classList.add('correct'); feedback.textContent = 'Correct.'; feedback.style.color = '#16734c';
+          } else {
+            b.classList.add('wrong'); feedback.textContent = 'Not quite. Review the highlighted correct answer.'; feedback.style.color = '#a43c31';
+            buttons[answer.charCodeAt(0) - 65].classList.add('correct');
+          }
+          updateScore();
+        });
+      });
+    });
+    root.getElementById('reset').addEventListener('click', function () {
+      questions.forEach(function (q) {
+        q.querySelectorAll('.option').forEach(function (b) { b.classList.remove('correct', 'wrong'); });
+        fb(q).textContent = '';
+      });
+      scoreEl.textContent = 'Choose an answer for each question to see your result.';
+    });
+  }
+})();
+</script>
+</body>
+</html>

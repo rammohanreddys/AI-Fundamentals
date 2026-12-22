@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Domain 4 - Prompt Engineering &amp; Structured Output | CCAR-F Certification</title>
+<style>
+  :root {
+    --sidebar-bg: #003b4b;
+    --sidebar-hover: #075263;
+    --sidebar-active: #07596a;
+    --accent: #00a5b2;
+    --accent-dark: #0b6b7a;
+    --badge-indigo: #464bc1;
+    --bg-main: #eef2f5;
+    --bg-card: #ffffff;
+    --text-primary: #0f172a;
+    --text-heading: #12485c;
+    --text-body: #334155;
+    --text-muted: #5d7780;
+    --border: #e2e8f0;
+    --info-bg: #eef7fb;
+    --info-border: #1e7898;
+    --warn-bg: #fffbeb;
+    --warn-border: #f59e0b;
+    --warn-title: #b45309;
+    --red-bg: #fef2f2;
+    --red-border: #ef4444;
+    --red-title: #b91c1c;
+    --green-bg: #f0fdf4;
+    --green-border: #22c55e;
+    --green-title: #15803d;
+    --purple-bg: #eef2ff;
+    --purple-border: #6366f1;
+    --purple-title: #3730a3;
+    --code-bg: #0c1f2e;
+    --code-text: #e6edf3;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg-main);
+    color: var(--text-body);
+    line-height: 1.6;
+  }
+
+  /* ---------- Sidebar ---------- */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 30;
+    width: 315px;
+    height: 100vh;
+    background: var(--sidebar-bg);
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #237083 #003b4b;
+    color: #d0e0e6;
+    transition: transform 0.25s ease;
+  }
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-track { background: #003b4b; }
+  .sidebar::-webkit-scrollbar-thumb { background: #267286; border-radius: 5px; }
+
+  .side-header {
+    padding: 20px 18px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .brand {
+    color: #a6bec6;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    margin-bottom: 8px;
+  }
+  .domain-title {
+    color: #f1f7fa;
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .badges {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .badge-reading { background: var(--badge-indigo); color: #fff; }
+  .badge-progress { background: var(--accent); color: #e9ffff; }
+
+  .nav-group { padding-top: 16px; }
+  .nav-group:last-child { padding-bottom: 28px; }
+  .nav-group-title {
+    padding: 0 18px;
+    margin-bottom: 8px;
+    color: #91aeb8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+  }
+  .nav-item {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 36px;
+    padding: 7px 20px 7px 24px;
+    border-left: 3px solid transparent;
+    color: #c3d7df;
+    font-size: 13px;
+    line-height: 18px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  .nav-item:hover { background: var(--sidebar-hover); color: #fff; }
+  .nav-item.active {
+    background: var(--sidebar-active);
+    border-left-color: var(--accent);
+    color: #f1f7fa;
+    font-weight: 700;
+  }
+  .nav-icon { width: 16px; min-width: 16px; text-align: center; font-size: 13px; }
+
+  /* ---------- Mobile Menu ---------- */
+  .menu-btn {
+    display: none;
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 40;
+    border: 0;
+    border-radius: 8px;
+    background: var(--sidebar-bg);
+    color: #fff;
+    font-size: 20px;
+    line-height: 1;
+    width: 42px;
+    height: 42px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  }
+  .overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: rgba(0, 0, 0, 0.45);
+  }
+
+  /* ---------- Main Content ---------- */
+  .content { margin-left: 315px; min-height: 100vh; }
+
+  .course-header {
+    background: var(--sidebar-bg);
+    color: #fff;
+    padding: 34px max(4vw, 24px) 30px;
+  }
+  .course-header .eyebrow {
+    color: #a6bec6;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    margin-bottom: 10px;
+  }
+  .course-header h1 {
+    font-size: clamp(24px, 3.2vw, 36px);
+    line-height: 1.2;
+    margin-bottom: 14px;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .doc-page {
+    padding-bottom: 12px;
+  }
+
+  .page-label {
+    max-width: 960px;
+    margin: 26px auto 12px;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .page-label span {
+    background: #dbe7ec;
+    color: #0b4a5d;
+    padding: 4px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .page-label em {
+    font-style: normal;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 13px;
+  }
+  .page-label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #cfdde3;
+  }
+
+  /* ---------- Cards & Typography ---------- */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem 2.2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+  }
+  .hero-card {
+    background: linear-gradient(180deg, #eef6fa 0%, #ffffff 100%);
+    text-align: center;
+  }
+  .hero-card h2 {
+    font-size: clamp(24px, 3vw, 32px);
+    color: var(--text-primary);
+    margin: 14px 0 8px;
+  }
+  .hero-subtitle {
+    color: #1e7898;
+    font-size: 1rem;
+    font-weight: 500;
+    max-width: 720px;
+    margin: 0 auto 1.75rem;
+  }
+  .badge-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .pill-def { background: #e0e7ff; color: #3730a3; }
+  .pill-tech { background: #e0f2fe; color: #0369a1; }
+  .pill-focus { background: #fef3c7; color: #92400e; }
+  .pill-case { background: #fce7f3; color: #9d174d; }
+  .pill-res { background: #f3e8ff; color: #6b21a8; }
+  .pill-assess { background: #fee2e2; color: #991b1b; }
+
+  .freq-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #fef3c7;
+    border: 1px solid #fde68a;
+    color: #92400e;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--text-heading);
+    margin-bottom: 4px;
+  }
+  .section-sub {
+    color: #1e7898;
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+  .sub-heading {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--text-heading);
+    margin: 1.25rem 0 0.6rem;
+  }
+  p { margin-bottom: 0.9rem; font-size: 0.95rem; }
+  p:last-child { margin-bottom: 0; }
+  p strong { color: var(--text-primary); }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    background: #e2e8f0;
+    color: #0f4c81;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.86em;
+  }
+
+  /* ---------- Grids ---------- */
+  .task-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    text-align: left;
+  }
+  .task-item {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    font-size: 0.9rem;
+  }
+  .task-item strong { color: var(--text-heading); }
+
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin: 14px 0;
+  }
+  .compare-bad {
+    background: var(--red-bg);
+    border-right: 2px solid #fca5a5;
+    padding: 16px 18px;
+  }
+  .compare-good {
+    background: var(--green-bg);
+    padding: 16px 18px;
+  }
+  .compare-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+  }
+  .compare-bad .compare-label { color: var(--red-title); }
+  .compare-good .compare-label { color: var(--green-title); }
+
+  /* ---------- Tables ---------- */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin: 14px 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    background: #fff;
+  }
+  thead { background: var(--text-heading); color: #fff; }
+  th {
+    text-align: left;
+    padding: 11px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:nth-child(even) { background: #f8fafc; }
+
+  /* ---------- Callouts ---------- */
+  .callout {
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 14px 0;
+    border-left: 4px solid;
+    font-size: 0.93rem;
+  }
+  .callout-yellow {
+    background: var(--warn-bg);
+    border-color: var(--warn-border);
+  }
+  .callout-yellow .callout-tag { color: var(--warn-title); }
+  .callout-blue {
+    background: var(--info-bg);
+    border-color: var(--info-border);
+  }
+  .callout-blue .callout-tag { color: var(--text-heading); }
+  .callout-purple {
+    background: var(--purple-bg);
+    border-color: var(--purple-border);
+  }
+  .callout-purple .callout-tag { color: var(--purple-title); }
+  .callout-green {
+    background: var(--green-bg);
+    border-color: var(--green-border);
+  }
+  .callout-green .callout-tag { color: var(--green-title); }
+  .callout-red {
+    background: var(--red-bg);
+    border-color: var(--red-border);
+  }
+  .callout-red .callout-tag { color: var(--red-title); }
+
+  .callout-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+  }
+
+  .scenario-box {
+    position: relative;
+    background: linear-gradient(135deg, #f0f9fa 0%, #e6f4f6 100%);
+    border: 1.5px solid #0c8f9c;
+    border-radius: 12px;
+    padding: 22px 20px 16px;
+    margin: 18px 0 14px;
+  }
+  .scenario-tag {
+    position: absolute;
+    top: -11px;
+    left: 16px;
+    background: #0c8f9c;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 12px;
+    border-radius: 999px;
+  }
+
+  .checkpoint {
+    background: #f0fdf4;
+    border: 1.5px solid #86efac;
+    border-radius: 10px;
+    padding: 16px 20px;
+    text-align: center;
+    margin-top: 16px;
+    color: #166534;
+    font-size: 0.94rem;
+  }
+  .checkpoint strong { display: block; font-size: 1rem; margin-bottom: 4px; }
+
+  /* ---------- Code Blocks ---------- */
+  pre.code-block {
+    background: var(--code-bg);
+    color: var(--code-text);
+    border-radius: 9px;
+    padding: 16px 18px;
+    overflow-x: auto;
+    font: 13px/1.65 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    margin: 12px 0;
+  }
+  .code-label {
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 12px;
+    margin-bottom: 4px;
+  }
+  .code-label.bad { color: var(--red-title); }
+  .code-label.good { color: var(--green-title); }
+
+  /* ---------- Accordions ---------- */
+  details.accordion {
+    background: #fff;
+    border: 1px solid #d5e0e5;
+    border-radius: 10px;
+    margin: 10px 0;
+    overflow: hidden;
+  }
+  details.accordion summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 14px 42px 14px 18px;
+    font-weight: 700;
+    color: var(--text-heading);
+    font-size: 0.95rem;
+    position: relative;
+  }
+  details.accordion summary::-webkit-details-marker { display: none; }
+  details.accordion summary::after {
+    content: "▶";
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    color: #0c8f9c;
+    transition: transform 0.2s;
+  }
+  details.accordion[open] summary::after { transform: translateY(-50%) rotate(90deg); }
+  details.accordion .acc-body {
+    padding: 0 18px 16px;
+    border-top: 1px solid #eef2f5;
+    padding-top: 12px;
+    font-size: 0.92rem;
+  }
+
+  /* ---------- Resource Cards ---------- */
+  .resource-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin: 12px 0;
+  }
+  .video-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .video-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  }
+  .video-thumb {
+    background: #111827;
+    height: 92px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .play-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #fff;
+    color: #111827;
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+    padding-left: 2px;
+  }
+  .video-dur {
+    position: absolute;
+    right: 10px;
+    bottom: 8px;
+    background: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 4px;
+  }
+  .video-info { padding: 12px 14px; }
+  .video-info h4 { color: var(--text-heading); font-size: 0.92rem; margin-bottom: 3px; }
+  .video-info p { color: var(--text-muted); font-size: 0.8rem; margin: 0; }
+
+  .read-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 15px;
+    background: #fff;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .read-card:hover { border-color: var(--accent); background: #f8fcfd; }
+  .read-icon { font-size: 20px; line-height: 1.2; }
+  .read-info h4 { color: var(--text-heading); font-size: 0.9rem; margin-bottom: 2px; }
+  .read-info p { color: var(--text-muted); font-size: 0.8rem; margin: 0; }
+
+  /* ---------- Assessment ---------- */
+  .q-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin-bottom: 16px;
+  }
+  .q-num {
+    font-size: 11px;
+    font-weight: 800;
+    color: #00a5b2;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .q-stem {
+    background: #f1f6f8;
+    border-left: 4px solid #00a5b2;
+    padding: 12px 14px;
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 12px;
+    font-size: 0.94rem;
+  }
+  .q-prompt {
+    font-weight: 700;
+    color: var(--text-heading);
+    margin-bottom: 12px;
+    font-size: 0.98rem;
+  }
+  .q-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    border: 1.5px solid #d5e0e5;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    font-size: 0.93rem;
+  }
+  .q-option:hover { background: #f4fafb; border-color: #93c5cd; }
+  .q-option input[type="radio"] { accent-color: #003b4b; width: 16px; height: 16px; }
+  .q-option.selected { background: #eef7fb; border-color: #00a5b2; font-weight: 600; }
+  .q-option.correct { background: #f0fdf4; border-color: #22c55e; }
+  .q-option.wrong { background: #fef2f2; border-color: #ef4444; }
+
+  .quiz-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 22px 0;
+  }
+  .btn {
+    border: 0;
+    border-radius: 8px;
+    padding: 12px 26px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.15s, transform 0.1s;
+  }
+  .btn:hover { opacity: 0.92; }
+  .btn-primary { background: #00a870; color: #fff; }
+  .btn-secondary { background: #003b4b; color: #fff; }
+
+  #resultsPanel { display: none; }
+  .result-banner {
+    border-radius: 10px;
+    padding: 18px 22px;
+    text-align: center;
+    margin-bottom: 18px;
+  }
+  .result-banner.pass { background: #f0fdf4; border: 2px solid #22c55e; color: #166534; }
+  .result-banner.fail { background: #fef2f2; border: 2px solid #ef4444; color: #991b1b; }
+  .result-score { font-size: 2rem; font-weight: 800; }
+  .ans-key-item {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    background: #fafcfd;
+    font-size: 0.92rem;
+  }
+  .ans-key-item.is-correct { border-left: 4px solid #22c55e; }
+  .ans-key-item.is-wrong { border-left: 4px solid #ef4444; }
+
+  .end-note {
+    text-align: center;
+    padding: 24px 16px 40px;
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .sidebar { transform: translateX(-100%); width: min(315px, 86vw); }
+    body.nav-open .sidebar { transform: none; }
+    body.nav-open .overlay { display: block; }
+    .content { margin-left: 0; }
+    .menu-btn { display: block; }
+    .course-header { padding-left: 64px; }
+  }
+  @media (max-width: 680px) {
+    .task-grid, .compare-grid, .resource-grid { grid-template-columns: 1fr; }
+    .compare-bad { border-right: none; border-bottom: 2px solid #fca5a5; }
+    .card { padding: 1.4rem; }
+  }
+
+  /* ---------- Print ---------- */
+  @media print {
+    .sidebar, .menu-btn, .overlay, .quiz-actions { display: none !important; }
+    .content { margin: 0; }
+    body { background: #fff; }
+    .doc-page { break-after: page; page-break-after: always; }
+    .card { box-shadow: none; break-inside: avoid; }
+    .page-label { display: none; }
+    #resultsPanel { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+<button class="menu-btn" id="menuBtn" aria-label="Open navigation">&#9776;</button>
+<div class="overlay" id="overlay"></div>
+
+<!-- ==================== SIDEBAR ==================== -->
+<aside class="sidebar" id="sidebar" aria-label="Course navigation">
+  <div class="side-header">
+    <div class="brand">CCAR-F CERTIFICATION</div>
+    <div class="domain-title">Domain 4: Prompt Engineering &amp; Structured Output</div>
+    <div class="badges">
+      <span class="badge badge-reading">📖 Deep Reading</span>
+      <span class="badge badge-progress">20% · ~12 Qs</span>
+    </div>
+  </div>
+
+  <nav>
+    <div class="nav-group">
+      <div class="nav-group-title">Overview</div>
+      <a class="nav-item active" href="#page-1"><span class="nav-icon">📋</span><span>Reading Guide</span></a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">1 · Explicit Criteria</div>
+      <a class="nav-item" href="#c1-vague"><span class="nav-icon">📘</span><span>Vague vs Measurable</span></a>
+      <a class="nav-item" href="#c1-rewrites"><span class="nav-icon">⚙️</span><span>Before/After Rewrites</span></a>
+      <a class="nav-item" href="#c1-trap"><span class="nav-icon">🎯</span><span>The False Positive Trap</span></a>
+      <a class="nav-item" href="#c1-scenario"><span class="nav-icon">🔬</span><span>Code Review Scenario</span></a>
+      <a class="nav-item" href="#c1-resources"><span class="nav-icon">🎬</span><span>Watch &amp; Read Resources</span></a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">2 · Few-Shot &amp; Review</div>
+      <a class="nav-item" href="#c2-fewshot"><span class="nav-icon">📘</span><span>Few-Shot Construction</span></a>
+      <a class="nav-item" href="#c2-multi"><span class="nav-icon">⚙️</span><span>Multi-Instance Review</span></a>
+      <a class="nav-item" href="#c2-boundary"><span class="nav-icon">🎯</span><span>Boundary Cases Matter Most</span></a>
+      <a class="nav-item" href="#c2-blindspot"><span class="nav-icon">🔬</span><span>Self-Review Blind Spot</span></a>
+      <a class="nav-item" href="#c2-resources"><span class="nav-icon">🎬</span><span>Watch &amp; Read Resources</span></a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">3 · Structured Output</div>
+      <a class="nav-item" href="#c3-tooluse"><span class="nav-icon">📘</span><span>tool_use for JSON</span></a>
+      <a class="nav-item" href="#c3-syntax"><span class="nav-icon">⚙️</span><span>Syntax vs Semantic Errors</span></a>
+      <a class="nav-item" href="#c3-retry"><span class="nav-icon">🎯</span><span>Validation-Retry Loops</span></a>
+      <a class="nav-item" href="#c3-pipeline"><span class="nav-icon">🔬</span><span>The Extraction Pipeline</span></a>
+      <a class="nav-item" href="#c3-resources"><span class="nav-icon">🎬</span><span>Watch &amp; Read Resources</span></a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">4 · Eval Suites &amp; Batch</div>
+      <a class="nav-item" href="#c4-evals"><span class="nav-icon">📘</span><span>Evaluation Frameworks</span></a>
+      <a class="nav-item" href="#c4-regression"><span class="nav-icon">⚙️</span><span>Regression Testing Prompts</span></a>
+      <a class="nav-item" href="#c4-batch"><span class="nav-icon">🎯</span><span>Batch vs Synchronous</span></a>
+      <a class="nav-item" href="#c4-97trap"><span class="nav-icon">🔬</span><span>The 97% Accuracy Trap</span></a>
+      <a class="nav-item" href="#c4-resources"><span class="nav-icon">🎬</span><span>Watch &amp; Read Resources</span></a>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">Assessment</div>
+      <a class="nav-item" href="#page-6"><span class="nav-icon">📝</span><span>Reading Check (6 Qs)</span></a>
+      <a class="nav-item" href="#resultsSection"><span class="nav-icon">📊</span><span>Results &amp; Answer Key</span></a>
+    </div>
+  </nav>
+</aside>
+
+<!-- ==================== MAIN CONTENT ==================== -->
+<div class="content">
+  <header class="course-header">
+    <div class="eyebrow">CCAR-F CERTIFICATION</div>
+    <h1>Domain 4: Prompt Engineering &amp; Structured Output</h1>
+    <div class="badges">
+      <span class="badge badge-reading">📖 Deep Reading</span>
+      <span class="badge badge-progress">20% · ~12 Qs</span>
+    </div>
+  </header>
+
+  <!-- ==================== PAGE 1: OVERVIEW ==================== -->
+  <section class="doc-page" id="page-1">
+    <div class="page-label"><span>Page 1 of 6</span><em>Overview &amp; Reading Guide</em></div>
+    <div class="container">
+      <div class="card hero-card">
+        <div class="badge-row">
+          <span class="badge badge-progress">Domain 4 · 20% of Exam · ~12 of 60 Questions</span>
+          <span class="badge badge-reading">📖 Deep Reading Companion</span>
+        </div>
+        <h2>Prompt Engineering &amp; Structured Output</h2>
+        <p class="hero-subtitle">Design system prompts with explicit criteria, use few-shot examples, enforce structured outputs, and build evaluation suites</p>
+
+        <div class="task-grid">
+          <div class="task-item">
+            <strong>Task 4.1</strong> — Replace vague qualifiers ("be conservative") with enumerated, testable criteria that eliminate ambiguity and reduce false positives
+          </div>
+          <div class="task-item">
+            <strong>Task 4.2</strong> — Use 2-4 few-shot examples targeting boundary cases, and multi-instance review to catch blind spots that self-review misses
+          </div>
+          <div class="task-item">
+            <strong>Task 4.3</strong> — Enforce structured output via <code>tool_use</code> with JSON schemas — understanding it eliminates syntax errors but NOT semantic errors
+          </div>
+          <div class="task-item">
+            <strong>Task 4.4</strong> — Build evaluation suites that measure prompt changes against regression, and apply Batch API for cost-efficient bulk processing
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="sub-heading" style="margin-top:0;">📚 Reading Guide</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Task</th>
+                <th>Concept Group</th>
+                <th>Exam Heat</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>4.1 — Explicit Criteria</strong></td>
+                <td>1 · Explicit Criteria</td>
+                <td>🔥🔥🔥 High</td>
+              </tr>
+              <tr>
+                <td><strong>4.2 — Few-Shot Prompting &amp; Review</strong></td>
+                <td>2 · Few-Shot &amp; Review</td>
+                <td>🔥🔥🔥 High</td>
+              </tr>
+              <tr>
+                <td><strong>4.3 — Structured Output with tool_use</strong></td>
+                <td>3 · Structured Output</td>
+                <td>🔥🔥🔥 High</td>
+              </tr>
+              <tr>
+                <td><strong>4.4 — Eval Suites &amp; Batch API</strong></td>
+                <td>4 · Eval &amp; Batch</td>
+                <td>🔥🔥 Medium</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="color:#475569; font-size:0.9rem; margin-top:10px;">
+          ⏱ <strong>Estimated reading time:</strong> 40–55 minutes · With videos: +75 minutes
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 2: CONCEPT 1 ==================== -->
+  <section class="doc-page" id="page-2">
+    <div class="page-label"><span>Page 2 of 6</span><em>Concept 1 — Explicit Criteria (Task 4.1)</em></div>
+    <div class="container">
+
+      <!-- 1. Vague vs Measurable -->
+      <div class="card" id="c1-vague">
+        <span class="pill pill-def">Concept 1 · Definition</span>
+        <h2 class="section-title">Vague vs Measurable Instructions</h2>
+        <p class="section-sub">Task 4.1 — Why "be conservative" fails and what to do instead</p>
+        <div class="freq-badge">●●● High exam frequency</div>
+
+        <p>Vague instructions like "be conservative," "only flag high-confidence issues," or "check that comments are accurate" fail because Claude cannot calibrate what "conservative" or "high-confidence" means. These instructions don't reduce false positives — they just make the model hedge without changing <em>what</em> it flags.</p>
+
+        <div class="callout callout-yellow">
+          <div class="callout-tag">🔑 Core Principle</div>
+          <p>Replace vague qualifiers with <strong>enumerated, testable criteria</strong> that define exactly what to flag and what to ignore. The exam ALWAYS tests this: vague → explicit is the fix.</p>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-bad">
+            <div class="compare-label">✗ Vague</div>
+            <p>"Be conservative. Only report high-confidence findings."</p>
+          </div>
+          <div class="compare-good">
+            <div class="compare-label">✓ Explicit</div>
+            <p>"Flag a finding ONLY when: (1) the claimed behaviour directly contradicts the actual code, (2) a variable is used before assignment, OR (3) a security check is missing from a public endpoint."</p>
+          </div>
+        </div>
+
+        <div class="callout callout-yellow">
+          <div class="callout-tag">📒 Architect's Notebook</div>
+          <p>Think of explicit criteria as a checklist for Claude. If it can't check a concrete condition, it can't apply the instruction consistently. "Be careful" is not a checkable condition. "Block if the amount exceeds $500 and the customer has been active for less than 30 days" IS checkable.</p>
+        </div>
+      </div>
+
+      <!-- 2. Before/After Rewrites -->
+      <div class="card" id="c1-rewrites">
+        <span class="pill pill-tech">Concept 1 · Technical</span>
+        <h2 class="section-title">Before/After Prompt Rewrites</h2>
+        <p class="section-sub">Converting vague prompts into explicit, measurable instructions</p>
+
+        <h3 class="sub-heading">Code Review Prompt — Before vs After</h3>
+        <div class="code-label bad">✗ Before (47 false positives per PR)</div>
+        <pre class="code-block">Review this code for issues. Be thorough but conservative.
+Only flag real problems. Don't be too noisy.</pre>
+
+        <div class="code-label good">✓ After (3-5 precise findings per PR)</div>
+        <pre class="code-block">Review this code. Flag a finding ONLY when ONE of these is true:
+1. A function's documented behaviour contradicts its implementation
+2. A variable is read before it is ever assigned
+3. A public API endpoint lacks input validation
+4. A SQL query uses string concatenation instead of parameterisation
+5. An error is caught and silently discarded
+Do NOT flag: style preferences, naming conventions, or alternative
+approaches that are equally valid.</pre>
+
+        <div class="callout callout-green">
+          <div class="callout-tag">✓ What Changed</div>
+          <p>The "after" prompt defines exactly 5 flaggable conditions and explicitly excludes style noise. Claude can check each condition mechanically — no judgment about "conservative" needed.</p>
+        </div>
+
+        <h3 class="sub-heading">The Exclusion List Pattern</h3>
+        <p>Explicit criteria work in two directions: what TO flag, and what NOT to flag. The exclusion list is equally important — it prevents the model from generating findings in noisy categories:</p>
+        <pre class="code-block">Do NOT flag any of these:
+- Style preferences (tabs vs spaces, bracket placement)
+- Naming conventions that follow a different valid convention
+- Alternative implementations that achieve the same result
+- TODO comments (these are tracked separately)
+- Import ordering</pre>
+      </div>
+
+      <!-- 3. The False Positive Trap -->
+      <div class="card" id="c1-trap">
+        <span class="pill pill-focus">Concept 1 · Certification Focus</span>
+        <h2 class="section-title">The False Positive Trap</h2>
+        <p class="section-sub">Why 97% overall accuracy hides 40% error in specific categories</p>
+
+        <div class="scenario-box">
+          <div class="scenario-tag">Production Scenario</div>
+          <p><strong>Scenario:</strong> A code review agent has 97% overall accuracy. The team ships it. Three weeks later, developers stop reading its output. One genuine SQL injection vulnerability gets ignored because it's buried in noise.</p>
+          <p><strong>Root Cause:</strong> The 97% accuracy hides a 40% false positive rate in the "style suggestion" category. Most findings are correct, but the noisy category destroys developer trust.</p>
+          <p><strong>Fix:</strong> Replace vague criteria with explicit per-category thresholds. Remove the style category entirely, or define it with testable conditions.</p>
+        </div>
+
+        <div class="callout callout-blue">
+          <div class="callout-tag">📋 Exam Insight</div>
+          <p>The exam tests whether you recognise that <em>aggregate accuracy hides category-specific failures</em>. The answer is always "define explicit criteria" or "remove the noisy category" — never "tell the model to be more careful."</p>
+        </div>
+
+        <div class="callout callout-purple">
+          <div class="callout-tag">🔗 Connect the Dots</div>
+          <p><strong>Domain 1 Link:</strong> The false positive trap maps to attention dilution in D1. Too many findings dilute attention just like too many tools dilute selection accuracy — the architectural fix is the same: reduce and focus.</p>
+        </div>
+      </div>
+
+      <!-- 4. Code Review Scenario -->
+      <div class="card" id="c1-scenario">
+        <span class="pill pill-case">Concept 1 · Case Study</span>
+        <h2 class="section-title">Code Review Scenario</h2>
+        <p class="section-sub">Explicit criteria applied to common prompt engineering traps</p>
+
+        <details class="accordion">
+          <summary>Invoice extraction flags wrong dates — what's the prompt fix?</summary>
+          <div class="acc-body">
+            <p>Replace "extract the invoice date accurately" with explicit disambiguation rules: <em>"Extract the value labelled 'Invoice Date' or 'Issue Date' in YYYY-MM-DD format. Do NOT extract 'Due Date', 'Ship Date', or 'Print Date'. If multiple issue dates exist, return null and flag for review."</em></p>
+          </div>
+        </details>
+
+        <details class="accordion">
+          <summary>Agent misclassifies "urgent" requests — what's the prompt fix?</summary>
+          <div class="acc-body">
+            <p>Define "urgent" with testable conditions instead of relying on emotional wording: <em>"Classify as 'urgent' ONLY when: (1) production service is down (5xx errors), (2) active security breach or data leak, OR (3) payment processing is blocked for all users. Do NOT classify as urgent solely because the user writes 'ASAP' or uses exclamation marks."</em></p>
+          </div>
+        </details>
+
+        <details class="accordion">
+          <summary>Comment accuracy checker flags everything — what's the prompt fix?</summary>
+          <div class="acc-body">
+            <p>Add an explicit flaggable list and exclusion list: <em>"Flag a comment ONLY when it explicitly states a parameter type, return value, or side effect that contradicts the code. Do NOT flag missing comments, phrasing style, brevity, or high-level summaries that omit implementation details."</em></p>
+          </div>
+        </details>
+      </div>
+
+      <!-- 5. Watch & Read: Explicit Criteria -->
+      <div class="card" id="c1-resources">
+        <span class="pill pill-res">Concept 1 · Resources</span>
+        <h2 class="section-title">Watch &amp; Read: Explicit Criteria</h2>
+
+        <h3 class="sub-heading">🎬 Video Resources</h3>
+        <div class="resource-grid">
+          <a class="video-card" href="https://www.youtube.com/watch?v=HqwULqy1egw" target="_blank" rel="noopener">
+            <div class="video-thumb"><span class="play-btn">▶</span><span class="video-dur">~20 min</span></div>
+            <div class="video-info"><h4>Ep 14: Explicit Criteria &amp; False Positives</h4><p>Peace Of Code · Vague vs measurable, code review trap</p></div>
+          </a>
+          <a class="video-card" href="https://www.youtube.com/watch?v=FbIcU6YFrhw" target="_blank" rel="noopener">
+            <div class="video-thumb"><span class="play-btn">▶</span><span class="video-dur">~20 min</span></div>
+            <div class="video-info"><h4>Ep 15: Few-Shot Prompting Explained</h4><p>Peace Of Code · Boundary cases, construction patterns</p></div>
+          </a>
+          <a class="video-card" href="https://www.youtube.com/watch?v=-NymqBcFy6E" target="_blank" rel="noopener">
+            <div class="video-thumb"><span class="play-btn">▶</span><span class="video-dur">~25 min</span></div>
+            <div class="video-info"><h4>Exam Questions Solved — Bonus</h4><p>Peace Of Code · D4 prompt traps explained</p></div>
+          </a>
+          <a class="video-card" href="https://www.youtube.com/results?search_query=How+I+Passed+CCAR-F" target="_blank" rel="noopener">
+            <div class="video-thumb"><span class="play-btn">▶</span><span class="video-dur">~30 min</span></div>
+            <div class="video-info"><h4>How I Passed CCAR-F</h4><p>Community · Exam strategy, D4 insights</p></div>
+          </a>
+        </div>
+
+        <h3 class="sub-heading">📖 Reading Resources</h3>
+        <div class="resource-grid">
+          <a class="read-card" href="https://aicertguides.com/learn/4-prompt-engineering" target="_blank" rel="noopener">
+            <span class="read-icon">📄</span>
+            <div class="read-info"><h4>Domain 4 Overview</h4><p>Claude Certification Guide · All task statements</p></div>
+          </a>
+          <a class="read-card" href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview" target="_blank" rel="noopener">
+            <span class="read-icon">📄</span>
+            <div class="read-info"><h4>Prompt Engineering — Official Docs</h4><p>Anthropic · Techniques, examples, best practices</p></div>
+          </a>
+          <a class="read-card" href="https://claudecertifications.com" target="_blank" rel="noopener">
+            <span class="read-icon">📄</span>
+            <div class="read-info"><h4>D4 Domain Guide</h4><p>claudecertifications.com · Anti-patterns, practice questions</p></div>
+          </a>
+          <a class="read-card" href="https://github.com/hamzafarooq/claude-certified-architect" target="_blank" rel="noopener">
+            <span class="read-icon">📄</span>
+            <div class="read-info"><h4>CCAR-F Study Materials</h4><p>GitHub · Domain cheat sheets, sample questions</p></div>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 3: CONCEPT 2 ==================== -->
+  <section class="doc-page" id="page-3">
+    <div class="page-label"><span>Page 3 of 6</span><em>Concept 2 — Few-Shot &amp; Review (Task 4.2)</em></div>
+    <div class="container">
+
+      <!-- 1. Few-Shot Construction -->
+      <div class="card" id="c2-fewshot">
+        <span class="pill pill-def">Concept 2 · Definition</span>
+        <h2 class="section-title">Few-Shot Construction Patterns</h2>
+        <p class="section-sub">Task 4.2 — Using 2-4 targeted examples for consistency</p>
+        <div class="freq-badge">●●● High exam frequency</div>
+
+        <p>Few-shot prompting provides concrete input/output examples that show Claude <em>exactly</em> what correct behaviour looks like. The exam tests specific construction principles:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Principle</th><th>What It Means</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>2-4 examples</strong></td><td>Enough to establish the pattern, not so many that they consume excessive context</td></tr>
+              <tr><td><strong>Boundary cases first</strong></td><td>Examples should cover edge cases and ambiguous situations, not just happy-path inputs</td></tr>
+              <tr><td><strong>Include reasoning</strong></td><td>Show WHY the output is correct, not just WHAT it is — helps Claude generalise</td></tr>
+              <tr><td><strong>Negative examples</strong></td><td>Show what NOT to produce — defines the boundaries and prevents over-triggering</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-yellow">
+          <div class="callout-tag">🔑 Exam Principle</div>
+          <p>Boundary cases matter more than happy-path examples. If Claude handles the easy cases correctly without examples, adding more easy examples wastes context. Add examples for the <em>ambiguous</em> cases where Claude gets confused.</p>
+        </div>
+
+        <div class="callout callout-yellow">
+          <div class="callout-tag">📒 Architect's Notebook</div>
+          <p>Eight hundred words of detailed rules can be outperformed by 3 well-chosen examples. The model pattern-matches from examples more reliably than it follows abstract instructions — especially for formatting, tone, and classification edge cases.</p>
+        </div>
+      </div>
+
+      <!-- 2. Multi-Instance Review -->
+      <div class="card" id="c2-multi">
+        <span class="pill pill-tech">Concept 2 · Technical</span>
+        <h2 class="section-title">Multi-Instance Review</h2>
+        <p class="section-sub">Why self-review is less effective than independent review</p>
+
+        <p>When Claude reviews its own output, it has a <strong>self-review blind spot</strong> — it tends to confirm its own reasoning rather than challenge it. The exam tests the multi-instance review pattern:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Pattern</th><th>How It Works</th><th>When To Use</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Self-review</strong></td><td>Same instance reviews its own output</td><td>Never for high-stakes — blind spot problem</td></tr>
+              <tr><td><strong>Multi-instance</strong></td><td>A separate, independent Claude instance reviews</td><td>Code review, quality checks, compliance</td></tr>
+              <tr><td><strong>Per-file + cross-file</strong></td><td>Review each file individually, then check cross-cutting concerns</td><td>Large codebase changes</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-blue">
+          <div class="callout-tag">📋 Exam Tip</div>
+          <p>"A code generation session also reviews its own code. The team finds bugs the review missed. What's the fix?" → Use an independent instance for review, not the same session that generated the code.</p>
+        </div>
+      </div>
+
+      <!-- 3. Boundary Cases Matter Most -->
+      <div class="card" id="c2-boundary">
+        <span class="pill pill-focus">Concept 2 · Certification Focus</span>
+        <h2 class="section-title">Boundary Cases Matter Most</h2>
+
+        <div class="scenario-box">
+          <div class="scenario-tag">Production Scenario</div>
+          <p><strong>Scenario:</strong> A customer support classifier misclassifies "I want to cancel, but first tell me about the premium plan" as a cancellation request. The system prompt has 4 examples — all are straightforward cancellations or straightforward inquiries.</p>
+          <p><strong>Fix:</strong> Add a boundary-case example showing a message that <em>mentions</em> cancellation but is actually an upgrade inquiry. This teaches Claude the distinction between mentioning a topic and requesting an action.</p>
+        </div>
+
+        <div class="callout callout-red">
+          <div class="callout-tag">⚠️ Anti-Pattern</div>
+          <p>Adding more happy-path examples when boundary cases are the problem. If the model handles "I want to cancel" correctly, adding five more cancellation examples doesn't help — it needs the <em>ambiguous</em> case.</p>
+        </div>
+      </div>
+
+      <!-- 4. Self-Review Blind Spot -->
+      <div class="card" id="c2-blindspot">
+        <span class="pill pill-case">Concept 2 · Case Study</span>
+        <h2 class="section-title">The Self-Review Blind Spot</h2>
+
+        <details class="accordion">
+          <summary>Code generation + same-session review misses auth bypass</summary>
+          <div class="acc-body">
+            <p>The generating session already convinced itself the middleware check was sufficient. Asking it to review its own diff reinforces that assumption. <strong>Fix:</strong> Spawn a fresh, independent Claude instance with only the diff and explicit security criteria.</p>
+          </div>
+        </details>
+
+        <details class="accordion">
+          <summary>Per-file review misses cross-file dependency bug</summary>
+          <div class="acc-body">
+            <p>Reviewing each file in isolation catches local syntax and logic errors, but misses mismatched function signatures or broken contracts between caller and callee. <strong>Fix:</strong> Use a two-pass pattern: per-file review first, followed by a cross-file integration pass.</p>
+          </div>
+        </details>
+
+        <details class="accordion">
+          <summary>Attention dilution in review — too many files at once</summary>
+          <div class="acc-body">
+            <p>Sending 14 files in a single review prompt causes thorough feedback on the first few files and missed bugs in later files. <strong>Fix:</strong> Batch into focused per-file passes so every file receives full attention, then run an integration pass.</p>
+          </div>
+        </details>
+      </div>
+
+      <!-- 5. Watch & Read: Few-Shot & Review -->
+      <div class="card" id="c2-resources">
+        <span class="pill pill-res">Concept 2 · Resources</span>
+        <h2 class="section-title">Watch &amp; Read: Few-Shot &amp; Review</h2>
+
+        <h3 class="sub-heading">🎬 Video Resources</h3>
+        <div class="resource-grid">
+          <a class="video-card" href="https://www.youtube.com/watch?v=FbIcU6YFrhw" target="_blank" rel="noopener">
+            <div class="video-thumb"><span class="play-btn">▶</span><span class="video-dur">~20 min</span></div>
+            <div class="video-info"><h4>Ep 15: Few-Shot Prompting Explained</h4><p>Peace Of Code · Construction patterns, boundary cases</p></div>
+          </a>
+          <a class="video-card" href="https://www.youtube.com/watch?v=vizgFWixquE" target="_blank" rel="noopener">
+            <div class="video-thumb"><span class="play-btn">▶</span><span class="video-dur">~39 min</span></div>
+            <div class="video-info"><h4>Claude Architect Guide in 39 Min</h4><p>Community · All domains, D4 prompt section</p></div>
+          </a>
+        </div>
+
+        <h3 class="sub-heading">📖 Reading Resources</h3>
+        <div class="resource-grid">
+          <a class="read-card" href="https://aicertguides.com/learn/4-prompt-engineering" target="_blank" rel="noopener">
+            <span class="read-icon">📄</span>
+            <div class="read-info"><h4>Task 4.2 — Structured Output</h4><p>Claude Certification Guide · tool_use, nullable fields, validation</p></div>
+          </a>
+          <a class="read-card" href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview" target="_blank" rel="noopener">
+            <span class="read-icon">📄</span>
+            <div class="read-info"><h4>Tool Use Overview</h4><p>Anthropic · Structured output via tool_use</p></div>
+          </a>
+        </div>
+
+        <div class="checkpoint">
+          <strong>✅ Concept 2 Checkpoint</strong>
+          Can you construct 2-4 few-shot examples with boundary cases? Do you know why self-review fails?
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 4: CONCEPT 3 ==================== -->
+  <section class="doc-page" id="page-4">
+    <div class="page-label"><span>Page 4 of 6</span><em>Concept 3 — Structured Output (Task 4.3)</em></div>
+    <div class="container">
+
+      <!-- 1. tool_use for JSON -->
+      <div class="card" id="c3-tooluse">
+        <span class="pill pill-def">Concept 3 · Definition</span>
+        <h2 class="section-title">tool_use for Structured JSON</h2>
+        <p class="section-sub">Task 4.3 — Why tool_use beats prompt-based JSON</p>
+        <div class="freq-badge">●●● High exam frequency</div>
+
+        <p>The exam's most critical D4 distinction: <code>tool_use</code> with a JSON schema <strong>eliminates syntax errors</strong> (invalid JSON, wrong types, missing fields) but does <strong>NOT eliminate semantic errors</strong> (extracting the wrong date, misinterpreting context, fabricating values for required fields).</p>
+
+        <div class="callout callout-yellow">
+          <div class="callout-tag">🔑 Syntax vs Semantic</div>
+          <p>Schema validation catches <em>format</em> issues. It does NOT catch <em>meaning</em> issues. If Claude extracts the wrong date from the right field, the JSON is valid but the data is wrong. The exam tests this distinction explicitly.</p>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-bad">
+            <div class="compare-label">✗ Myth</div>
+            <p>"Using tool_use with a schema guarantees correct output."</p>
+          </div>
+          <div class="compare-good">
+            <div class="compare-label">✓ Reality</div>
+            <p>"tool_use guarantees <em>structurally valid</em> output. You still need validation logic for <em>semantic</em> correctness."</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Syntax vs Semantic Errors -->
+      <div class="card" id="c3-syntax">
+        <span class="pill pill-tech">Concept 3 · Technical</span>
+        <h2 class="section-title">Syntax vs Semantic Errors in Detail</h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Error Type</th><th>Example</th><th>Schema Catches?</th><th>Fix</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Syntax</strong></td>
+                <td>Returns <code>"amount": "two hundred"</code> instead of <code>200</code></td>
+                <td>✓ Yes — type mismatch</td>
+                <td>JSON Schema <code>"type": "number"</code></td>
+              </tr>
+              <tr>
+                <td><strong>Semantic</strong></td>
+                <td>Returns <code>"date": "2024-03-15"</code> but doc says March 20</td>
+                <td>✗ No — valid date format</td>
+                <td>Validation + retry loop</td>
+              </tr>
+              <tr>
+                <td><strong>Fabrication</strong></td>
+                <td>Returns <code>"date": "2024-01-01"</code> when no date exists in doc</td>
+                <td>✗ No — valid format</td>
+                <td>Make field nullable</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-heading">Nullable Fields Prevent Fabrication</h3>
+        <pre class="code-block">// ✗ Required field -> Claude fabricates when missing
+"invoice_date": { "type": "string", "required": true }
+
+// ✓ Nullable -> Claude returns null when missing
+"invoice_date": { "type": ["string", "null"] }</pre>
+
+        <h3 class="sub-heading">The "other" + detail Pattern for Open-Ended Categories</h3>
+        <pre class="code-block">"category": {
+  "enum": ["electronics", "clothing", "food", "other"]
+},
+"category_detail": {
+  "type": ["string", "null"],
+  "description": "Free-text detail when category is 'other'"
+}</pre>
+
+        <div class="callout callout-blue">
+          <div class="callout-tag">📋 Exam Tip</div>
+          <p>Without the "other" option, Claude forces every item into the closest enum value — even when none fits. The "other" + detail pattern is the exam's standard solution for categories you can't fully enumerate.</p>
+        </div>
+      </div>
+
+      <!-- 3. Validation-Retry Loops -->
+      <div class="card" id="c3-retry">
+        <span class="pill pill-focus">Concept 3 · Certification Focus</span>
+        <h2 class="section-title">Validation-Retry Loops</h2>
+        <p>When structured output has a <em>detectable semantic</em> error (line items don't sum to stated total), the validation-retry pattern sends back the original, the failed extraction, and the specific error for correction:</p>
+
+        <pre class="code-block">const result = await extractInvoice(document);
+const validation = validateTotals(result);
+if (!validation.valid) {
+  // Send: original + failed attempt + specific error
+  const corrected = await extractInvoice(document, {
+    previousAttempt: result,
+    error: "Line items sum to $450 but stated total is $500"
+  });
+}</pre>
+
+        <div class="callout callout-yellow">
+          <div class="callout-tag">🔑 When Retry Works vs Doesn't</div>
+          <p>Validation-retry works for <em>detectable</em> errors (totals don't match, format is wrong). It does NOT work for <em>undetectable</em> semantic errors (wrong date from a valid-looking field). If you can't programmatically detect the error, you can't trigger the retry.</p>
+        </div>
+
+        <div class="callout callout-purple">
+          <div class="callout-tag">🔗 Connect the Dots</div>
+          <p><strong>Domain 2 Link:</strong> The nullable-vs-required schema design from D2 Concept 4 is identical here. If you mastered it in D2, you've already covered the D4 extraction scenario.</p>
+        </div>
+      </div>
+
+      <!-- 4. The Extraction Pipeline -->
+      <div class="card" id="c3-pipeline">
+        <span class="pill pill-case">Concept 3 · Case Study</span>
+        <h2 class="section-title">The Extraction Pipeline</h2>
+
+        <div class="scenario-box">
+          <div class="scenario-tag">Production Scenario</div>
+          <p><strong>Scenario:</strong> Process 100 invoices. 80 have all fields. 20 are missing dates. Schema marks <code>invoice_date</code> as required. Claude fabricates realistic dates for all 20 — format is valid, values are wrong.</p>
+          <p><strong>Fix 1:</strong> Make <code>invoice_date</code> nullable. Claude returns <code>null</code> for missing dates.</p>
+          <p><strong>Fix 2:</strong> Add field-level confidence scores. Route anything below threshold to human review.</p>
+          <p><strong>Fix 3:</strong> Use Batch API for the 100-document run — 50% cost savings with 24-hour window.</p>
+          <p><strong>Fix 4:</strong> Track failures by <code>custom_id</code> in the batch so only failed documents are resubmitted.</p>
+        </div>
+      </div>
+
+      <!-- 5. Watch & Read: Structured Output -->
+      <div class="card" id="c3-resources">
+        <span class="pill pill-res">Concept 3 · Resources</span>
+        <h2 class="section-title">Watch &amp; Read: Structured Output</h2>
+
+        <h3 class="sub-heading">🎬 Video Resources</h3>
+        <div class="resource-grid">
+          <a class="video-card" href="https://www.youtube.com/watch?v=-NymqBcFy6E" target="_blank" rel="noopener">
+            <div class="video-thumb"><span class="play-btn">▶</span><span class="video-dur">~25 min</span></div>
+            <div class="video-info"><h4>Exam Questions Solved — Bonus</h4><p>Peace Of Code · Schema traps, structured output</p></div>
+          </a>
+          <a class="video-card" href="https://www.coursera.org/learn/building-with-the-claude-api" target="_blank" rel="noopener">
+            <div class="video-thumb"><span class="play-btn">▶</span><span class="video-dur">Course</span></div>
+            <div class="video-info"><h4>Building with the Claude API</h4><p>Anthropic · Official course — tools, schemas</p></div>
+          </a>
+        </div>
+
+        <h3 class="sub-heading">📖 Reading Resources</h3>
+        <div class="resource-grid">
+          <a class="read-card" href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview" target="_blank" rel="noopener">
+            <span class="read-icon">📄</span>
+            <div class="read-info"><h4>Define Tools — Official Docs</h4><p>Anthropic · input_schema, enums, nullable, parameters</p></div>
+          </a>
+          <a class="read-card" href="https://platform.claude.com/docs/en/build-with-claude/message-batches" target="_blank" rel="noopener">
+            <span class="read-icon">📄</span>
+            <div class="read-info"><h4>Batch Processing</h4><p>Anthropic · 50% savings, 24hr window, custom_id tracking</p></div>
+          </a>
+        </div>
+
+        <div class="checkpoint">
+          <strong>✅ Concept 3 Checkpoint</strong>
+          Syntax vs semantic errors — can you distinguish them? Do you know when validation-retry works and when it doesn't?
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 5: CONCEPT 4 ==================== -->
+  <section class="doc-page" id="page-5">
+    <div class="page-label"><span>Page 5 of 6</span><em>Concept 4 — Eval Suites &amp; Batch (Task 4.4)</em></div>
+    <div class="container">
+
+      <!-- 1. Evaluation Frameworks -->
+      <div class="card" id="c4-evals">
+        <span class="pill pill-def">Concept 4 · Definition</span>
+        <h2 class="section-title">Evaluation Frameworks</h2>
+        <p class="section-sub">Task 4.4 — Building evals that catch regression, not just improvement</p>
+        <div class="freq-badge">●● Medium exam frequency</div>
+
+        <p>An eval suite tests whether a prompt change <em>improves</em> target performance without <em>breaking</em> previously working cases. The exam tests a specific eval construction pattern:</p>
+        <ol style="padding-left:22px; margin-bottom:14px;">
+          <li><strong>Establish baseline</strong> — Run current prompt against positive AND negative examples, record outputs</li>
+          <li><strong>Define expected behaviour</strong> — For each test case, specify the expected output after the change</li>
+          <li><strong>Build scorer</strong> — Exact match, regex, or model-based scoring</li>
+          <li><strong>Run and compare</strong> — New prompt must improve target cases WITHOUT regressing baseline cases</li>
+        </ol>
+
+        <div class="callout callout-yellow">
+          <div class="callout-tag">🔑 Regression Testing</div>
+          <p>A prompt change that fixes 5 edge cases but breaks 3 previously working cases is <em>not</em> an improvement. The eval must catch both directions.</p>
+        </div>
+
+        <div class="callout callout-yellow">
+          <div class="callout-tag">📒 Architect's Notebook</div>
+          <p>Negative examples are extremely important in evals — they define the boundaries of the feature and ensure it doesn't over-trigger. If you only test positive cases, a prompt change that says "flag everything" would score 100% on your eval while being useless in production.</p>
+        </div>
+      </div>
+
+      <!-- 2. Regression Testing Prompts -->
+      <div class="card" id="c4-regression">
+        <span class="pill pill-tech">Concept 4 · Technical</span>
+        <h2 class="section-title">Regression Testing Prompts</h2>
+
+        <h3 class="sub-heading">The Prompt Iteration Cycle</h3>
+        <pre class="code-block">1. Write prompt v1 -> Run eval suite -> Record baseline
+2. Identify failure cases -> Modify prompt -> Create v2
+3. Run eval suite on v2 -> Compare:
+   ✓ Target cases improved?
+   ✓ Baseline cases still passing?
+   If BOTH yes -> ship v2
+   If target improved but baseline regressed -> iterate</pre>
+
+        <div class="callout callout-red">
+          <div class="callout-tag">⚠️ Anti-Pattern</div>
+          <p>Only testing the cases you're trying to fix. If you changed the prompt to fix invoice date extraction, also re-test that vendor name and total amount extraction still work. This is the exam's most common eval mistake.</p>
+        </div>
+
+        <h3 class="sub-heading">Scorer Types</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Scorer</th><th>How It Works</th><th>When To Use</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Exact match</strong></td><td>Output must match expected value exactly</td><td>Structured data, IDs, amounts</td></tr>
+              <tr><td><strong>Regex</strong></td><td>Output must match a pattern</td><td>Format validation, date patterns</td></tr>
+              <tr><td><strong>Model-based</strong></td><td>Another Claude instance scores the output</td><td>Open-ended text quality, reasoning</td></tr>
+              <tr><td><strong>Programmatic</strong></td><td>Custom code checks business rules</td><td>Totals match, IDs exist, ranges valid</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3. Batch vs Synchronous -->
+      <div class="card" id="c4-batch">
+        <span class="pill pill-focus">Concept 4 · Certification Focus</span>
+        <h2 class="section-title">Batch vs Synchronous Decision</h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Use Case</th><th>Batch API?</th><th>Why</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>100-document extraction (results tomorrow)</td><td>✓ Yes</td><td>50% savings, 24hr window is fine</td></tr>
+              <tr><td>Real-time chatbot response</td><td>✗ No</td><td>User is waiting — needs immediate response</td></tr>
+              <tr><td>Nightly eval suite run</td><td>✓ Yes</td><td>Non-urgent, cost matters at scale</td></tr>
+              <tr><td>PR code review (blocking merge)</td><td>✗ No</td><td>Developer is waiting for approval</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-yellow">
+          <div class="callout-tag">🔑 Batch API Limitation</div>
+          <p>No multi-turn tool calling. Each batch item is a single request/response — you cannot do agentic loops within a batch item. If the task requires tool calls, use synchronous API. Track failures by <code>custom_id</code> so only failed items are resubmitted.</p>
+        </div>
+
+        <div class="callout callout-purple">
+          <div class="callout-tag">🔗 Connect the Dots</div>
+          <p><strong>Domain 3 Link:</strong> Batch API cost savings is also tested in D3 (CI/CD nightly scans) and D5 (overnight processing). The same 50% savings / 24hr window trade-off applies across all three domains.</p>
+        </div>
+      </div>
+
+      <!-- 4. The 97% Accuracy Trap -->
+      <div class="card" id="c4-97trap">
+        <span class="pill pill-case">Concept 4 · Case Study</span>
+        <h2 class="section-title">The 97% Accuracy Trap</h2>
+
+        <div class="scenario-box">
+          <div class="scenario-tag">Production Scenario</div>
+          <p><strong>Scenario:</strong> An extraction pipeline reports 97% accuracy across 1,000 documents. The team ships it. A month later, an audit reveals that 40% of "category" classifications are wrong — all mapped to the closest enum value instead of "other." The overall accuracy was dragged up by near-perfect performance on date and amount fields.</p>
+          <p><strong>Fix 1:</strong> Per-field evaluation, not aggregate. Measure accuracy for each field separately.</p>
+          <p><strong>Fix 2:</strong> Add the "other" + detail_string pattern for categories that can't be fully enumerated.</p>
+          <p><strong>Fix 3:</strong> Add field-level confidence scores and route low-confidence fields to human review.</p>
+        </div>
+      </div>
+
+      <!-- 5. Watch & Read: Eval & Batch -->
+      <div class="card" id="c4-resources">
+        <span class="pill pill-res">Concept 4 · Resources</span>
+        <h2 class="section-title">Watch &amp; Read: Eval &amp; Batch</h2>
+
+        <h3 class="sub-heading">🎬 Video Resources</h3>
+        <div class="resource-grid">
+          <a class="video-card" href="https://www.youtube.com/watch?v=HqwULqy1egw" target="_blank" rel="noopener">
+            <div class="video-thumb"><span class="play-btn">▶</span><span class="video-dur">~20 min</span></div>
+            <div class="video-info"><h4>Ep 14: Explicit Criteria &amp; False Positives</h4><p>Peace Of Code · Eval design, regression prevention</p></div>
+          </a>
+          <a class="video-card" href="https://www.youtube.com/playlist?list=PLviC8AFqAj5A9MHkRln2fU5Ac2IEdJxNf" target="_blank" rel="noopener">
+            <div class="video-thumb"><span class="play-btn">▶</span><span class="video-dur">16 eps</span></div>
+            <div class="video-info"><h4>CCAR-F Full Course Playlist</h4><p>Peace Of Code · All domains, all episodes</p></div>
+          </a>
+        </div>
+
+        <h3 class="sub-heading">📖 Reading Resources</h3>
+        <div class="resource-grid">
+          <a class="read-card" href="https://platform.claude.com/docs/en/build-with-claude/message-batches" target="_blank" rel="noopener">
+            <span class="read-icon">📄</span>
+            <div class="read-info"><h4>Batch Processing</h4><p>Anthropic · 50% savings, custom_id, limitations</p></div>
+          </a>
+          <a class="read-card" href="https://aicertguides.com/mock-exam" target="_blank" rel="noopener">
+            <span class="read-icon">📄</span>
+            <div class="read-info"><h4>Full Mock Exam</h4><p>Claude Certification Guide · Timed practice, D4 questions</p></div>
+          </a>
+          <a class="read-card" href="https://github.com/hamzafarooq/claude-certified-architect" target="_blank" rel="noopener">
+            <span class="read-icon">📄</span>
+            <div class="read-info"><h4>Unofficial Study Guide</h4><p>GitHub · Anti-patterns, eval examples</p></div>
+          </a>
+          <a class="read-card" href="https://github.com/ankitharejagatech/claude-certified-architect-prep" target="_blank" rel="noopener">
+            <span class="read-icon">📄</span>
+            <div class="read-info"><h4>Interactive Practice Exam</h4><p>GitHub · HTML exam, cheat sheets</p></div>
+          </a>
+        </div>
+
+        <div class="checkpoint">
+          <strong>✅ Concept 4 Checkpoint</strong>
+          Can you build a regression-aware eval? When does Batch API make sense and when doesn't it?
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 6: ASSESSMENT ==================== -->
+  <section class="doc-page" id="page-6">
+    <div class="page-label"><span>Page 6 of 6</span><em>Assessment — Reading Comprehension Check &amp; Answer Key</em></div>
+    <div class="container">
+      <div class="card" style="background:transparent; border:0; box-shadow:none; padding:0;">
+        <span class="pill pill-assess">Assessment</span>
+        <h2 class="section-title">Reading Comprehension Check</h2>
+        <p class="section-sub">6 scenario-based questions · 70% pass threshold (4/6)</p>
+      </div>
+
+      <form id="quizForm">
+        <!-- Q1 -->
+        <div class="q-card" data-q="1" data-answer="B">
+          <div class="q-num">Question 1 of 6</div>
+          <div class="q-stem">A code review agent flags 47 issues per PR. Developers stop reading. A SQL injection ships unnoticed. The system prompt says "be thorough but conservative."</div>
+          <div class="q-prompt">What is the most effective fix?</div>
+          <label class="q-option"><input type="radio" name="q1" value="A"> A. Tell the model to "only flag high-confidence issues"</label>
+          <label class="q-option"><input type="radio" name="q1" value="B"> B. Replace vague criteria with enumerated, testable conditions</label>
+          <label class="q-option"><input type="radio" name="q1" value="C"> C. Reduce the model's temperature</label>
+          <label class="q-option"><input type="radio" name="q1" value="D"> D. Add a routing classifier to filter findings</label>
+        </div>
+
+        <!-- Q2 -->
+        <div class="q-card" data-q="2" data-answer="B">
+          <div class="q-num">Question 2 of 6</div>
+          <div class="q-stem">A classifier has 4 happy-path few-shot examples. It misclassifies "I want to cancel, but first tell me about the premium plan" as cancellation.</div>
+          <div class="q-prompt">What should be added?</div>
+          <label class="q-option"><input type="radio" name="q2" value="A"> A. More cancellation examples</label>
+          <label class="q-option"><input type="radio" name="q2" value="B"> B. A boundary-case example showing mention vs request</label>
+          <label class="q-option"><input type="radio" name="q2" value="C"> C. A longer system prompt with rules</label>
+          <label class="q-option"><input type="radio" name="q2" value="D"> D. Remove few-shot examples entirely</label>
+        </div>
+
+        <!-- Q3 -->
+        <div class="q-card" data-q="3" data-answer="B">
+          <div class="q-num">Question 3 of 6</div>
+          <div class="q-stem">An extraction tool with <code>tool_use</code> marks <code>invoice_date</code> as required. For documents without dates, Claude generates realistic but incorrect dates.</div>
+          <div class="q-prompt">What schema change prevents fabrication?</div>
+          <label class="q-option"><input type="radio" name="q3" value="A"> A. Add a prompt instruction "don't invent dates"</label>
+          <label class="q-option"><input type="radio" name="q3" value="B"> B. Make invoice_date nullable and remove from required</label>
+          <label class="q-option"><input type="radio" name="q3" value="C"> C. Add a date format regex</label>
+          <label class="q-option"><input type="radio" name="q3" value="D"> D. Use a verification tool to check dates</label>
+        </div>
+
+        <!-- Q4 -->
+        <div class="q-card" data-q="4" data-answer="B">
+          <div class="q-num">Question 4 of 6</div>
+          <div class="q-stem">A code generation session reviews its own output. Auth bypass bugs are missed. A developer suggests keeping the same session for efficiency.</div>
+          <div class="q-prompt">What is the correct review approach?</div>
+          <label class="q-option"><input type="radio" name="q4" value="A"> A. Add "review carefully" to the prompt</label>
+          <label class="q-option"><input type="radio" name="q4" value="B"> B. Use an independent Claude instance for review</label>
+          <label class="q-option"><input type="radio" name="q4" value="C"> C. Run the review twice in the same session</label>
+          <label class="q-option"><input type="radio" name="q4" value="D"> D. Switch to a more capable model</label>
+        </div>
+
+        <!-- Q5 -->
+        <div class="q-card" data-q="5" data-answer="B">
+          <div class="q-num">Question 5 of 6</div>
+          <div class="q-stem">500 invoices need extraction. Results needed by end of next business day. Current cost is $0.12/doc.</div>
+          <div class="q-prompt">What processing approach?</div>
+          <label class="q-option"><input type="radio" name="q5" value="A"> A. Synchronous with parallel requests</label>
+          <label class="q-option"><input type="radio" name="q5" value="B"> B. Batch API for 50% savings in 24hr window</label>
+          <label class="q-option"><input type="radio" name="q5" value="C"> C. Agentic loop per document</label>
+          <label class="q-option"><input type="radio" name="q5" value="D"> D. Streaming API for progress</label>
+        </div>
+
+        <!-- Q6 -->
+        <div class="q-card" data-q="6" data-answer="A">
+          <div class="q-num">Question 6 of 6</div>
+          <div class="q-stem">A prompt change fixes 5 edge cases. The team tests only those 5. They ship. Next day, 3 previously working cases break.</div>
+          <div class="q-prompt">What should they have done?</div>
+          <label class="q-option"><input type="radio" name="q6" value="A"> A. Run against ALL test cases, not just the fixed ones</label>
+          <label class="q-option"><input type="radio" name="q6" value="B"> B. Use a more capable model</label>
+          <label class="q-option"><input type="radio" name="q6" value="C"> C. Add more few-shot examples</label>
+          <label class="q-option"><input type="radio" name="q6" value="D"> D. Deploy with A/B testing</label>
+        </div>
+
+        <div class="quiz-actions">
+          <button type="submit" class="btn btn-primary">Submit Assessment</button>
+          <button type="button" class="btn btn-secondary" id="resetBtn">Reset Assessment</button>
+        </div>
+      </form>
+
+      <!-- Results & Answer Key -->
+      <div id="resultsSection">
+        <div class="card" id="resultsPanel">
+          <h3 class="sub-heading" style="margin-top:0;">📊 Results &amp; Answer Key</h3>
+          <div id="resultBanner" class="result-banner"></div>
+          <div id="answerKeyList"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="end-note">End of Domain 4 — Prompt Engineering &amp; Structured Output | CCAR-F Certification</div>
+</div>
+
+<script>
+(function () {
+  // 1. Mobile sidebar toggle
+  const menuBtn = document.getElementById('menuBtn');
+  const overlay = document.getElementById('overlay');
+  const navLinks = Array.from(document.querySelectorAll('.nav-item'));
+  const sidebar = document.getElementById('sidebar');
+
+  function closeNav() { document.body.classList.remove('nav-open'); }
+  menuBtn.addEventListener('click', () => document.body.classList.toggle('nav-open'));
+  overlay.addEventListener('click', closeNav);
+
+  // 2. Smooth scroll & active link tracking
+  function setActive(link) {
+    navLinks.forEach(l => l.classList.toggle('active', l === link));
+    const top = link.offsetTop;
+    const bottom = top + link.offsetHeight;
+    if (top < sidebar.scrollTop + 60) sidebar.scrollTop = Math.max(0, top - 100);
+    else if (bottom > sidebar.scrollTop + sidebar.clientHeight - 20) {
+      sidebar.scrollTop = bottom - sidebar.clientHeight + 80;
+    }
+  }
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      const id = link.getAttribute('href').slice(1);
+      const target = document.getElementById(id);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setActive(link);
+        closeNav();
+      }
+    });
+  });
+
+  // 3. Scroll-spy
+  const targets = navLinks.map(link => ({
+    link,
+    el: document.getElementById(link.getAttribute('href').slice(1))
+  })).filter(t => t.el);
+
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      let best = null;
+      let bestTop = -Infinity;
+      for (const t of targets) {
+        const top = t.el.getBoundingClientRect().top;
+        if (top <= 140 && top > bestTop) {
+          bestTop = top;
+          best = t.link;
+        }
+      }
+      if (best) setActive(best);
+    });
+  }, { passive: true });
+
+  // 4. Interactive Quiz & Answer Key
+  const explanations = {
+    1: {
+      ans: 'B',
+      text: 'Vague qualifiers like "be thorough but conservative" cannot be calibrated by Claude. Enumerated, testable criteria (plus an explicit exclusion list) eliminate false-positive noise and keep critical security issues visible.'
+    },
+    2: {
+      ans: 'B',
+      text: 'Boundary cases matter more than happy-path examples. Adding an example that mentions cancellation while actually being an upgrade inquiry teaches Claude to distinguish topic mentions from requested actions.'
+    },
+    3: {
+      ans: 'B',
+      text: 'When a schema marks a field as required, Claude is forced to supply a valid-looking value even when the document lacks it. Making invoice_date nullable (["string", "null"]) lets Claude return null instead of fabricating data.'
+    },
+    4: {
+      ans: 'B',
+      text: 'A session reviewing its own output suffers from the self-review blind spot—it tends to confirm its own reasoning. Always use a separate, independent Claude instance for code review and compliance checks.'
+    },
+    5: {
+      ans: 'B',
+      text: 'Because results are needed by the end of the next business day (within the 24-hour window) and there is no real-time user waiting, the Batch API is ideal and delivers 50% cost savings.'
+    },
+    6: {
+      ans: 'A',
+      text: 'Testing only the newly fixed edge cases misses regressions. Always run the prompt change against the entire eval suite (both target cases and previously passing baseline cases).'
+    }
+  };
+
+  const form = document.getElementById('quizForm');
+  const resultsPanel = document.getElementById('resultsPanel');
+  const resultBanner = document.getElementById('resultBanner');
+  const answerKeyList = document.getElementById('answerKeyList');
+  const resetBtn = document.getElementById('resetBtn');
+
+  form.querySelectorAll('input[type="radio"]').forEach(radio => {
+    radio.addEventListener('change', () => {
+      const card = radio.closest('.q-card');
+      card.querySelectorAll('.q-option').forEach(opt => opt.classList.remove('selected'));
+      radio.closest('.q-option').classList.add('selected');
+    });
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    let correct = 0;
+    const keyHtml = [];
+
+    for (let i = 1; i <= 6; i++) {
+      const card = form.querySelector(`.q-card[data-q="${i}"]`);
+      const selected = form.querySelector(`input[name="q${i}"]:checked`);
+      const userVal = selected ? selected.value : null;
+      const rightVal = explanations[i].ans;
+      const isCorrect = userVal === rightVal;
+      if (isCorrect) correct++;
+
+      card.querySelectorAll('.q-option').forEach(opt => {
+        const val = opt.querySelector('input').value;
+        opt.classList.remove('correct', 'wrong');
+        if (val === rightVal) opt.classList.add('correct');
+        else if (val === userVal && !isCorrect) opt.classList.add('wrong');
+      });
+
+      keyHtml.push(`
+        <div class="ans-key-item ${isCorrect ? 'is-correct' : 'is-wrong'}">
+          <strong>Question ${i}: ${isCorrect ? '✓ Correct' : '✗ Incorrect'}</strong>
+          — Your answer: <strong>${userVal || 'None'}</strong> · Correct answer: <strong>${rightVal}</strong>
+          <p style="margin-top:6px; color:#475569;">${explanations[i].text}</p>
+        </div>
+      `);
+    }
+
+    const passed = correct >= 4;
+    const pct = Math.round((correct / 6) * 100);
+    resultBanner.className = 'result-banner ' + (passed ? 'pass' : 'fail');
+    resultBanner.innerHTML = `
+      <div class="result-score">${correct} / 6 (${pct}%)</div>
+      <div style="font-weight:700; margin-top:4px;">${passed ? '✅ PASSED — 70% threshold met!' : '❌ NOT YET PASSED — 4/6 (70%) required. Review the answer key below.'}</div>
+    `;
+    answerKeyList.innerHTML = keyHtml.join('');
+    resultsPanel.style.display = 'block';
+    document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  resetBtn.addEventListener('click', () => {
+    form.reset();
+    form.querySelectorAll('.q-option').forEach(opt => {
+      opt.classList.remove('selected', 'correct', 'wrong');
+    });
+    resultsPanel.style.display = 'none';
+    answerKeyList.innerHTML = '';
+    document.getElementById('page-6').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+})();
+</script>
+</body>
+</html>

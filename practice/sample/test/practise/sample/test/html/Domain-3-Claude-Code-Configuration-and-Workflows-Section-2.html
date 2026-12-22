@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Domain 3 - Claude Code Configuration &amp; Workflows | CCA-F Certification</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;background:#eef2f5;color:#24343a}
+
+/* ---------- Sidebar ---------- */
+.sidebar{position:fixed;top:0;left:0;z-index:30;width:315px;height:100vh;background:#003b4b;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#237083 #003b4b;color:#d0e0e6;transition:transform .25s ease}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-track{background:#003b4b}
+.sidebar::-webkit-scrollbar-thumb{background:#267286;border-radius:5px}
+.side-header{padding:19px 18px 14px;background:#003b4b}
+.brand{color:#a6bec6;font-size:12px;font-weight:bold;letter-spacing:.4px;margin-bottom:9px}
+.domain-title{color:#f1f7fa;font-size:16px;line-height:21px;font-weight:bold;margin-bottom:9px}
+.badges{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.badge{padding:5px 13px;border-radius:20px;font-size:12px;font-weight:bold;white-space:nowrap}
+.badge-reading{background:#464bc1;color:#fff}
+.badge-progress{background:#00a5b2;color:#e9ffff}
+.overview{margin-top:22px;padding:12px 18px;background:#034657;color:#91abb5;font-size:12px;font-weight:bold;letter-spacing:.8px}
+.nav-top,.nav-item{text-decoration:none;display:flex;align-items:center}
+.nav-top{gap:13px;padding:11px 18px;border-left:3px solid transparent;color:#c3d7df;font-size:13px;font-weight:bold}
+.nav-top.active{background:#07596a;border-left-color:#00a9b8;color:#f1f7fa}
+.section{padding-top:17px}
+.section:last-child{padding-bottom:25px}
+.section-title{padding:0 18px;margin-bottom:13px;color:#91aeb8;font-size:12px;font-weight:bold;letter-spacing:.7px}
+.nav-item{gap:12px;min-height:35px;padding:8px 36px 8px 33px;border-left:3px solid transparent;color:#c3d7df;font-size:13px;line-height:18px;cursor:pointer;transition:background .2s}
+.nav-item:hover,.nav-top:hover{background:#075263;color:#fff}
+.nav-item.active{background:#07596a;border-left-color:#00a9b8;color:#f1f7fa;font-weight:bold}
+.nav-icon{width:14px;min-width:14px;text-align:center;font-size:12px}
+
+/* ---------- Content ---------- */
+.content{margin-left:315px;min-height:100vh}
+.menu-btn{display:none;position:fixed;top:10px;left:10px;z-index:40;border:0;border-radius:8px;background:#003b4b;color:#fff;font-size:20px;line-height:1;width:42px;height:42px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.overlay{display:none;position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45)}
+.course-header{background:#003b4b;color:#fff;padding:34px max(4vw,24px) 30px}
+.course-header .eyebrow{color:#a6bec6;font-size:12px;font-weight:bold;letter-spacing:.8px;margin-bottom:10px}
+.course-header h1{font-size:clamp(24px,3.4vw,36px);line-height:1.2;margin-bottom:14px}
+.course-header .badge{font-size:12px}
+.page-label{max-width:1050px;margin:0 auto;padding:22px 18px 0;display:flex;align-items:center;gap:12px;color:#5d7780;font-size:12px;font-weight:bold;letter-spacing:.06em;text-transform:uppercase}
+.page-label span{background:#dbe7ec;color:#0b4a5d;padding:4px 12px;border-radius:999px;white-space:nowrap}
+.page-label em{font-style:normal;font-weight:600;text-transform:none;letter-spacing:0;font-size:13px}
+.page-label:after{content:"";flex:1;height:1px;background:#cfdde3}
+.doc-page{border-bottom:1px solid transparent}
+.page-host{display:block}
+.end-note{text-align:center;padding:26px 16px 40px;color:#64767b;font-size:13px}
+
+@media (max-width:900px){
+  .sidebar{transform:translateX(-100%);width:min(315px,86vw)}
+  body.nav-open .sidebar{transform:none}
+  body.nav-open .overlay{display:block}
+  .content{margin-left:0}
+  .menu-btn{display:block}
+  .course-header{padding-left:64px}
+}
+@media print{
+  .sidebar,.menu-btn,.overlay{display:none!important}
+  .content{margin:0}
+  body{background:#fff}
+  .doc-page{break-after:page;page-break-after:always}
+  .page-label{display:none}
+}
+</style>
+</head>
+<body>
+
+<button class="menu-btn" id="menuBtn" aria-label="Open navigation">&#9776;</button>
+<div class="overlay" id="overlay"></div>
+
+<aside class="sidebar" id="sidebar" aria-label="Course navigation">
+  <div class="side-header">
+    <div class="brand">CCA-F CERTIFICATION</div>
+    <div class="domain-title">Domain 3: Claude Code Configuration &amp; Workflows</div>
+    <div class="badges">
+      <span class="badge badge-reading">&#128214; Deep Reading</span>
+      <span class="badge badge-progress">20% &middot; ~12 Questions</span>
+    </div>
+  </div>
+  <div class="overview">OVERVIEW</div>
+  <a class="nav-top" href="#" data-host="p1" data-find="Claude Code Configuration"><span>&#128203;</span><span>Learning Outcomes</span></a>
+
+  <div class="section"><div class="section-title">1 - CLAUDE.MD HIERARCHY</div>
+    <a class="nav-item" href="#" data-host="p2" data-find="CLAUDE.md Hierarchy &amp; Configuration"><span class="nav-icon">&#128216;</span><span>Definition</span></a>
+    <a class="nav-item" href="#" data-host="p2" data-find="CLAUDE.md — Project Structure"><span class="nav-icon">&#9881;&#65039;</span><span>Technical</span></a>
+    <a class="nav-item" href="#" data-host="p2" data-find="CLAUDE.md — Exam Patterns"><span class="nav-icon">&#127919;</span><span>Certification</span></a>
+    <a class="nav-item" href="#" data-host="p2" data-find="Config Hierarchy Viewer"><span class="nav-icon">&#128300;</span><span>Hierarchy Viewer</span></a>
+    <a class="nav-item" href="#" data-host="p2" data-find="Config File Placement"><span class="nav-icon">&#129513;</span><span>Apply: Config Builder</span></a>
+  </div>
+
+  <div class="section"><div class="section-title">2 - HOOKS &amp; SKILLS</div>
+    <a class="nav-item" href="#" data-host="p3" data-find="Hooks &amp; Skills Configuration"><span class="nav-icon">&#128216;</span><span>Definition</span></a>
+    <a class="nav-item" href="#" data-host="p3" data-find="Hook Configuration in settings.json"><span class="nav-icon">&#9881;&#65039;</span><span>Technical</span></a>
+    <a class="nav-item" href="#" data-host="p3" data-find="Hooks — Exam Patterns"><span class="nav-icon">&#127919;</span><span>Certification</span></a>
+    <a class="nav-item" href="#" data-host="p3" data-find="Hook Lifecycle Step-Through"><span class="nav-icon">&#128300;</span><span>Hook Lifecycle</span></a>
+    <a class="nav-item" href="#" data-host="p3" data-find="Hook vs CLAUDE.md Sorter"><span class="nav-icon">&#129513;</span><span>Apply: Hook Sorter</span></a>
+  </div>
+
+  <div class="section"><div class="section-title">3 - PLAN VS DIRECT MODE</div>
+    <a class="nav-item" href="#" data-host="p4" data-find="Plan Mode vs Direct Execution"><span class="nav-icon">&#128216;</span><span>Definition</span></a>
+    <a class="nav-item" href="#" data-host="p4" data-find="Plan Mode — Dependency Mapping"><span class="nav-icon">&#9881;&#65039;</span><span>Technical</span></a>
+    <a class="nav-item" href="#" data-host="p4" data-find="Plan vs Direct — Exam Patterns"><span class="nav-icon">&#127919;</span><span>Certification</span></a>
+    <a class="nav-item" href="#" data-host="p4" data-find="Quick-Fire: Which Mode?"><span class="nav-icon">&#128300;</span><span>Quick-Fire Modes</span></a>
+    <a class="nav-item" href="#" data-host="p4" data-find="Mode Decision Investigator"><span class="nav-icon">&#129513;</span><span>Apply: Mode Matcher</span></a>
+  </div>
+
+  <div class="section"><div class="section-title">4 - CI/CD &amp; BATCH API</div>
+    <a class="nav-item" href="#" data-host="p5" data-find="CI/CD Integration &amp; Batch API"><span class="nav-icon">&#128216;</span><span>Definition</span></a>
+    <a class="nav-item" href="#" data-host="p5" data-find="CI/CD Pipeline Configuration"><span class="nav-icon">&#9881;&#65039;</span><span>Technical</span></a>
+    <a class="nav-item" href="#" data-host="p5" data-find="CI/CD — Exam Patterns"><span class="nav-icon">&#127919;</span><span>Certification</span></a>
+    <a class="nav-item" href="#" data-host="p5" data-find="Pipeline Debugger"><span class="nav-icon">&#128300;</span><span>Pipeline Debugger</span></a>
+    <a class="nav-item" href="#" data-host="p5" data-find="CI/CD Decision Matrix"><span class="nav-icon">&#129513;</span><span>Apply: CI/CD Matrix</span></a>
+  </div>
+
+  <div class="section"><div class="section-title">ASSESSMENT</div>
+    <a class="nav-item" href="#" data-host="p6" data-find="Scenario-Based Assessment"><span class="nav-icon">&#9989;</span><span>6-Question Assessment</span></a>
+  </div>
+</aside>
+
+<div class="content">
+  <header class="course-header">
+    <div class="eyebrow">CCA-F CERTIFICATION</div>
+    <h1>Domain 3: Claude Code Configuration &amp; Workflows</h1>
+    <div class="badges">
+      <span class="badge badge-reading">&#128214; Deep Reading</span>
+      <span class="badge badge-progress">20% &middot; ~12 Questions</span>
+    </div>
+  </header>
+
+  <section class="doc-page" id="page-1"><div class="page-label"><span>Page 1 of 6</span><em>Overview &amp; Module Structure</em></div><div class="page-host" id="p1"></div></section>
+  <section class="doc-page" id="page-2"><div class="page-label"><span>Page 2 of 6</span><em>CLAUDE.md Hierarchy &amp; Configuration</em></div><div class="page-host" id="p2"></div></section>
+  <section class="doc-page" id="page-3"><div class="page-label"><span>Page 3 of 6</span><em>Hooks &amp; Skills Configuration</em></div><div class="page-host" id="p3"></div></section>
+  <section class="doc-page" id="page-4"><div class="page-label"><span>Page 4 of 6</span><em>Plan Mode vs Direct Execution</em></div><div class="page-host" id="p4"></div></section>
+  <section class="doc-page" id="page-5"><div class="page-label"><span>Page 5 of 6</span><em>CI/CD Integration &amp; Batch API</em></div><div class="page-host" id="p5"></div></section>
+  <section class="doc-page" id="page-6"><div class="page-label"><span>Page 6 of 6</span><em>Scenario-Based Assessment</em></div><div class="page-host" id="p6"></div></section>
+
+  <div class="end-note">End of Domain 3 &mdash; Claude Code Configuration &amp; Workflows</div>
+</div>
+
+<!-- ==================== PAGE 1: OVERVIEW ==================== -->
+<template id="tpl-p1">
+<style>
+  :host{display:block;--bg-card:#ffffff;--hero-bg-top:#eef6fa;--badge-teal:#007f8c;--text-primary:#0f172a;--text-body:#334155;--text-accent:#008090;--table-header:#004659;--border-light:#e2e8f0}
+  *{box-sizing:border-box;margin:0;padding:0}
+  .pg{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text-body);line-height:1.6;padding:2rem 1.25rem}
+  .container{max-width:960px;margin:0 auto}
+  .card{background:var(--bg-card);border:1px solid var(--border-light);border-radius:12px;padding:2rem 2.25rem;margin-bottom:1.5rem;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+  .hero-card{background:linear-gradient(180deg,var(--hero-bg-top) 0%,#ffffff 100%);text-align:center}
+  .badge{display:inline-flex;align-items:center;padding:.38rem 1rem;border-radius:999px;font-size:.82rem;font-weight:700;color:#fff;background:var(--badge-teal);margin-bottom:1rem}
+  h1{font-size:2rem;font-weight:700;color:var(--text-primary);margin-bottom:.45rem;letter-spacing:-.01em}
+  .subtitle{color:var(--text-accent);font-size:.98rem;font-weight:600;margin-bottom:1.75rem}
+  .task-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;text-align:left}
+  .task-item{background:#f8fafc;border:1px solid var(--border-light);border-radius:8px;padding:1.1rem 1.25rem;font-size:.92rem;color:var(--text-body)}
+  .task-item strong{color:#006c7a}
+  h2{font-size:1.25rem;font-weight:700;color:var(--table-header);margin-bottom:.6rem}
+  p{font-size:.96rem}
+  @media(max-width:680px){.task-grid{grid-template-columns:1fr}.card{padding:1.4rem}h1{font-size:1.55rem}}
+</style>
+<div class="pg"><div class="container">
+  <section class="card hero-card">
+    <span class="badge">Domain 3 &middot; 20% of Exam &middot; ~12 of 60 Questions</span>
+    <h1>Claude Code Configuration &amp; Workflows</h1>
+    <p class="subtitle">Configure Claude Code for development workflows &mdash; CLAUDE.md hierarchy, hooks, skills, Plan mode, and CI/CD integration</p>
+    <div class="task-grid">
+      <div class="task-item"><strong>CLAUDE.md Hierarchy</strong> &mdash; Understand the 3-level config hierarchy (user &rarr; project &rarr; directory), path-specific YAML globs, and @import for modular organisation</div>
+      <div class="task-item"><strong>Hooks &amp; Skills</strong> &mdash; Configure PreToolUse/PostToolUse hooks in settings.json, create SKILL.md files with frontmatter, and define custom subagents in .claude/agents/</div>
+      <div class="task-item"><strong>Plan vs Direct</strong> &mdash; Select the correct Claude Code mode: Plan for complex multi-file changes, Direct for scoped fixes, and the interview pattern for iterative refinement</div>
+      <div class="task-item"><strong>CI/CD &amp; Batch</strong> &mdash; Integrate Claude Code into pipelines with the -p flag, --output-format json, session isolation, and Batch API for cost-efficient bulk processing</div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Module Structure</h2>
+    <p>Definition &rarr; Technical &rarr; Certification Focus &rarr; Simulation &rarr; Apply, followed by a 6-question assessment (70% to pass).</p>
+  </section>
+</div></div>
+</template>
+
+<!-- ==================== PAGE 2: CLAUDE.MD HIERARCHY ==================== -->
+<template id="tpl-p2">
+<style>
+  :host{display:block;--teal:#004659;--accent:#008090;--line:#e2e8f0;--ink:#0f172a;--body:#334155}
+  *{box-sizing:border-box;margin:0;padding:0}
+  .pg{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--body);line-height:1.6;padding:1.75rem 1.25rem}
+  .container{max-width:960px;margin:0 auto}
+  .pill{display:inline-block;padding:.24rem .75rem;border-radius:999px;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.75rem}
+  .pill-def{background:#e3f1f8;color:#0b6182}
+  .pill-cert{background:#fef3c7;color:#92400e}
+  .pill-sim{background:#f3e8ff;color:#6b21a8}
+  .pill-apply{background:#dcfce7;color:#166534}
+  h1{font-size:1.75rem;font-weight:700;color:var(--teal);margin-bottom:.25rem}
+  .subtitle{color:var(--accent);font-size:.94rem;font-weight:600;margin-bottom:1.25rem}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1.75rem 2rem;margin-bottom:1.5rem;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+  h2{font-size:1.18rem;font-weight:700;color:var(--teal);margin-bottom:.65rem}
+  p{font-size:.94rem;margin-bottom:.8rem}p:last-child{margin-bottom:0}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#e6f2f5;color:#0f5b6b;padding:.12rem .38rem;border-radius:4px;font-size:.86em}
+  pre{background:#0b1929;color:#e6edf3;border-radius:9px;padding:1.15rem 1.35rem;overflow-x:auto;font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:.85rem 0}
+  pre code{background:none;color:inherit;padding:0;font-size:inherit}
+  .def-box{background:#eef7fb;border-left:4px solid #1e7898;border-radius:0 8px 8px 0;padding:1.15rem 1.35rem;margin-bottom:1.5rem}
+  .def-box .def-title{font-size:1rem;font-weight:700;color:#0b5d7a;margin-bottom:.35rem}
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:.85rem 0 1.2rem}
+  table{width:100%;border-collapse:collapse;font-size:.9rem}
+  thead{background:var(--teal);color:#fff}
+  th{text-align:left;padding:.75rem .95rem;font-size:.76rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+  td{padding:.8rem .95rem;border-bottom:1px solid var(--line);vertical-align:top}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:#f8fafc}
+  .note-yellow{background:#fffbeb;border-left:4px solid #f59e0b;border-radius:6px;padding:.95rem 1.2rem;font-size:.9rem;margin-top:1rem}
+  .note-yellow strong{color:#92400e}
+  .note-red{background:#fef2f2;border-left:4px solid #ef4444;border-radius:6px;padding:.95rem 1.2rem;font-size:.9rem;margin-top:.8rem}
+  .note-red strong{color:#b91c1c}
+  .pattern-box{background:#eef7fb;border-left:4px solid #1d6fa5;border-radius:6px;padding:.95rem 1.2rem;margin-bottom:.9rem;font-size:.92rem}
+  .pattern-box:last-child{margin-bottom:0}
+  .pattern-box strong{color:#0f4c81}
+  .sim-item{border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.25rem;margin-bottom:.95rem}
+  .sim-item:last-child{margin-bottom:0}
+  .sim-q{font-weight:700;color:var(--ink);font-size:.92rem;margin-bottom:.75rem}
+  .btn-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem}
+  .choice-btn{padding:.6rem .75rem;border:1px solid #cbd5e1;border-radius:7px;background:#fff;color:var(--ink);font:600 .86rem/1.3 inherit;cursor:pointer;transition:all .15s}
+  .choice-btn:hover{background:#f1f5f9}
+  .choice-btn.correct{background:#dcfce7;border-color:#16a34a;color:#14532d}
+  .choice-btn.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+  .sim-fb{font-size:.84rem;font-weight:600;margin-top:.55rem;min-height:1.1em}
+  @media(max-width:680px){.btn-row{grid-template-columns:1fr}.card{padding:1.25rem}h1{font-size:1.45rem}}
+</style>
+<div class="pg"><div class="container">
+
+  <span class="pill pill-def">Definition</span>
+  <h1>CLAUDE.md Hierarchy &amp; Configuration</h1>
+  <p class="subtitle">Three levels of configuration that scope Claude Code's behaviour</p>
+
+  <div class="def-box">
+    <div class="def-title">CLAUDE.md</div>
+    <p>A markdown file that provides persistent instructions to Claude Code within a specific scope. It functions like a per-project or per-directory system prompt &mdash; Claude reads it before every interaction within that scope. Instructions can include coding conventions, architectural patterns, testing requirements, and tool restrictions.</p>
+  </div>
+
+  <section class="card">
+    <h2>The 3-Level Hierarchy</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Level</th><th>Location</th><th>Scope</th><th>Version Controlled?</th></tr></thead>
+        <tbody>
+          <tr><td><strong>User</strong></td><td><code>~/.claude/CLAUDE.md</code></td><td>All projects for this user &mdash; personal preferences</td><td>No &mdash; personal</td></tr>
+          <tr><td><strong>Project</strong></td><td><code>.claude/CLAUDE.md</code> (repo root)</td><td>All team members who clone the repo</td><td><strong>Yes</strong> &mdash; shared</td></tr>
+          <tr><td><strong>Directory</strong></td><td><code>path/CLAUDE.md</code> in any subdirectory</td><td>Only files within that directory tree</td><td>Yes &mdash; committed</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-yellow"><strong>Resolution Order:</strong> User &rarr; Project &rarr; Directory. More specific rules override more general ones. A directory-level rule for <code>src/api/</code> overrides a project-level rule when Claude works in that directory.</div>
+  </section>
+
+  <section class="card">
+    <h2>Modular Organisation with @import</h2>
+    <p>Large projects split configuration across multiple files using <code>@import</code>:</p>
+    <pre><code># .claude/CLAUDE.md (project root)
+@./standards/naming-conventions.md
+@./standards/error-handling.md
+@./rules/testing.md
+@./rules/api-conventions.md</code></pre>
+    <p>Each imported file focuses on one concern. This keeps the root CLAUDE.md clean and makes individual rules easier to maintain.</p>
+  </section>
+
+  <section class="card">
+    <h2>Path-Specific Rules with YAML Globs</h2>
+    <p>Rules can be scoped to specific file patterns using YAML frontmatter:</p>
+    <pre><code>---
+paths: "**/*.test.tsx"
+---
+All test files must use React Testing Library.
+Never use enzyme. Always test user-visible behaviour, not implementation details.</code></pre>
+    <p>This rule only activates when Claude works on <code>.test.tsx</code> files. It does not affect production code.</p>
+  </section>
+
+  <h1>CLAUDE.md &mdash; Project Structure</h1>
+  <section class="card" style="margin-top:1rem">
+    <h2>Complete Project Structure</h2>
+    <pre><code>.claude/
+├── CLAUDE.md               # Project-wide standards
+├── settings.json           # Hooks, MCP servers, permissions
+├── rules/
+│   ├── testing.md          # Path-scoped: **/*.test.tsx
+│   ├── api-conventions.md
+│   └── terraform.md        # Path-scoped: **/*.tf
+├── skills/
+│   └── review/
+│       └── SKILL.md        # On-demand code review workflow
+├── agents/
+│   └── security-auditor.md # Custom subagent definition
+└── commands/
+    └── deploy.md           # Custom slash command: /deploy</code></pre>
+  </section>
+
+  <section class="card">
+    <h2>The Classic Trap: New Developer Problem</h2>
+    <p>A new developer joins the team. Their Claude Code ignores the project's coding conventions. Why?</p>
+    <div class="note-red"><strong>Root Cause:</strong> The conventions are in <code>~/.claude/CLAUDE.md</code> (user level) on the senior developer's machine &mdash; not in the project-level <code>.claude/CLAUDE.md</code>. The new developer's user-level file has different rules (or none). Fix: move shared conventions to project level so everyone who clones gets them.</div>
+  </section>
+
+  <span class="pill pill-cert">Certification Focus</span>
+  <h1>CLAUDE.md &mdash; Exam Patterns</h1>
+  <section class="card" style="margin-top:1rem">
+    <div class="pattern-box"><strong>#1 &mdash; User vs Project Level:</strong> When the question says "team-wide conventions are not being followed by new developers," the fix is always: move rules from user-level to project-level CLAUDE.md. Never "add to onboarding docs" or "email the team."</div>
+    <div class="pattern-box"><strong>#2 &mdash; Path-Specific Scoping:</strong> When the question says "test files should follow different conventions than production code," the fix is: create a path-specific rule with <code>paths: "**/*.test.tsx"</code> YAML frontmatter. Not "add a conditional in the main CLAUDE.md."</div>
+    <div class="pattern-box"><strong>#3 &mdash; .claudeignore:</strong> Like .gitignore &mdash; files/directories Claude Code should never read or modify. Use for build artifacts, secrets, generated files.</div>
+  </section>
+
+  <span class="pill pill-sim">Live Simulation</span>
+  <h1>Config Hierarchy Viewer</h1>
+  <p class="subtitle">3 configuration items &mdash; for each, decide which level they belong to: User, Project, or Directory.</p>
+  <section class="card interactive-group">
+    <div class="sim-item" data-answer="1">
+      <div class="sim-q">1/3: "All test files must use React Testing Library, never Enzyme"</div>
+      <div class="btn-row">
+        <button class="choice-btn" type="button">~/.claude/ (User)</button>
+        <button class="choice-btn" type="button">.claude/ (Project)</button>
+        <button class="choice-btn" type="button">path/CLAUDE.md (Directory)</button>
+      </div>
+      <div class="sim-fb"></div>
+    </div>
+    <div class="sim-item" data-answer="0">
+      <div class="sim-q">2/3: "I prefer tabs over spaces and dark theme in all my projects"</div>
+      <div class="btn-row">
+        <button class="choice-btn" type="button">~/.claude/ (User)</button>
+        <button class="choice-btn" type="button">.claude/ (Project)</button>
+        <button class="choice-btn" type="button">path/CLAUDE.md (Directory)</button>
+      </div>
+      <div class="sim-fb"></div>
+    </div>
+    <div class="sim-item" data-answer="2">
+      <div class="sim-q">3/3: "The API module at src/api/ must use camelCase for all endpoint handlers"</div>
+      <div class="btn-row">
+        <button class="choice-btn" type="button">~/.claude/ (User)</button>
+        <button class="choice-btn" type="button">.claude/ (Project)</button>
+        <button class="choice-btn" type="button">path/CLAUDE.md (Directory)</button>
+      </div>
+      <div class="sim-fb"></div>
+    </div>
+  </section>
+
+  <span class="pill pill-apply">Apply</span>
+  <h1>Config File Placement</h1>
+  <p class="subtitle">Goal: Place each configuration concern in the correct file by selecting the right location.</p>
+  <section class="card interactive-group">
+    <div class="sim-item" data-answer="1">
+      <div class="sim-q">PreToolUse hook that blocks DELETE on production database</div>
+      <div class="btn-row">
+        <button class="choice-btn" type="button">CLAUDE.md</button>
+        <button class="choice-btn" type="button">settings.json</button>
+        <button class="choice-btn" type="button">SKILL.md</button>
+      </div>
+      <div class="sim-fb"></div>
+    </div>
+    <div class="sim-item" data-answer="0">
+      <div class="sim-q">"Always use TypeScript strict mode and handle null checks"</div>
+      <div class="btn-row">
+        <button class="choice-btn" type="button">CLAUDE.md</button>
+        <button class="choice-btn" type="button">settings.json</button>
+        <button class="choice-btn" type="button">SKILL.md</button>
+      </div>
+      <div class="sim-fb"></div>
+    </div>
+    <div class="sim-item" data-answer="2">
+      <div class="sim-q">A reusable code review workflow triggered by /review command</div>
+      <div class="btn-row">
+        <button class="choice-btn" type="button">CLAUDE.md</button>
+        <button class="choice-btn" type="button">settings.json</button>
+        <button class="choice-btn" type="button">SKILL.md</button>
+      </div>
+      <div class="sim-fb"></div>
+    </div>
+  </section>
+
+</div></div>
+</template>
+
+<!-- ==================== PAGE 3: HOOKS & SKILLS ==================== -->
+<template id="tpl-p3">
+<style>
+  :host{display:block;--teal:#004659;--accent:#008090;--line:#e2e8f0;--ink:#0f172a;--body:#334155}
+  *{box-sizing:border-box;margin:0;padding:0}
+  .pg{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--body);line-height:1.6;padding:1.75rem 1.25rem}
+  .container{max-width:960px;margin:0 auto}
+  .pill{display:inline-block;padding:.24rem .75rem;border-radius:999px;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.75rem}
+  .pill-def{background:#e3f1f8;color:#0b6182}
+  .pill-tech{background:#e0e7ff;color:#3730a3}
+  .pill-cert{background:#fef3c7;color:#92400e}
+  .pill-sim{background:#f3e8ff;color:#6b21a8}
+  .pill-apply{background:#dcfce7;color:#166534}
+  h1{font-size:1.75rem;font-weight:700;color:var(--teal);margin-bottom:.25rem}
+  .subtitle{color:var(--accent);font-size:.94rem;font-weight:600;margin-bottom:1.25rem}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1.75rem 2rem;margin-bottom:1.5rem;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+  h2{font-size:1.18rem;font-weight:700;color:var(--teal);margin-bottom:.65rem}
+  p{font-size:.94rem;margin-bottom:.8rem}p:last-child{margin-bottom:0}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#e6f2f5;color:#0f5b6b;padding:.12rem .38rem;border-radius:4px;font-size:.86em}
+  pre{background:#0b1929;color:#e6edf3;border-radius:9px;padding:1.15rem 1.35rem;overflow-x:auto;font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:.85rem 0}
+  pre code{background:none;color:inherit;padding:0;font-size:inherit}
+  .def-box{background:#eef7fb;border-left:4px solid #1e7898;border-radius:0 8px 8px 0;padding:1.15rem 1.35rem;margin-bottom:1.2rem}
+  .def-box .def-title{font-size:1rem;font-weight:700;color:#0b5d7a;margin-bottom:.35rem}
+  .note-yellow{background:#fffbeb;border-left:4px solid #f59e0b;border-radius:6px;padding:.95rem 1.2rem;font-size:.9rem;margin-top:1rem}
+  .note-yellow strong{color:#92400e}
+  .pattern-box{background:#eef7fb;border-left:4px solid #1d6fa5;border-radius:6px;padding:.95rem 1.2rem;margin-bottom:.9rem;font-size:.92rem}
+  .pattern-box strong{color:#0f4c81}
+  .trap-box{background:#fef2f2;border-left:4px solid #ef4444;border-radius:6px;padding:.95rem 1.2rem;font-size:.92rem}
+  .trap-box strong{color:#b91c1c}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+  .panel-bad{background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:1.15rem}
+  .panel-bad h3{color:#b91c1c;font-size:.96rem;margin-bottom:.6rem}
+  .panel-bad pre{background:#180707;color:#fee2e2;margin:0}
+  .panel-good{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:1.15rem}
+  .panel-good h3{color:#15803d;font-size:.96rem;margin-bottom:.6rem}
+  .panel-good pre{background:#041a0d;color:#dcfce7;margin:0}
+  .sim-item{border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.25rem;margin-bottom:.95rem}
+  .sim-item:last-child{margin-bottom:0}
+  .sim-q{font-weight:700;color:var(--ink);font-size:.92rem;margin-bottom:.75rem}
+  .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
+  .choice-btn{padding:.6rem .75rem;border:1px solid #cbd5e1;border-radius:7px;background:#fff;color:var(--ink);font:600 .86rem/1.3 inherit;cursor:pointer;transition:all .15s}
+  .choice-btn:hover{background:#f1f5f9}
+  .choice-btn.correct{background:#dcfce7;border-color:#16a34a;color:#14532d}
+  .choice-btn.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+  .sim-fb{font-size:.84rem;font-weight:600;margin-top:.55rem;min-height:1.1em}
+  @media(max-width:680px){.split,.btn-row{grid-template-columns:1fr}.card{padding:1.25rem}h1{font-size:1.45rem}}
+</style>
+<div class="pg"><div class="container">
+
+  <span class="pill pill-def">Definition</span>
+  <h1>Hooks &amp; Skills Configuration</h1>
+  <p class="subtitle">Configure deterministic enforcement and reusable workflows in Claude Code</p>
+
+  <div class="def-box">
+    <div class="def-title">Claude Code Hooks</div>
+    <p>Hooks in Claude Code are configured in <code>.claude/settings.json</code> &mdash; not in CLAUDE.md. They are shell commands that execute at specific lifecycle events (PreToolUse, PostToolUse). The hook's exit code determines the action: <strong>exit 0 = allow, exit 2 = block</strong>. Hooks provide deterministic enforcement &mdash; they cannot be bypassed by prompt instructions.</p>
+  </div>
+
+  <div class="def-box">
+    <div class="def-title">Skills (SKILL.md)</div>
+    <p>A reusable workflow defined in a SKILL.md file with YAML frontmatter. Skills are triggered on demand (not automatically) and can include multi-step procedures. They live in <code>.claude/skills/</code> and are invoked by the user or by custom commands.</p>
+  </div>
+
+  <section class="card">
+    <h2>Custom Subagents</h2>
+    <p>Custom subagents are defined in <code>.claude/agents/</code> as markdown files with AgentDefinition frontmatter. They specify: name, description, allowed tools, context scope, and instructions. Built-in agents include <strong>Explore</strong> (read-only codebase investigation) and <strong>Plan</strong> (dependency-aware change planning).</p>
+  </section>
+
+  <span class="pill pill-tech">Technical Deep-Dive</span>
+  <h1>Hook Configuration in settings.json</h1>
+  <section class="card" style="margin-top:1rem">
+    <h2>Hook Definition Structure</h2>
+    <pre><code>// .claude/settings.json
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python .claude/hooks/block_production_writes.py"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [{"type": "command", "command": "python .claude/hooks/log_tool_usage.py"}]
+      }
+    ]
+  }
+}</code></pre>
+    <div class="note-yellow"><strong>Exit Codes:</strong> Exit 0 = allow the tool call. Exit 2 = block the tool call (Claude receives the hook's stderr as an error message). Any other exit code = hook error (tool call proceeds with a warning).</div>
+  </section>
+
+  <span class="pill pill-cert">Certification Focus</span>
+  <h1>Hooks &mdash; Exam Patterns</h1>
+  <section class="card" style="margin-top:1rem">
+    <div class="pattern-box"><strong>Hooks vs CLAUDE.md:</strong> Hooks go in settings.json (deterministic). Coding conventions go in CLAUDE.md (instructions). If the question involves "must always" or "must never" &rarr; hooks. If "should prefer" or "follow these conventions" &rarr; CLAUDE.md.</div>
+    <div class="pattern-box"><strong>Exit Code 2 = Block:</strong> The exam tests whether you know exit 2 means block. Not exit 1 (which is a generic error), not exit -1. Specifically exit code 2.</div>
+    <div class="trap-box"><strong>Trap: Hooks in CLAUDE.md:</strong> The exam may suggest putting enforcement rules in CLAUDE.md instead of settings.json hooks. CLAUDE.md instructions are probabilistic. Hooks are deterministic. For compliance requirements, only hooks work.</div>
+  </section>
+
+  <span class="pill pill-sim">Live Simulation</span>
+  <h1>Hook Lifecycle Step-Through</h1>
+  <p class="subtitle">Watch how a PreToolUse hook intercepts and blocks a dangerous Bash command.</p>
+  <section class="card">
+    <div class="split">
+      <div class="panel-bad">
+        <h3>Incoming Tool Call</h3>
+        <pre><code>Tool: Bash
+Command: rm -rf /var/data/production/*
+
+PreToolUse hook fires ...
+→ block_production_writes.py
+→ Checks if path contains "production"
+→ Path matches: /var/data/production/
+
+Exit code: 2 (BLOCK)
+Stderr: "Blocked: destructive operation
+on production path. Use staging first."</code></pre>
+      </div>
+      <div class="panel-good">
+        <h3>Result</h3>
+        <pre><code>Tool call BLOCKED by PreToolUse hook
+
+Claude receives error message:
+"Blocked: destructive operation on
+production path. Use staging first."
+
+Claude's response to user:
+"I can't run that command on the
+production directory. Let me use
+the staging environment instead."
+
+✓ The rm -rf never executed
+✓ Deterministic — no prompt bypass
+✓ Exit code 2 = block</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <span class="pill pill-apply">Apply</span>
+  <h1>Hook vs CLAUDE.md Sorter</h1>
+  <p class="subtitle">Goal: For each requirement, decide if it belongs in settings.json (hook) or CLAUDE.md (instruction).</p>
+  <section class="card interactive-group">
+    <div class="sim-item" data-answer="0">
+      <div class="sim-q">1/4: "Block all Bash commands that modify files in the /secrets/ directory"</div>
+      <div class="btn-row">
+        <button class="choice-btn" type="button">settings.json (Hook)</button>
+        <button class="choice-btn" type="button">CLAUDE.md (Instruction)</button>
+      </div>
+      <div class="sim-fb"></div>
+    </div>
+    <div class="sim-item" data-answer="1">
+      <div class="sim-q">2/4: "Use async/await pattern instead of callbacks for all new code"</div>
+      <div class="btn-row">
+        <button class="choice-btn" type="button">settings.json (Hook)</button>
+        <button class="choice-btn" type="button">CLAUDE.md (Instruction)</button>
+      </div>
+      <div class="sim-fb"></div>
+    </div>
+    <div class="sim-item" data-answer="0">
+      <div class="sim-q">3/4: "Log every tool call with timestamp and parameters for audit compliance"</div>
+      <div class="btn-row">
+        <button class="choice-btn" type="button">settings.json (Hook)</button>
+        <button class="choice-btn" type="button">CLAUDE.md (Instruction)</button>
+      </div>
+      <div class="sim-fb"></div>
+    </div>
+    <div class="sim-item" data-answer="1">
+      <div class="sim-q">4/4: "Prefer functional components over class components in React"</div>
+      <div class="btn-row">
+        <button class="choice-btn" type="button">settings.json (Hook)</button>
+        <button class="choice-btn" type="button">CLAUDE.md (Instruction)</button>
+      </div>
+      <div class="sim-fb"></div>
+    </div>
+  </section>
+
+</div></div>
+</template>
+
+<!-- ==================== PAGE 4: PLAN VS DIRECT MODE ==================== -->
+<template id="tpl-p4">
+<style>
+  :host{display:block;--teal:#004659;--accent:#008090;--line:#e2e8f0;--ink:#0f172a;--body:#334155}
+  *{box-sizing:border-box;margin:0;padding:0}
+  .pg{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--body);line-height:1.6;padding:1.75rem 1.25rem}
+  .container{max-width:960px;margin:0 auto}
+  .pill{display:inline-block;padding:.24rem .75rem;border-radius:999px;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.75rem}
+  .pill-def{background:#e3f1f8;color:#0b6182}
+  .pill-tech{background:#e0e7ff;color:#3730a3}
+  .pill-cert{background:#fef3c7;color:#92400e}
+  .pill-sim{background:#f3e8ff;color:#6b21a8}
+  .pill-apply{background:#dcfce7;color:#166534}
+  h1{font-size:1.75rem;font-weight:700;color:var(--teal);margin-bottom:.25rem}
+  .subtitle{color:var(--accent);font-size:.94rem;font-weight:600;margin-bottom:1.25rem}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1.75rem 2rem;margin-bottom:1.5rem;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+  h2{font-size:1.18rem;font-weight:700;color:var(--teal);margin-bottom:.65rem}
+  p{font-size:.94rem;margin-bottom:.8rem}p:last-child{margin-bottom:0}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#e6f2f5;color:#0f5b6b;padding:.12rem .38rem;border-radius:4px;font-size:.86em}
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:.85rem 0 1.2rem}
+  table{width:100%;border-collapse:collapse;font-size:.9rem}
+  thead{background:var(--teal);color:#fff}
+  th{text-align:left;padding:.75rem .95rem;font-size:.76rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+  td{padding:.8rem .95rem;border-bottom:1px solid var(--line);vertical-align:top}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:#f8fafc}
+  .note-yellow{background:#fffbeb;border-left:4px solid #f59e0b;border-radius:6px;padding:.95rem 1.2rem;font-size:.9rem;margin-top:1rem}
+  .note-yellow strong{color:#92400e}
+  .pattern-box{background:#eef7fb;border-left:4px solid #1d6fa5;border-radius:6px;padding:.95rem 1.2rem;margin-bottom:.9rem;font-size:.92rem}
+  .pattern-box:last-child{margin-bottom:0}
+  .pattern-box strong{color:#0f4c81}
+  .sim-item{border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.25rem;margin-bottom:.95rem}
+  .sim-item:last-child{margin-bottom:0}
+  .sim-q{font-weight:700;color:var(--ink);font-size:.92rem;margin-bottom:.75rem}
+  .btn-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem}
+  .choice-btn{padding:.6rem .75rem;border:1px solid #cbd5e1;border-radius:7px;background:#fff;color:var(--ink);font:600 .86rem/1.3 inherit;cursor:pointer;transition:all .15s}
+  .choice-btn:hover{background:#f1f5f9}
+  .choice-btn.correct{background:#dcfce7;border-color:#16a34a;color:#14532d}
+  .choice-btn.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+  .sim-fb{font-size:.84rem;font-weight:600;margin-top:.55rem;min-height:1.1em}
+  .case-box{background:#fffbeb;border:1px solid #fcd34d;border-left:4px solid #f59e0b;border-radius:8px;padding:1rem 1.2rem;margin-bottom:.85rem}
+  .case-box strong{color:#b45309;display:block;margin-bottom:.25rem}
+  .opt-list{display:flex;flex-direction:column;gap:.55rem;margin-bottom:1.25rem}
+  .opt-btn{text-align:left;padding:.7rem .95rem;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:var(--ink);font:.9rem/1.4 inherit;cursor:pointer}
+  .opt-btn:hover{background:#f8fafc}
+  .opt-btn.selected{background:#e0f2fe;border-color:#0284c7}
+  .opt-btn.correct{background:#dcfce7;border-color:#16a34a;color:#14532d}
+  .opt-btn.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+  .check-btn{background:#006c7a;color:#fff;border:0;border-radius:8px;padding:.7rem 1.4rem;font:700 .9rem inherit;cursor:pointer}
+  .check-btn:hover{background:#00535e}
+  @media(max-width:680px){.btn-row{grid-template-columns:1fr}.card{padding:1.25rem}h1{font-size:1.45rem}}
+</style>
+<div class="pg"><div class="container">
+
+  <span class="pill pill-def">Definition</span>
+  <h1>Plan Mode vs Direct Execution</h1>
+  <p class="subtitle">Choosing the right Claude Code operating mode based on task complexity</p>
+
+  <section class="card">
+    <h2>Three Operating Modes</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Mode</th><th>When to Use</th><th>How It Works</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Direct Execution</strong></td><td>Scoped, well-defined fixes &mdash; rename variable, fix typo, update config</td><td>Claude edits directly. Fast, minimal overhead.</td></tr>
+          <tr><td><strong>Plan Mode</strong></td><td>Complex multi-file changes with interdependencies &mdash; refactor auth across 14 files</td><td>Claude maps dependencies, creates a change plan, executes in order.</td></tr>
+          <tr><td><strong>Interview Pattern</strong></td><td>Ambiguous requirements needing iterative refinement</td><td>Claude asks clarifying questions, drafts, gets feedback, revises. Multiple rounds until the user is satisfied.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-yellow"><strong>Decision Rule:</strong> Known scope + simple change &rarr; Direct. Cross-file dependencies &rarr; Plan. Unclear requirements &rarr; Interview. The exam tests whether you match the mode to the task characteristics.</div>
+  </section>
+
+  <section class="card">
+    <h2>Custom Slash Commands</h2>
+    <p>Custom commands live in <code>.claude/commands/</code> as markdown files. The filename becomes the command: <code>deploy.md</code> &rarr; <code>/deploy</code>. Commands can reference <code>$ARGUMENTS</code> for parameters and chain multiple operations.</p>
+  </section>
+
+  <span class="pill pill-tech">Technical Deep-Dive</span>
+  <h1>Plan Mode &mdash; Dependency Mapping</h1>
+  <section class="card" style="margin-top:1rem">
+    <h2>Why Plan Mode Prevents Regression Bugs</h2>
+    <p>A previous attempt at refactoring authentication across 14 files without Plan mode introduced 23 regression bugs &mdash; because dependencies between middleware, services, and controllers were not mapped before changes began.</p>
+    <p>Plan mode solves this by: (1) mapping all file dependencies before any changes, (2) ordering changes in dependency sequence, (3) running validation between steps. The exam uses this 14-file / 23-regression scenario specifically.</p>
+  </section>
+
+  <section class="card">
+    <h2>Built-in Agents</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Agent</th><th>Purpose</th><th>Context</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Explore</strong></td><td>Read-only codebase investigation &mdash; understanding code structure, finding patterns</td><td>Full read access, no write tools</td></tr>
+          <tr><td><strong>Plan</strong></td><td>Dependency-aware change planning &mdash; creates ordered change plan before execution</td><td>Read access + planning tools</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <span class="pill pill-cert">Certification Focus</span>
+  <h1>Plan vs Direct &mdash; Exam Patterns</h1>
+  <section class="card" style="margin-top:1rem">
+    <div class="pattern-box"><strong>14-File Refactoring &rarr; Plan Mode:</strong> Any scenario describing cross-file changes with interdependencies = Plan mode. Direct execution for this type of task is ALWAYS wrong in exam context.</div>
+    <div class="pattern-box"><strong>Simple Config Change &rarr; Direct:</strong> "Update the database connection string in config.js" = Direct execution. Plan mode for this is over-engineering.</div>
+    <div class="pattern-box"><strong>"What approach should I use?" &rarr; Interview Pattern:</strong> When requirements are unclear and need exploration, the interview pattern (ask &rarr; draft &rarr; feedback &rarr; revise) is correct. Not Plan (which assumes requirements are known) and not Direct (which assumes scope is clear).</div>
+  </section>
+
+  <span class="pill pill-sim">Live Simulation</span>
+  <h1>Quick-Fire: Which Mode?</h1>
+  <p class="subtitle">5 tasks &mdash; select the correct Claude Code mode for each.</p>
+  <section class="card interactive-group">
+    <div class="sim-item" data-answer="0">
+      <div class="sim-q">1/5: "Fix the typo in the error message on line 42 of utils.js"</div>
+      <div class="btn-row"><button class="choice-btn" type="button">Direct</button><button class="choice-btn" type="button">Plan</button><button class="choice-btn" type="button">Interview</button></div>
+      <div class="sim-fb"></div>
+    </div>
+    <div class="sim-item" data-answer="1">
+      <div class="sim-q">2/5: "Migrate from REST to GraphQL across all 12 service endpoints"</div>
+      <div class="btn-row"><button class="choice-btn" type="button">Direct</button><button class="choice-btn" type="button">Plan</button><button class="choice-btn" type="button">Interview</button></div>
+      <div class="sim-fb"></div>
+    </div>
+    <div class="sim-item" data-answer="2">
+      <div class="sim-q">3/5: "I want to improve the user onboarding flow, but I'm not sure how"</div>
+      <div class="btn-row"><button class="choice-btn" type="button">Direct</button><button class="choice-btn" type="button">Plan</button><button class="choice-btn" type="button">Interview</button></div>
+      <div class="sim-fb"></div>
+    </div>
+    <div class="sim-item" data-answer="1">
+      <div class="sim-q">4/5: "Add a new column 'last_login' to the users table and update all queries"</div>
+      <div class="btn-row"><button class="choice-btn" type="button">Direct</button><button class="choice-btn" type="button">Plan</button><button class="choice-btn" type="button">Interview</button></div>
+      <div class="sim-fb"></div>
+    </div>
+    <div class="sim-item" data-answer="0">
+      <div class="sim-q">5/5: "Update the copyright year in the footer component from 2025 to 2026"</div>
+      <div class="btn-row"><button class="choice-btn" type="button">Direct</button><button class="choice-btn" type="button">Plan</button><button class="choice-btn" type="button">Interview</button></div>
+      <div class="sim-fb"></div>
+    </div>
+  </section>
+
+  <span class="pill pill-apply">Apply</span>
+  <h1>Mode Decision Investigator</h1>
+  <p class="subtitle">Goal: 2 development tasks went wrong. Diagnose which mode should have been used.</p>
+  <section class="card diagnose-group">
+    <div class="case-wrap" data-answer="1">
+      <div class="case-box"><strong>Case 1: 23 Regression Bugs</strong>A developer used Direct execution to refactor authentication across 14 files. They edited files one at a time without mapping dependencies. The middleware changes broke service files, which broke controller validation. 23 regression bugs were introduced.</div>
+      <div class="opt-list">
+        <button class="opt-btn" type="button">A) Direct was correct &mdash; the developer just needed more experience</button>
+        <button class="opt-btn" type="button">B) Plan mode &mdash; should have mapped dependencies and created an ordered change plan first</button>
+        <button class="opt-btn" type="button">C) Interview pattern &mdash; should have asked more questions before starting</button>
+      </div>
+    </div>
+    <div class="case-wrap" data-answer="2">
+      <div class="case-box"><strong>Case 2: Scope Creep</strong>A developer asked Claude Code to "make the dashboard look better." Claude immediately started rewriting components, changing layouts, and modifying styles &mdash; but the result wasn't what the developer wanted. They had to undo everything and start over.</div>
+      <div class="opt-list">
+        <button class="opt-btn" type="button">A) Direct &mdash; just make the specific changes the developer wanted</button>
+        <button class="opt-btn" type="button">B) Plan mode &mdash; should have planned all the visual changes first</button>
+        <button class="opt-btn" type="button">C) Interview pattern &mdash; should have asked clarifying questions about what "better" means</button>
+      </div>
+    </div>
+    <button class="check-btn" type="button">Check Diagnoses</button>
+    <div class="sim-fb diag-result"></div>
+  </section>
+
+</div></div>
+</template>
+
+<!-- ==================== PAGE 5: CI/CD & BATCH API ==================== -->
+<template id="tpl-p5">
+<style>
+  :host{display:block;--teal:#004659;--accent:#008090;--line:#e2e8f0;--ink:#0f172a;--body:#334155}
+  *{box-sizing:border-box;margin:0;padding:0}
+  .pg{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--body);line-height:1.6;padding:1.75rem 1.25rem}
+  .container{max-width:960px;margin:0 auto}
+  .pill{display:inline-block;padding:.24rem .75rem;border-radius:999px;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.75rem}
+  .pill-def{background:#e3f1f8;color:#0b6182}
+  .pill-tech{background:#e0e7ff;color:#3730a3}
+  .pill-cert{background:#fef3c7;color:#92400e}
+  .pill-sim{background:#f3e8ff;color:#6b21a8}
+  .pill-apply{background:#dcfce7;color:#166534}
+  h1{font-size:1.75rem;font-weight:700;color:var(--teal);margin-bottom:.25rem}
+  .subtitle{color:var(--accent);font-size:.94rem;font-weight:600;margin-bottom:1.25rem}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1.75rem 2rem;margin-bottom:1.5rem;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+  h2{font-size:1.18rem;font-weight:700;color:var(--teal);margin-bottom:.65rem}
+  p{font-size:.94rem;margin-bottom:.8rem}p:last-child{margin-bottom:0}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#e6f2f5;color:#0f5b6b;padding:.12rem .38rem;border-radius:4px;font-size:.86em}
+  pre{background:#0b1929;color:#e6edf3;border-radius:9px;padding:1.15rem 1.35rem;overflow-x:auto;font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:.85rem 0}
+  pre code{background:none;color:inherit;padding:0;font-size:inherit}
+  .def-box{background:#eef7fb;border-left:4px solid #1e7898;border-radius:0 8px 8px 0;padding:1.15rem 1.35rem;margin-bottom:1.2rem}
+  .def-box .def-title{font-size:1rem;font-weight:700;color:#0b5d7a;margin-bottom:.35rem}
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:.85rem 0 1.2rem}
+  table{width:100%;border-collapse:collapse;font-size:.9rem}
+  thead{background:var(--teal);color:#fff}
+  th{text-align:left;padding:.75rem .95rem;font-size:.76rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+  td{padding:.8rem .95rem;border-bottom:1px solid var(--line);vertical-align:top}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:#f8fafc}
+  .note-yellow{background:#fffbeb;border-left:4px solid #f59e0b;border-radius:6px;padding:.95rem 1.2rem;font-size:.9rem;margin-top:1rem}
+  .note-yellow strong{color:#92400e}
+  .note-red{background:#fef2f2;border-left:4px solid #ef4444;border-radius:6px;padding:.95rem 1.2rem;font-size:.9rem;margin-top:.8rem}
+  .note-red strong{color:#b91c1c}
+  .pattern-box{background:#eef7fb;border-left:4px solid #1d6fa5;border-radius:6px;padding:.95rem 1.2rem;margin-bottom:.9rem;font-size:.92rem}
+  .pattern-box:last-child{margin-bottom:0}
+  .pattern-box strong{color:#0f4c81}
+  .case-box{background:#fffbeb;border:1px solid #fcd34d;border-left:4px solid #f59e0b;border-radius:8px;padding:1rem 1.2rem;margin-bottom:.85rem}
+  .case-box strong{color:#b45309;display:block;margin-bottom:.25rem}
+  .opt-list{display:flex;flex-direction:column;gap:.55rem;margin-bottom:1.25rem}
+  .opt-btn{text-align:left;padding:.7rem .95rem;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:var(--ink);font:.9rem/1.4 inherit;cursor:pointer}
+  .opt-btn:hover{background:#f8fafc}
+  .opt-btn.selected{background:#e0f2fe;border-color:#0284c7}
+  .opt-btn.correct{background:#dcfce7;border-color:#16a34a;color:#14532d}
+  .opt-btn.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+  .check-btn{background:#006c7a;color:#fff;border:0;border-radius:8px;padding:.7rem 1.4rem;font:700 .9rem inherit;cursor:pointer}
+  .check-btn:hover{background:#00535e}
+  .sim-item{border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.25rem;margin-bottom:.95rem}
+  .sim-item:last-child{margin-bottom:0}
+  .sim-q{font-weight:700;color:var(--ink);font-size:.92rem;margin-bottom:.75rem}
+  .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
+  .choice-btn{padding:.6rem .75rem;border:1px solid #cbd5e1;border-radius:7px;background:#fff;color:var(--ink);font:600 .86rem/1.3 inherit;cursor:pointer;transition:all .15s}
+  .choice-btn:hover{background:#f1f5f9}
+  .choice-btn.correct{background:#dcfce7;border-color:#16a34a;color:#14532d}
+  .choice-btn.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+  .sim-fb{font-size:.84rem;font-weight:600;margin-top:.55rem;min-height:1.1em}
+  @media(max-width:680px){.btn-row{grid-template-columns:1fr}.card{padding:1.25rem}h1{font-size:1.45rem}}
+</style>
+<div class="pg"><div class="container">
+
+  <span class="pill pill-def">Definition</span>
+  <h1>CI/CD Integration &amp; Batch API</h1>
+  <p class="subtitle">Running Claude Code in pipelines and using Batch API for cost-efficient processing</p>
+
+  <div class="def-box">
+    <div class="def-title">Non-Interactive Mode (-p flag)</div>
+    <p>The <code>-p</code> (or <code>--print</code>) flag runs Claude Code in non-interactive mode for CI/CD pipelines. Without this flag, Claude Code waits for interactive terminal input &mdash; which never arrives in CI, causing the pipeline to <strong>hang indefinitely</strong>. This is one of the most commonly tested D3 concepts.</p>
+  </div>
+
+  <section class="card">
+    <h2>Batch API</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Aspect</th><th>Detail</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Cost Savings</strong></td><td>50% discount compared to real-time API calls</td></tr>
+          <tr><td><strong>Processing Window</strong></td><td>Up to 24 hours &mdash; not suitable for blocking operations</td></tr>
+          <tr><td><strong>Correlation</strong></td><td><code>custom_id</code> field to match requests with responses</td></tr>
+          <tr><td><strong>Best For</strong></td><td>Overnight bulk processing, non-blocking analysis, large dataset extraction</td></tr>
+          <tr><td><strong>NOT For</strong></td><td>Pre-merge CI checks (blocking pipeline), real-time responses</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-red"><strong>Exam Trap:</strong> Batch API for pre-merge CI checks is ALWAYS wrong &mdash; it can take up to 24 hours. Pre-merge checks need real-time API calls with the -p flag.</div>
+  </section>
+
+  <span class="pill pill-tech">Technical Deep-Dive</span>
+  <h1>CI/CD Pipeline Configuration</h1>
+  <section class="card" style="margin-top:1rem">
+    <h2>GitHub Actions Integration</h2>
+    <pre><code># .github/workflows/review.yml
+- name: Claude Code Review
+  run: |
+    claude-code \
+      -p "Review this PR for security vulnerabilities" \
+      --output-format json \
+      --json-schema review_schema.json
+  env:
+    ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}</code></pre>
+    <div class="note-yellow"><strong>Three Required Elements:</strong> (1) <code>-p</code> flag for non-interactive mode, (2) <code>--output-format json</code> for machine-parseable output, (3) API key via environment variable (never hardcoded).</div>
+  </section>
+
+  <section class="card">
+    <h2>Session Isolation for Reviews</h2>
+    <p>Generator and reviewer MUST be separate Claude instances. Self-review inherits the generator's blind spots. An independent review instance (with no generation context) catches more issues because it evaluates the code fresh.</p>
+  </section>
+
+  <span class="pill pill-cert">Certification Focus</span>
+  <h1>CI/CD &mdash; Exam Patterns</h1>
+  <section class="card" style="margin-top:1rem">
+    <div class="pattern-box"><strong>#1 &mdash; Pipeline Hangs:</strong> "Claude Code step hangs indefinitely in GitHub Actions" &rarr; missing -p flag. ALWAYS the answer. Not rate limits, not CLAUDE.md conflicts, not API key issues.</div>
+    <div class="pattern-box"><strong>#2 &mdash; Batch vs Real-Time:</strong> "Nightly security scan of 500 repos" &rarr; Batch API (50% savings, 24hr window is fine). "Pre-merge PR review" &rarr; Real-time API with -p flag (blocking, needs immediate results).</div>
+    <div class="pattern-box"><strong>#3 &mdash; Delta-Only Reports:</strong> Include prior review findings in context so Claude reports only NEW issues. Without this, every run re-flags the same 12 known issues as tech debt noise.</div>
+    <div class="pattern-box"><strong>#4 &mdash; custom_id:</strong> Use custom_id to correlate Batch API requests with responses. Without it, matching results to inputs requires parsing content &mdash; fragile and error-prone.</div>
+  </section>
+
+  <span class="pill pill-sim">Live Simulation</span>
+  <h1>Pipeline Debugger</h1>
+  <p class="subtitle">3 CI/CD pipelines are failing. Diagnose each one.</p>
+  <section class="card diagnose-group">
+    <div class="case-wrap" data-answer="1">
+      <div class="case-box"><strong>Pipeline 1: Infinite Hang</strong>A GitHub Actions workflow runs <code>claude-code "Review PR" --output-format json</code>. The step runs for 30 minutes then times out. Works perfectly on the developer's local machine.</div>
+      <div class="opt-list">
+        <button class="opt-btn" type="button">A) API key not configured in GitHub Actions secrets</button>
+        <button class="opt-btn" type="button">B) Missing -p flag for non-interactive mode</button>
+        <button class="opt-btn" type="button">C) --output-format json incompatible with CI</button>
+      </div>
+    </div>
+    <div class="case-wrap" data-answer="1">
+      <div class="case-box"><strong>Pipeline 2: Same Bugs Every Run</strong>A review pipeline flags 15 known tech-debt issues on every PR. Developers ignore all findings because they can't distinguish new issues from known ones.</div>
+      <div class="opt-list">
+        <button class="opt-btn" type="button">A) Increase severity threshold to critical-only</button>
+        <button class="opt-btn" type="button">B) Include prior findings in context for delta-only reports</button>
+        <button class="opt-btn" type="button">C) Switch to Batch API for more thorough analysis</button>
+      </div>
+    </div>
+    <div class="case-wrap" data-answer="1">
+      <div class="case-box"><strong>Pipeline 3: Nightly Scan Cost</strong>A nightly security scan across 200 repos costs $4,000/month using real-time API calls. Results aren't needed until the next morning. The CTO wants to cut costs.</div>
+      <div class="opt-list">
+        <button class="opt-btn" type="button">A) Reduce scan frequency to weekly</button>
+        <button class="opt-btn" type="button">B) Switch to Batch API &mdash; 50% savings, 24hr window fits overnight schedule</button>
+        <button class="opt-btn" type="button">C) Use a smaller model for cost reduction</button>
+      </div>
+    </div>
+    <button class="check-btn" type="button">Check Diagnoses</button>
+    <div class="sim-fb diag-result"></div>
+  </section>
+
+  <span class="pill pill-apply">Apply</span>
+  <h1>CI/CD Decision Matrix</h1>
+  <p class="subtitle">Goal: For each use case, select the correct API approach.</p>
+  <section class="card interactive-group">
+    <div class="sim-item" data-answer="0">
+      <div class="sim-q">1/4: Pre-merge PR review that must pass before code merges</div>
+      <div class="btn-row"><button class="choice-btn" type="button">Real-time API + -p flag</button><button class="choice-btn" type="button">Batch API</button></div>
+      <div class="sim-fb"></div>
+    </div>
+    <div class="sim-item" data-answer="1">
+      <div class="sim-q">2/4: Nightly security scan of 300 repositories</div>
+      <div class="btn-row"><button class="choice-btn" type="button">Real-time API + -p flag</button><button class="choice-btn" type="button">Batch API</button></div>
+      <div class="sim-fb"></div>
+    </div>
+    <div class="sim-item" data-answer="0">
+      <div class="sim-q">3/4: Interactive code review during pair programming</div>
+      <div class="btn-row"><button class="choice-btn" type="button">Real-time API (interactive)</button><button class="choice-btn" type="button">Batch API</button></div>
+      <div class="sim-fb"></div>
+    </div>
+    <div class="sim-item" data-answer="1">
+      <div class="sim-q">4/4: Monthly compliance audit extracting data from 10,000 invoices</div>
+      <div class="btn-row"><button class="choice-btn" type="button">Real-time API</button><button class="choice-btn" type="button">Batch API</button></div>
+      <div class="sim-fb"></div>
+    </div>
+  </section>
+
+</div></div>
+</template>
+
+<!-- ==================== PAGE 6: ASSESSMENT ==================== -->
+<template id="tpl-p6">
+<style>
+  :host{display:block;--teal:#004659;--accent:#008090;--line:#e2e8f0;--ink:#0f172a;--body:#334155}
+  *{box-sizing:border-box;margin:0;padding:0}
+  .pg{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--body);line-height:1.6;padding:1.75rem 1.25rem}
+  .container{max-width:960px;margin:0 auto}
+  .pill{display:inline-block;padding:.24rem .75rem;border-radius:999px;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.75rem;background:#fee2e2;color:#b91c1c}
+  h1{font-size:1.75rem;font-weight:700;color:var(--teal);margin-bottom:.25rem}
+  .subtitle{color:var(--accent);font-size:.94rem;font-weight:600;margin-bottom:1.25rem}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1.75rem 2rem;margin-bottom:1.5rem;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+  .q-tag{font-size:.72rem;font-weight:700;color:#008090;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.65rem}
+  .stem{background:#f1f6f8;border-left:3px solid #008090;padding:1rem 1.15rem;border-radius:0 6px 6px 0;font-size:.92rem;margin-bottom:1rem}
+  .q-prompt{font-weight:700;color:var(--ink);font-size:.95rem;margin-bottom:.85rem}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#e6f2f5;color:#0f5b6b;padding:.1rem .35rem;border-radius:4px;font-size:.86em}
+  .opt-btn{display:block;width:100%;text-align:left;padding:.75rem 1rem;margin-bottom:.6rem;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:var(--ink);font:.9rem/1.4 inherit;cursor:pointer;transition:all .15s}
+  .opt-btn:hover{background:#f8fafc}
+  .opt-btn.selected{background:#e0f2fe;border-color:#0284c7}
+  .opt-btn.correct{background:#dcfce7;border-color:#16a34a;color:#14532d}
+  .opt-btn.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+  .q-fb{font-size:.85rem;font-weight:600;margin-top:.3rem;min-height:1em}
+  .actions{text-align:center;margin-top:1.5rem}
+  .submit-btn{background:#00a878;color:#fff;border:0;border-radius:8px;padding:.85rem 2rem;font:700 .98rem inherit;cursor:pointer;box-shadow:0 2px 6px rgba(0,168,120,.25)}
+  .submit-btn:hover{background:#008e65}
+  .score-box{margin-top:1rem;font-size:1rem;font-weight:700;color:var(--teal)}
+</style>
+<div class="pg"><div class="container">
+
+  <span class="pill">Assessment</span>
+  <h1>Scenario-Based Assessment</h1>
+  <p class="subtitle">6 questions &middot; 70% to pass</p>
+
+  <div class="card quiz-q" data-answer="1">
+    <div class="q-tag">Q1 &middot; CLAUDE.MD CONFIGURATION</div>
+    <div class="stem">A new developer joins the team. Their Claude Code doesn't follow the project's TypeScript strict mode conventions. The senior developer's Claude Code works correctly. The project has no .claude/ directory &mdash; conventions are in the senior dev's ~/.claude/CLAUDE.md.</div>
+    <div class="q-prompt">What is the correct fix?</div>
+    <button class="opt-btn" type="button">A) Email the team with the coding conventions document</button>
+    <button class="opt-btn" type="button">B) Create .claude/CLAUDE.md at the project root with the shared conventions</button>
+    <button class="opt-btn" type="button">C) Ask the new developer to copy the senior dev's ~/.claude/CLAUDE.md</button>
+    <button class="opt-btn" type="button">D) Add conventions to the README.md file</button>
+    <div class="q-fb"></div>
+  </div>
+
+  <div class="card quiz-q" data-answer="0">
+    <div class="q-tag">Q2 &middot; HOOKS</div>
+    <div class="stem">A financial services application must NEVER allow Claude Code to execute DELETE statements on production database tables. The team currently uses a CLAUDE.md instruction: "Never run DELETE on production tables." During a code review, Claude Code executes a DELETE anyway.</div>
+    <div class="q-prompt">What should replace the CLAUDE.md instruction?</div>
+    <button class="opt-btn" type="button">A) A PreToolUse hook in settings.json that checks Bash commands for DELETE + production and exits with code 2</button>
+    <button class="opt-btn" type="button">B) A stronger CLAUDE.md instruction with examples of what not to do</button>
+    <button class="opt-btn" type="button">C) A PostToolUse hook that rolls back DELETE operations after they execute</button>
+    <button class="opt-btn" type="button">D) Add the database to .claudeignore so Claude Code cannot access it</button>
+    <div class="q-fb"></div>
+  </div>
+
+  <div class="card quiz-q" data-answer="1">
+    <div class="q-tag">Q3 &middot; PLAN MODE</div>
+    <div class="stem">A developer needs to migrate an authentication system from session-based tokens to JWT. The change spans 14 files: middleware, services, controllers, and tests. Previous attempts using file-by-file edits introduced 23 regression bugs because dependency order was not considered.</div>
+    <div class="q-prompt">Which Claude Code mode should be used?</div>
+    <button class="opt-btn" type="button">A) Direct execution with careful file ordering</button>
+    <button class="opt-btn" type="button">B) Plan mode to map dependencies and create an ordered change plan before executing</button>
+    <button class="opt-btn" type="button">C) Interview pattern to clarify requirements first</button>
+    <button class="opt-btn" type="button">D) Batch API to process all files in parallel</button>
+    <div class="q-fb"></div>
+  </div>
+
+  <div class="card quiz-q" data-answer="1">
+    <div class="q-tag">Q4 &middot; CI/CD -P FLAG</div>
+    <div class="stem">A DevOps team adds Claude Code to their GitHub Actions pipeline for automated PR review. The workflow step runs: <code>claude-code "Review for security issues" --output-format json</code>. The step hangs for 30 minutes and times out. It works perfectly on local machines.</div>
+    <div class="q-prompt">What is the most likely cause?</div>
+    <button class="opt-btn" type="button">A) The --output-format json flag is incompatible with GitHub Actions</button>
+    <button class="opt-btn" type="button">B) The -p flag is missing &mdash; Claude Code waits for interactive input that never arrives in CI</button>
+    <button class="opt-btn" type="button">C) The API key is not configured in GitHub Actions secrets</button>
+    <button class="opt-btn" type="button">D) The CLAUDE.md file has conflicting instructions</button>
+    <div class="q-fb"></div>
+  </div>
+
+  <div class="card quiz-q" data-answer="1">
+    <div class="q-tag">Q5 &middot; BATCH API</div>
+    <div class="stem">A company runs a nightly security scan across 500 repositories. Results are reviewed the next morning. Currently using real-time API calls costing $8,000/month. The CTO asks for cost reduction without reducing coverage.</div>
+    <div class="q-prompt">What is the correct approach?</div>
+    <button class="opt-btn" type="button">A) Reduce scan frequency from nightly to weekly</button>
+    <button class="opt-btn" type="button">B) Switch to Batch API for 50% cost savings &mdash; the 24-hour processing window fits the overnight schedule</button>
+    <button class="opt-btn" type="button">C) Use a smaller, cheaper model for the scans</button>
+    <button class="opt-btn" type="button">D) Run scans only on changed files instead of full repositories</button>
+    <div class="q-fb"></div>
+  </div>
+
+  <div class="card quiz-q" data-answer="1">
+    <div class="q-tag">Q6 &middot; PATH-SPECIFIC RULES</div>
+    <div class="stem">A team wants test files to use React Testing Library but production code to use a different pattern. Currently, CLAUDE.md says "Always use React Testing Library" which incorrectly applies to all files.</div>
+    <div class="q-prompt">What is the correct configuration?</div>
+    <button class="opt-btn" type="button">A) Add "except for production files" to the CLAUDE.md instruction</button>
+    <button class="opt-btn" type="button">B) Create a path-specific rule with <code>paths: "**/*.test.tsx"</code> YAML frontmatter for the testing convention</button>
+    <button class="opt-btn" type="button">C) Create separate CLAUDE.md files in every directory</button>
+    <button class="opt-btn" type="button">D) Use a PostToolUse hook to check file extensions after each edit</button>
+    <div class="q-fb"></div>
+  </div>
+
+  <div class="actions">
+    <button class="submit-btn" type="button" id="submitQuiz">Submit Assessment</button>
+    <div class="score-box" id="scoreBox"></div>
+  </div>
+
+</div></div>
+</template>
+
+<script>
+(function () {
+  // 1. Mount each page into its own shadow root
+  document.querySelectorAll('.page-host').forEach(function (host) {
+    var tpl = document.getElementById('tpl-' + host.id);
+    if (!tpl) return;
+    host.attachShadow({ mode: 'open' }).appendChild(tpl.content.cloneNode(true));
+  });
+
+  // 2. Sidebar navigation resolution
+  function norm(s) { return s.replace(/\s+/g, ' ').trim().toLowerCase(); }
+  function resolve(link) {
+    var host = document.getElementById(link.dataset.host);
+    var find = link.dataset.find;
+    if (!host) return null;
+    if (!find) return host;
+    var root = host.shadowRoot, needle = norm(find);
+    var els = root.querySelectorAll('h1,h2,h3,h4');
+    for (var i = 0; i < els.length; i++) {
+      if (norm(els[i].textContent).indexOf(needle) !== -1) return els[i];
+    }
+    return host;
+  }
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-top, .nav-item'));
+  var sidebar = document.getElementById('sidebar');
+
+  function setActive(link) {
+    links.forEach(function (l) { l.classList.toggle('active', l === link); });
+    var top = link.offsetTop, bottom = top + link.offsetHeight;
+    if (top < sidebar.scrollTop + 60) sidebar.scrollTop = Math.max(0, top - 120);
+    else if (bottom > sidebar.scrollTop + sidebar.clientHeight - 20) sidebar.scrollTop = bottom - sidebar.clientHeight + 80;
+  }
+
+  function closeNav() { document.body.classList.remove('nav-open'); }
+
+  links.forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      var el = resolve(link);
+      if (el) {
+        el.style.scrollMarginTop = '18px';
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      setActive(link);
+      closeNav();
+    });
+  });
+
+  // 3. Mobile menu
+  document.getElementById('menuBtn').addEventListener('click', function () { document.body.classList.toggle('nav-open'); });
+  document.getElementById('overlay').addEventListener('click', closeNav);
+
+  // 4. Scroll-spy
+  var targets = links.map(function (l) { return { link: l, el: resolve(l) }; });
+  var ticking = false;
+  function spy() {
+    ticking = false;
+    var best = null, bestTop = -Infinity;
+    targets.forEach(function (t) {
+      if (!t.el) return;
+      var top = t.el.getBoundingClientRect().top;
+      if (top <= 140 && top > bestTop) { best = t.link; bestTop = top; }
+    });
+    setActive(best || links[0]);
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(spy); }
+  }, { passive: true });
+  spy();
+
+  // 5. Wire interactive simulations & sorters inside all shadow roots
+  document.querySelectorAll('.page-host').forEach(function (host) {
+    var root = host.shadowRoot;
+    if (!root) return;
+
+    // Instant-feedback choice buttons (.sim-item)
+    root.querySelectorAll('.sim-item').forEach(function (item) {
+      var ans = parseInt(item.dataset.answer, 10);
+      var btns = item.querySelectorAll('.choice-btn');
+      var fb = item.querySelector('.sim-fb');
+      btns.forEach(function (btn, idx) {
+        btn.addEventListener('click', function () {
+          btns.forEach(function (b) { b.classList.remove('correct', 'wrong'); });
+          if (idx === ans) {
+            btn.classList.add('correct');
+            fb.textContent = 'Correct!';
+            fb.style.color = '#15803d';
+          } else {
+            btn.classList.add('wrong');
+            btns[ans].classList.add('correct');
+            fb.textContent = 'Not quite — see the highlighted correct option.';
+            fb.style.color = '#b91c1c';
+          }
+        });
+      });
+    });
+
+    // Multi-case diagnostic groups (.diagnose-group)
+    root.querySelectorAll('.diagnose-group').forEach(function (group) {
+      var cases = group.querySelectorAll('.case-wrap');
+      cases.forEach(function (cw) {
+        var opts = cw.querySelectorAll('.opt-btn');
+        opts.forEach(function (opt, idx) {
+          opt.addEventListener('click', function () {
+            opts.forEach(function (o) { o.classList.remove('selected', 'correct', 'wrong'); });
+            opt.classList.add('selected');
+            cw.dataset.selected = String(idx);
+          });
+        });
+      });
+      var checkBtn = group.querySelector('.check-btn');
+      var res = group.querySelector('.diag-result');
+      if (checkBtn) {
+        checkBtn.addEventListener('click', function () {
+          var score = 0;
+          cases.forEach(function (cw) {
+            var ans = parseInt(cw.dataset.answer, 10);
+            var sel = cw.dataset.selected !== undefined ? parseInt(cw.dataset.selected, 10) : -1;
+            var opts = cw.querySelectorAll('.opt-btn');
+            opts.forEach(function (o) { o.classList.remove('selected', 'correct', 'wrong'); });
+            if (sel === ans) {
+              score++;
+              opts[sel].classList.add('correct');
+            } else {
+              if (sel >= 0) opts[sel].classList.add('wrong');
+              opts[ans].classList.add('correct');
+            }
+          });
+          res.textContent = 'You got ' + score + ' / ' + cases.length + ' diagnoses correct.';
+          res.style.color = score === cases.length ? '#15803d' : '#b45309';
+        });
+      }
+    });
+  });
+
+  // 6. Wire Page 6 Scenario-Based Assessment
+  var p6Host = document.getElementById('p6');
+  if (p6Host && p6Host.shadowRoot) {
+    var r6 = p6Host.shadowRoot;
+    var qs = r6.querySelectorAll('.quiz-q');
+    qs.forEach(function (q) {
+      var opts = q.querySelectorAll('.opt-btn');
+      opts.forEach(function (opt, idx) {
+        opt.addEventListener('click', function () {
+          opts.forEach(function (o) { o.classList.remove('selected', 'correct', 'wrong'); });
+          opt.classList.add('selected');
+          q.dataset.selected = String(idx);
+        });
+      });
+    });
+    r6.getElementById('submitQuiz').addEventListener('click', function () {
+      var correct = 0;
+      qs.forEach(function (q) {
+        var ans = parseInt(q.dataset.answer, 10);
+        var sel = q.dataset.selected !== undefined ? parseInt(q.dataset.selected, 10) : -1;
+        var opts = q.querySelectorAll('.opt-btn');
+        var fb = q.querySelector('.q-fb');
+        opts.forEach(function (o) { o.classList.remove('selected', 'correct', 'wrong'); });
+        if (sel === ans) {
+          correct++;
+          opts[sel].classList.add('correct');
+          fb.textContent = 'Correct.';
+          fb.style.color = '#15803d';
+        } else {
+          if (sel >= 0) opts[sel].classList.add('wrong');
+          opts[ans].classList.add('correct');
+          fb.textContent = 'Incorrect — review the highlighted answer.';
+          fb.style.color = '#b91c1c';
+        }
+      });
+      var pct = Math.round((correct / qs.length) * 100);
+      var box = r6.getElementById('scoreBox');
+      box.textContent = 'Score: ' + correct + '/' + qs.length + ' (' + pct + '%) — ' + (pct >= 70 ? 'Passed!' : 'Not yet passed (70% required).');
+      box.style.color = pct >= 70 ? '#15803d' : '#b91c1c';
+    });
+  }
+})();
+</script>
+</body>
+</html>

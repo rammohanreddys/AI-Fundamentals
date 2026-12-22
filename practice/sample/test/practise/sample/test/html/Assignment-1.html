@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCAR-F · Guided Assignments · Domains 1–5</title>
+<style>
+  :root {
+    --ink: #16323a; --muted: #4d6670; --line: #d7e3e6; --bg: #f4f7f8;
+    --card: #ffffff; --teal: #0e6e78; --code: #102127; --sol: #f3fbf8; --sol-line: #b7e0d4;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { font: 16px/1.55 "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: var(--ink); background: var(--bg); }
+  .app { display: flex; min-height: 100vh; }
+  aside {
+    width: 292px; flex: 0 0 292px; background: linear-gradient(180deg, #0c4d58 0%, #08343d 100%);
+    color: #e8f4f5; display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh;
+  }
+  .brand { padding: 28px 22px 18px; border-bottom: 1px solid rgba(255,255,255,.12); }
+  .brand .kicker { letter-spacing: .14em; font-size: 12px; font-weight: 700; opacity: .85; }
+  .brand h1 { margin: 6px 0 0; font-size: 22px; font-weight: 700; }
+  .progress { padding: 16px 22px 8px; }
+  .progress .row { display: flex; justify-content: space-between; font-size: 12px; letter-spacing: .08em; opacity: .85; }
+  .bar { height: 6px; background: rgba(255,255,255,.18); border-radius: 99px; margin-top: 8px; overflow: hidden; }
+  .bar span { display: block; height: 100%; width: 0%; background: #7ddec8; }
+  nav { padding: 8px 12px; overflow: auto; flex: 1; }
+  nav button {
+    width: 100%; text-align: left; background: transparent; color: #e7f3f4; border: 0;
+    border-radius: 10px; padding: 11px 12px; margin: 2px 0; cursor: pointer; font: inherit;
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  nav button .dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255,255,255,.45); margin-top: 3px; flex: 0 0 16px; }
+  nav button.on { background: rgba(255,255,255,.12); }
+  nav button small { display: block; opacity: .75; font-size: 12px; }
+  .foot { padding: 14px 22px 20px; font-size: 12px; opacity: .7; border-top: 1px solid rgba(255,255,255,.1); }
+  main { flex: 1; padding: 28px 36px 64px; max-width: 980px; }
+  .hero { background: linear-gradient(135deg, #0e6e78, #0a3f4a); color: white; border-radius: 16px; padding: 26px 28px 22px; margin-bottom: 16px; }
+  .hero .eyebrow { letter-spacing: .08em; font-size: 12px; font-weight: 700; opacity: .85; text-transform: uppercase; }
+  .hero h2 { margin: 8px 0 6px; font-size: 30px; letter-spacing: -.03em; line-height: 1.15; }
+  .hero p { margin: 0; opacity: .9; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 24px; margin: 14px 0; }
+  .card h3, .solution > h3 { margin: 0 0 10px; color: var(--teal); font-size: 18px; }
+  .solution { background: var(--sol); border: 1px solid var(--sol-line); border-radius: 16px; padding: 8px 22px 18px; margin: 18px 0 8px; }
+  .solution > h3 { color: #0d6b52; }
+  .badge { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; background: #d8f3ea; color: #0d6b52; border-radius: 99px; padding: 2px 8px; font-weight: 700; }
+  ol, ul { margin: 8px 0 0; padding-left: 1.2em; }
+  li { margin: 6px 0; }
+  .checks { list-style: none; padding: 0; }
+  .checks li { background: #f7fbfb; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px 10px 36px; position: relative; margin: 8px 0; }
+  .checks li::before { content: ""; position: absolute; left: 12px; top: 13px; width: 14px; height: 14px; border: 2px solid #8aabb2; border-radius: 3px; }
+  pre { background: var(--code); color: #e7f6f4; border-radius: 12px; padding: 14px 16px; overflow: auto; font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin: 10px 0 14px; white-space: pre-wrap; }
+  .note { font-size: 14px; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--teal); }
+  .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 18px; }
+  .pager button, .mark { border: 1px solid var(--line); background: white; border-radius: 10px; padding: 10px 14px; cursor: pointer; font: inherit; color: var(--ink); }
+  .mark { background: var(--teal); color: white; border-color: var(--teal); }
+  @media (max-width: 860px) { .app { display: block; } aside { width: 100%; height: auto; position: relative; } main { padding: 18px 14px 48px; } }
+  @media print { aside, .pager { display: none; } .page { display: block !important; break-after: page; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><div class="kicker">GUIDED ASSIGNMENTS</div><h1>CCAR-F · Domains 1–5</h1></div>
+    <div class="progress"><div class="row"><span>PROGRESS</span><span id="progLabel">0 OF 5 COMPLETE</span></div><div class="bar"><span id="progBar"></span></div></div>
+    <nav id="nav"></nav>
+    <div class="foot">Progress is stored in this browser. Mark each assignment complete when you have verified the self-check.</div>
+  </aside>
+  <main id="main"></main>
+</div>
+<script>
+const PAGES = [
+  { id: "overview", title: "Overview", sub: "" },
+  { id: "d1", title: "D1 · Agentic Architecture & Orchestration", sub: "Multi-agent research coordinator" },
+  { id: "d2", title: "D2 · Tool Design & MCP Integration", sub: "MCP server for developer productivity" },
+  { id: "d3", title: "D3 · Claude Code Configuration & Workflows", sub: "Team config and CI/CD" },
+  { id: "d4", title: "D4 · Prompt Engineering & Structured Output", sub: "Extraction pipeline" },
+  { id: "d5", title: "D5 · Context Management & Reliability", sub: "Support agent with escalation" }
+];
+const content = {};
+content.overview = `
+  <div class="hero"><div class="eyebrow">Guided assignments</div><h2>CCAR-F · Domains 1–5</h2>
+  <p>Five build assignments. Each page keeps the original brief and adds a reference solution.</p></div>
+  <div class="card"><h3>Domains</h3>
+  <table>
+    <tr><th>Domain</th><th>Build</th><th>Weight</th><th>Time</th></tr>
+    <tr><td>D1</td><td>Multi-agent research coordinator</td><td>27%</td><td>5–6 hours</td></tr>
+    <tr><td>D2</td><td>MCP server for an internal issue tracker</td><td>18%</td><td>4 hours</td></tr>
+    <tr><td>D3</td><td>Team Claude Code config plus CI review</td><td>20%</td><td>4–5 hours</td></tr>
+    <tr><td>D4</td><td>Structured document extraction pipeline</td><td>20%</td><td>4–5 hours</td></tr>
+    <tr><td>D5</td><td>Long-conversation support agent</td><td>15%</td><td>3–4 hours</td></tr>
+  </table></div>
+  <div class="card"><h3>How the solution blocks work</h3>
+  <ul>
+    <li>Each solution implements the build steps. You still run the self-check on your own repo and API key.</li>
+    <li>Imports follow the Claude Agent SDK, Messages API, and MCP Python SDK. Pin versions and adjust if a release renamed a symbol.</li>
+    <li>Secrets stay in environment variables.</li>
+  </ul></div>`;
+
+content.d1 = `
+  <div class="hero"><div class="eyebrow">Domain 1 · Agentic Architecture &amp; Orchestration</div>
+  <h2>Build a Multi-Agent Research Coordinator</h2><p>Exam weight: 27% · Estimated time: 5–6 hours</p></div>
+  <div class="card"><h3>Problem Statement</h3>
+  <p>A client wants a system that researches any topic and produces a comprehensive, cited report. Build a coordinator agent using the Claude Agent SDK that delegates to at least two specialized subagents — for example, one that searches the web and one that analyzes documents — synthesizes their findings, and produces a final report with preserved source attribution.</p></div>
+  <div class="card"><h3>What This Proves You Can Do</h3><ul>
+    <li>Design and implement an agentic loop that correctly handles stop_reason ("tool_use" vs. "end_turn")</li>
+    <li>Orchestrate a coordinator–subagent system, including task decomposition and delegation</li>
+    <li>Pass context explicitly between agents, since subagents do not inherit conversation history automatically</li>
+    <li>Design multi-step workflows with programmatic enforcement where it matters</li>
+  </ul></div>
+  <div class="card"><h3>Setup</h3><ol>
+    <li>Set up the Claude Agent SDK and a valid API key</li>
+    <li>Define an AgentDefinition for the coordinator and for each subagent, including system prompts and tool restrictions</li>
+  </ol><h3>Build Steps</h3><ol>
+    <li>Implement the coordinator with allowedTools including "Task", so it can spawn subagents</li>
+    <li>Build the agentic loop: continue while stop_reason is "tool_use", stop when it's "end_turn"</li>
+    <li>Have the coordinator decompose the topic into subtasks dynamically — not a fixed, pre-written list</li>
+    <li>Spawn subagents in parallel where possible, by emitting multiple Task calls in a single coordinator response</li>
+    <li>Pass each subagent's full context directly in its prompt — do not rely on automatic inheritance</li>
+    <li>Use a structured format that separates claims from metadata (source URL, document name, date) so attribution survives synthesis</li>
+    <li>Add an iterative refinement loop: the coordinator reviews the synthesis for gaps and re-delegates with a targeted follow-up before finishing</li>
+    <li>Test with a genuinely broad topic (e.g. "the impact of AI on creative industries") and inspect whether your decomposition covers the full breadth of it</li>
+  </ol></div>
+  <div class="card"><h3>Self-Check — Tick Off as You Verify</h3><ul class="checks">
+    <li>Does your task decomposition cover the whole topic, or does it quietly narrow to one angle (check the coordinator's own subtask list)?</li>
+    <li>Are subagents actually running in parallel where the task allows it — check wall-clock time, not just correctness?</li>
+    <li>Does the final report preserve source attribution for every claim, including after synthesis?</li>
+    <li>Simulate a subagent timeout — does the coordinator receive structured error context (failure type, what was attempted, partial results) rather than a generic failure, and can it still produce a usable report?</li>
+  </ul></div>
+  <div class="solution"><h3>Solution <span class="badge">Reference</span></h3>
+  <p>The subtask list is produced by the model, not hard-coded. Every Task call in one coordinator turn runs concurrently. Subagent prompts are self-contained. A code gate rejects end_turn until each report sentence has a source.</p>
+  <h4>agents.py</h4>
+<pre>from claude_agent_sdk import AgentDefinition
+
+RESEARCHER = AgentDefinition(
+    name="web-researcher",
+    description="Searches the public web and returns cited claims. Use for facts that need a URL.",
+    system_prompt=(
+        "You only search the web. Return JSON: "
+        '{"claims":[{"text":"...","source_url":"...","source_name":"...","date":"YYYY-MM-DD|null","confidence":0.0}]}'
+        " Never invent a URL. On failure return "
+        '{"error":{"failure_type":"timeout|tool_error|empty","attempted":"...","partial_results":[]}}'
+    ),
+    allowed_tools=["WebSearch", "WebFetch"],
+)
+ANALYST = AgentDefinition(
+    name="document-analyst",
+    description="Reads local documents and returns claims tied to a filename.",
+    system_prompt="You only read provided documents. Same claims JSON. source_url null, source_name = filename.",
+    allowed_tools=["Read", "Grep"],
+)
+COORDINATOR_PROMPT = '''
+You coordinate research. You do not search or read files yourself.
+1. Decompose the topic into 4-8 subtasks covering distinct angles. Do not collapse to one angle.
+2. For independent subtasks, emit multiple Task tool calls in ONE response.
+   Each Task prompt is self-contained: topic, subtask, output schema, prior claims needed.
+   Subagents do not see this conversation.
+3. Synthesize only from returned claims. Every sentence cites source_url or source_name.
+4. List gaps. If a material angle has no sourced claim, emit another Task before the final report.
+'''</pre>
+  <h4>loop.py</h4>
+<pre>import asyncio, json
+
+CLAIM_KEYS = {"text", "source_url", "source_name", "date", "confidence"}
+
+async def run_subagent(task_prompt, agent, timeout_s=45):
+    try:
+        text = await asyncio.wait_for(collect(agent, task_prompt), timeout=timeout_s)
+        return {"ok": True, "claims": parse_claims(text)}
+    except asyncio.TimeoutError:
+        return {"ok": False, "error": {
+            "failure_type": "timeout",
+            "attempted": task_prompt[:240],
+            "partial_results": [],
+            "is_retryable": True,
+        }}
+
+def parse_claims(raw):
+    try:
+        data = json.loads(raw[raw.find("{"): raw.rfind("}") + 1])
+    except Exception:
+        return []
+    return [c for c in data.get("claims", [])
+            if CLAIM_KEYS &lt;= set(c) and (c["source_url"] or c["source_name"])]
+
+async def on_tool_use(message):
+    tasks = [b for b in message.content if getattr(b, "name", None) == "Task"]
+    # one coordinator response -&gt; concurrent subagents
+    return await asyncio.gather(*[
+        run_subagent(b.input["prompt"], b.input.get("subagent_type", "web-researcher"))
+        for b in tasks
+    ])
+
+def unsourced_sentences(report):
+    bad = []
+    for line in report.splitlines():
+        if not line.strip() or line.startswith("#"):
+            continue
+        if "http" not in line and "(" not in line:
+            bad.append(line.strip()[:160])
+    return bad
+
+# Loop: while stop_reason == "tool_use", run on_tool_use and append tool_results.
+# On "end_turn", if unsourced_sentences(text): reject and continue.
+# Else accept the report. Never treat a timeout as a generic failure string.</pre>
+  <p class="note">Test topic: “the impact of AI on creative industries.” Print the subtask list and confirm more than one industry. Time gather() against a sequential run. Set timeout_s=0.01 on one subagent and confirm the report still ships, with a “could not verify” section built from the structured error.</p>
+  </div>`;
+
+content.d2 = `
+  <div class="hero"><div class="eyebrow">Domain 2 · Tool Design &amp; MCP Integration</div>
+  <h2>Build and Integrate an MCP Server for Developer Productivity</h2>
+  <p>Exam weight: 18% · Estimated time: 4 hours</p></div>
+  <div class="card"><h3>Problem Statement</h3>
+  <p>Your engineers want an agent that can explore an unfamiliar codebase using Claude Code's built-in tools alongside a custom MCP server that exposes your team's internal issue tracker (or any comparable internal system). Build the server, integrate it, and prove Claude reliably picks the right tool even when two tools look similar.</p></div>
+  <div class="card"><h3>What This Proves You Can Do</h3><ul>
+    <li>Design tool interfaces with descriptions precise enough to avoid selection errors</li>
+    <li>Implement structured, categorized error responses for MCP tools</li>
+    <li>Configure MCP servers at the correct scope (project vs. personal)</li>
+    <li>Distribute tools appropriately so an agent isn't given more than it needs</li>
+  </ul></div>
+  <div class="card"><h3>Setup</h3><ol>
+    <li>Stand up a small MCP server, or adapt an existing community server for a system you have access to</li>
+    <li>Have a real or sample codebase ready to explore</li>
+  </ol><h3>Build Steps</h3><ol>
+    <li>Define 3–4 MCP tools with detailed descriptions — input formats, example queries, and explicit boundaries</li>
+    <li>Deliberately include two tools with overlapping functionality; test whether Claude selects the right one, then rewrite descriptions until it does</li>
+    <li>Implement structured error responses: an errorCategory (transient / validation / permission), an isRetryable flag, and a human-readable description</li>
+    <li>Configure the server in a project-scoped .mcp.json with environment variable expansion for credentials, and add a second, personal server at user scope — confirm both are available together</li>
+    <li>Practice incremental codebase understanding: use Grep to find entry points, then Read to follow imports, rather than reading every file upfront</li>
+  </ol></div>
+  <div class="card"><h3>Self-Check — Tick Off as You Verify</h3><ul class="checks">
+    <li>Does the agent reliably choose the correct tool between your two similar tools, across repeated tries?</li>
+    <li>Does a simulated tool failure return structured metadata your agent can actually act on — retry, explain, or escalate — rather than a generic error?</li>
+    <li>If you used MCP resources, do they measurably reduce exploratory tool calls?</li>
+  </ul></div>
+  <div class="solution"><h3>Solution <span class="badge">Reference</span></h3>
+  <p>search_issues and search_code_comments overlap on purpose. Each description states what the tool is not for.</p>
+  <h4>server.py</h4>
+<pre>from mcp.server.fastmcp import FastMCP
+mcp = FastMCP("team-tracker")
+ISSUES = [
+    {"id": "ENG-14", "title": "Flaky checkout test", "status": "open", "component": "payments"},
+    {"id": "ENG-22", "title": "Add idempotency key", "status": "open", "component": "payments"},
+]
+def err(category, retryable, description, **extra):
+    return {"errorCategory": category, "isRetryable": retryable, "description": description, **extra}
+
+@mcp.tool()
+def search_issues(query: str, status: str = "open") -> dict:
+    """Search the INTERNAL issue tracker only (ENG-* tickets).
+    Use for bugs, tickets, assignees, sprint work.
+    Do NOT use for source code, TODOs, or file comments — that is search_code_comments.
+    query: keywords, e.g. "checkout flake". status: open | closed | any."""
+    if status not in {"open", "closed", "any"}:
+        return err("validation", False, "status must be open, closed, or any", field="status")
+    if not query.strip():
+        return err("validation", False, "query must be non-empty", field="query")
+    hits = [i for i in ISSUES if query.lower() in i["title"].lower()
+            and (status == "any" or i["status"] == status)]
+    return {"issues": hits}
+
+@mcp.tool()
+def get_issue(issue_id: str) -> dict:
+    """Fetch ONE tracker ticket by exact id, format ENG-&lt;number&gt;.
+    Not for keyword search (search_issues) and not for repository files."""
+    if not issue_id.startswith("ENG-"):
+        return err("validation", False, "issue_id must look like ENG-14", field="issue_id")
+    for i in ISSUES:
+        if i["id"] == issue_id:
+            return {"issue": i}
+    return err("validation", False, issue_id + " does not exist", field="issue_id")
+
+@mcp.tool()
+def search_code_comments(query: str, path_glob: str = "**/*.*") -> dict:
+    """Search TODO/FIXME comments inside the REPOSITORY, not the issue tracker.
+    Do NOT use for ENG-* tickets — that is search_issues."""
+    if "ENG-" in query:
+        return err("validation", False, "ENG- ids belong to search_issues", field="query")
+    return {"comments": [], "note": "wire this to ripgrep in your repo"}
+
+@mcp.tool()
+def tracker_health() -> dict:
+    """Ping the tracker. Failure uses errorCategory=transient and isRetryable=true."""
+    return err("transient", True, "tracker timed out after 2s; retry once", attempted="GET /health")
+
+if __name__ == "__main__":
+    mcp.run()</pre>
+  <h4>.mcp.json (project) and user-scope server</h4>
+<pre>{
+  "mcpServers": {
+    "team-tracker": {
+      "command": "python",
+      "args": ["tools/tracker_mcp/server.py"],
+      "env": { "TRACKER_TOKEN": "\${TRACKER_TOKEN}" }
+    }
+  }
+}
+# user scope, in ~/.claude.json — a different server, both visible together:
+# "personal-notes": { "command": "npx", "args": ["-y", "@modelcontextprotocol/server-filesystem", "/Users/you/notes"] }</pre>
+  <p class="note">Retest these prompts five times each: “open payments tickets about checkout” must call search_issues; “TODO comments about retries” must call search_code_comments; “show ENG-14” must call get_issue. Walk the repo with Grep for the entry point, Read that file, then Grep its imports — do not read the tree up front. Expose docs/architecture.md as an MCP resource and count whether exploratory calls drop.</p>
+  </div>`;
+
+content.d3 = `
+  <div class="hero"><div class="eyebrow">Domain 3 · Claude Code Configuration &amp; Workflows</div>
+  <h2>Configure Claude Code for a Team, Then Wire It into CI/CD</h2>
+  <p>Exam weight: 20% · Estimated time: 4–5 hours</p></div>
+  <div class="card"><h3>Problem Statement</h3>
+  <p>Your team needs Claude Code configured consistently across every developer's machine, plus a working automated code-review step inside your CI/CD pipeline that doesn't hang, doesn't duplicate comments across runs, and gives actionable feedback.</p></div>
+  <div class="card"><h3>What This Proves You Can Do</h3><ul>
+    <li>Configure the CLAUDE.md hierarchy correctly across user, project, and directory scope</li>
+    <li>Use path-specific rules and custom Skills appropriately</li>
+    <li>Judge when plan mode earns its keep versus direct execution</li>
+    <li>Run Claude Code non-interactively inside an automated pipeline</li>
+  </ul></div>
+  <div class="card"><h3>Setup</h3><ol>
+    <li>Pick a real or sample repository</li>
+    <li>Install the Claude Code CLI</li>
+  </ol><h3>Build Steps</h3><ol>
+    <li>Create a project-level CLAUDE.md with your team's coding standards; verify a fresh clone picks it up automatically</li>
+    <li>Create at least two .claude/rules/ files with YAML frontmatter path scoping (e.g. paths: ["**/*.test.tsx"]) and confirm each loads only for matching files</li>
+    <li>Build a project-scoped custom slash command in .claude/commands/</li>
+    <li>Build a Skill using context: fork so its output doesn't pollute the main conversation</li>
+    <li>Run the same task twice — once as a single-file, well-scoped change, once as a multi-file architectural change — using direct execution for the first and plan mode for the second; note where plan mode actually changed the outcome</li>
+    <li>Add a CI pipeline step that runs Claude Code with the -p flag and --output-format json, posting structured findings as inline PR comments</li>
+    <li>On a second CI run against updated commits, feed in the prior review's findings so only new or unresolved issues are flagged</li>
+  </ol></div>
+  <div class="card"><h3>Self-Check — Tick Off as You Verify</h3><ul class="checks">
+    <li>Does a completely fresh clone of the repo pick up your CLAUDE.md without any manual step?</li>
+    <li>Do your path-scoped rules load only when you edit a matching file, and stay silent otherwise?</li>
+    <li>Does your CI step complete without hanging on interactive input?</li>
+    <li>Does your second CI run avoid re-posting comments on issues already flagged in the first?</li>
+  </ul></div>
+  <div class="solution"><h3>Solution <span class="badge">Reference</span></h3>
+  <h4>CLAUDE.md (project scope, committed)</h4>
+<pre># Team standards
+- TypeScript strict. No \`any\` unless a comment names the boundary.
+- Tests live next to source as *.test.tsx and must cover the change.
+- Do not add dependencies without saying why in the PR body.
+
+# Hierarchy
+# ~/.claude/CLAUDE.md         user scope (personal shortcuts only)
+# ./CLAUDE.md                 project scope (this file, travels with a fresh clone)
+# ./packages/api/CLAUDE.md    directory scope, loaded only when working there</pre>
+  <h4>.claude/rules/tests.md</h4>
+<pre>---
+paths: ["**/*.test.tsx", "**/*.test.ts"]
+---
+When editing tests: use the existing render helper, no snapshot-only tests.</pre>
+  <h4>.claude/rules/api.md</h4>
+<pre>---
+paths: ["packages/api/**"]
+---
+API handlers validate input with packages/api/schemas. Do not parse req.body ad hoc.</pre>
+  <h4>.claude/commands/review-diff.md</h4>
+<pre>---
+description: Review the current git diff against team standards
+---
+Review git diff against CLAUDE.md. Return only actionable findings:
+file, line, severity (blocker|nit), and the specific change. Do not restate the diff.</pre>
+  <h4>.claude/skills/architecture-scan/SKILL.md</h4>
+<pre>---
+name: architecture-scan
+description: Map which modules a change will touch. Use before multi-file refactors.
+context: fork
+---
+List affected packages, public types, and tests. Return a short plan. Do not edit files.</pre>
+  <p>Single-file prop rename: direct execution. Splitting a module across packages: plan mode. Write down what the plan caught that a direct edit would have missed (usually a caller or a circular import).</p>
+  <h4>.github/workflows/claude-review.yml</h4>
+<pre>name: claude-review
+on:
+  pull_request:
+    types: [opened, synchronize]
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Prior findings
+        env: { GH_TOKEN: \${{ secrets.GITHUB_TOKEN }} }
+        run: |
+          gh api repos/\${{ github.repository }}/issues/\${{ github.event.pull_request.number }}/comments \\
+            --jq '[.[] | select(.body|startswith("CLAUDE_REVIEW_JSON"))] | last | .body' \\
+            > prior.txt || true
+      - name: Review
+        env: { ANTHROPIC_API_KEY: \${{ secrets.ANTHROPIC_API_KEY }} }
+        run: |
+          claude -p "Review the PR diff. Prior findings are in prior.txt.
+          Return JSON {findings:[{file,line,severity,summary,fingerprint}]}.
+          Omit any fingerprint already in prior.txt." \\
+            --output-format json --permission-mode bypassPermissions > review.json
+      - name: Post only new findings
+        env: { GH_TOKEN: \${{ secrets.GITHUB_TOKEN }} }
+        run: python3 scripts/post_review.py review.json prior.txt</pre>
+<pre># scripts/post_review.py — skip fingerprints already in prior.txt, then
+# store the new set in a PR comment that starts with CLAUDE_REVIEW_JSON
+# so the next run can read it. -p plus a non-interactive permission mode
+# is what stops CI hanging on a prompt.</pre>
+  </div>`;
+
+content.d4 = `
+  <div class="hero"><div class="eyebrow">Domain 4 · Prompt Engineering &amp; Structured Output</div>
+  <h2>Build a Structured Data Extraction Pipeline</h2>
+  <p>Exam weight: 20% · Estimated time: 4–5 hours</p></div>
+  <div class="card"><h3>Problem Statement</h3>
+  <p>A client needs structured line-item data extracted from unstructured documents — invoices, contracts, or similar — with validated totals and confidence-based routing to human review for anything uncertain.</p></div>
+  <div class="card"><h3>What This Proves You Can Do</h3><ul>
+    <li>Enforce structured output using tool_use and JSON schemas, not prompt instructions alone</li>
+    <li>Apply few-shot prompting to handle ambiguous or varied-format input</li>
+    <li>Implement validation, retry, and feedback loops for extraction quality</li>
+    <li>Design a batch-processing strategy appropriate to latency and cost constraints</li>
+  </ul></div>
+  <div class="card"><h3>Setup</h3><ol>
+    <li>Choose a document type to extract from (invoices, contracts, or similar) and gather 10–15 varied sample documents</li>
+  </ol><h3>Build Steps</h3><ol>
+    <li>Define an extraction tool with a JSON schema: mark fields that may not exist in every document as optional/nullable, and confirm the model returns null instead of inventing a value</li>
+    <li>Add an enum field using an "other" + free-text detail pattern for categories you can't fully enumerate in advance</li>
+    <li>Implement a validation-retry loop: on a semantic error (e.g. line items that don't sum to the stated total), send the document, the failed extraction, and the specific error back for correction</li>
+    <li>Add 2–4 few-shot examples covering your most ambiguous or structurally varied documents</li>
+    <li>Design a batch-processing path using the Message Batches API for a large (100+ document), latency-tolerant run, and correlate failures by custom_id so only failed documents are resubmitted</li>
+    <li>Add field-level confidence scores to your extraction output, and route anything below a threshold to a human-review queue</li>
+  </ol></div>
+  <div class="card"><h3>Self-Check — Tick Off as You Verify</h3><ul class="checks">
+    <li>When a field is genuinely missing from the source, does your pipeline return null, or does it fabricate a plausible-looking value?</li>
+    <li>Does your retry loop correctly distinguish a fixable formatting error from information that simply isn't in the source document (where retrying won't help)?</li>
+    <li>Does your batch job resubmit only the documents that actually failed, not the whole set?</li>
+  </ul></div>
+  <div class="solution"><h3>Solution <span class="badge">Reference</span></h3>
+  <p>Structure is forced with tool_choice, not a “reply in JSON” instruction. Python, not the model, decides whether a mismatch is retryable.</p>
+  <h4>extract.py</h4>
+<pre>SCHEMA = {
+  "type": "object", "additionalProperties": False,
+  "properties": {
+    "vendor": {"type": ["string", "null"]},
+    "invoice_number": {"type": ["string", "null"]},
+    "currency": {"type": ["string", "null"]},
+    "category": {"enum": ["goods", "services", "subscription", "other"]},
+    "category_detail": {"type": ["string", "null"]},
+    "line_items": {"type": "array", "items": {"type": "object", "properties": {
+      "description": {"type": "string"},
+      "qty": {"type": ["number", "null"]},
+      "amount": {"type": "number"},
+      "confidence": {"type": "number"}
+    }, "required": ["description", "amount", "confidence"]}},
+    "stated_total": {"type": ["number", "null"]},
+    "field_confidence": {"type": "object"}
+  },
+  "required": ["vendor", "invoice_number", "category", "line_items", "stated_total"]
+}
+FEW_SHOT = """
+1) No PO number printed -> invoice_number null. Do not invent one.
+2) "Consulting retainer" -> category services.
+3) "Booth build, event" -> category other, category_detail "event production".
+4) Amount-only row -> qty null.
+"""
+
+def call(client, document, feedback=None):
+    user = "Document:\\n" + document
+    if feedback:
+        user += "\\nPrevious extraction failed:\\n" + feedback + \\
+                "\\nIf the fact is not in the source, set the field null."
+    msg = client.messages.create(
+        model="claude-sonnet-4-5", max_tokens=2000,
+        system="Extract by calling submit_invoice. " + FEW_SHOT,
+        tools=[{"name": "submit_invoice", "description": "Submit the extraction.", "input_schema": SCHEMA}],
+        tool_choice={"type": "tool", "name": "submit_invoice"},
+        messages=[{"role": "user", "content": user}],
+    )
+    return next(b.input for b in msg.content if b.type == "tool_use")
+
+def validate(data):
+    if data["category"] == "other" and not data.get("category_detail"):
+        return "fixable", "category is other but category_detail is empty"
+    total = data.get("stated_total")
+    if total is None:
+        return "not_in_source", "no total in the source; do not retry to invent one"
+    summed = round(sum(li["amount"] for li in data["line_items"]), 2)
+    if abs(summed - total) > 0.05:
+        return "fixable", f"line items sum to {summed}, stated_total is {total}"
+    return None, None
+
+def extract_one(client, document, attempts=2):
+    feedback = None
+    last = None
+    for _ in range(attempts):
+        last = call(client, document, feedback)
+        kind, message = validate(last)
+        if kind is None:
+            return {"status": "ok", "data": last}
+        if kind == "not_in_source":
+            return {"status": "needs_review", "reason": message, "data": last}
+        feedback = message
+    return {"status": "needs_review", "reason": feedback, "data": last}
+
+def route(result, threshold=0.7):
+    data = result["data"]
+    low = [k for k, v in (data.get("field_confidence") or {}).items() if v &lt; threshold]
+    if result["status"] != "ok" or low:
+        return "human_review"
+    return "auto_accept"</pre>
+  <h4>Batch — resubmit only failures, keyed by custom_id</h4>
+<pre>def batch_requests(docs):
+    # docs: document_id -> text. custom_id is the document id.
+    return [{"custom_id": cid, "params": {
+        "model": "claude-sonnet-4-5", "max_tokens": 2000,
+        "tools": [{"name": "submit_invoice", "input_schema": SCHEMA}],
+        "tool_choice": {"type": "tool", "name": "submit_invoice"},
+        "messages": [{"role": "user", "content": text}],
+    }} for cid, text in docs.items()]
+# failed_ids = set(docs) - succeeded_ids
+# next batch = batch_requests({i: docs[i] for i in failed_ids})</pre>
+  <p class="note">Self-check with an invoice that has no number and no total. A made-up INV-1001 fails the assignment. A sum that is off by a tax line is fixable and is retried once with the failed JSON attached. A missing total is not_in_source and goes to review with no second model call.</p>
+  </div>`;
+
+content.d5 = `
+  <div class="hero"><div class="eyebrow">Domain 5 · Context Management &amp; Reliability</div>
+  <h2>Build a Long-Conversation Support Agent with Escalation Logic</h2>
+  <p>Exam weight: 15% · Estimated time: 3–4 hours</p></div>
+  <div class="card"><h3>Problem Statement</h3>
+  <p>Build a customer-support resolution agent — using MCP tools such as get_customer, lookup_order, process_refund, and escalate_to_human — that stays reliable across long, multi-issue conversations and knows when to hand off to a person instead of guessing.</p></div>
+  <div class="card"><h3>What This Proves You Can Do</h3><ul>
+    <li>Manage conversation context to preserve critical information across long interactions</li>
+    <li>Design effective escalation and ambiguity-resolution patterns</li>
+    <li>Apply programmatic enforcement where prompt instructions alone aren't reliable enough</li>
+    <li>Implement error propagation that gives a coordinator or reviewer enough context to recover</li>
+  </ul></div>
+  <div class="card"><h3>Setup</h3><ol>
+    <li>Define or reuse a small set of MCP tools: get_customer, lookup_order, process_refund, escalate_to_human</li>
+  </ol><h3>Build Steps</h3><ol>
+    <li>Extract transactional facts (order numbers, amounts, dates) into a persistent "case facts" block carried in every prompt turn, kept separate from any summarized history</li>
+    <li>Trim verbose tool outputs to only the fields actually relevant to the conversation before they accumulate in context</li>
+    <li>Add a programmatic prerequisite that blocks process_refund until get_customer has returned a verified customer ID — do not rely on prompt instructions alone for this</li>
+    <li>Write explicit escalation criteria into the system prompt, with few-shot examples: an explicit customer request for a human, a policy gap or ambiguity, or genuine inability to make progress</li>
+    <li>Test a message that raises two or more concerns at once — confirm the agent decomposes and addresses each rather than answering only the first</li>
+    <li>Simulate a tool timeout mid-conversation — verify the error handling returns structured context (failure type, what was attempted, partial results) instead of a silent or generic failure</li>
+  </ol></div>
+  <div class="card"><h3>Self-Check — Tick Off as You Verify</h3><ul class="checks">
+    <li>After 15+ conversation turns, does the agent still have the correct order amount and customer details, or has it drifted or summarized them away?</li>
+    <li>Does it escalate immediately when a customer explicitly asks for a human, without first attempting to solve it anyway?</li>
+    <li>Does it refuse to process a refund before identity is verified — every time, not just usually?</li>
+  </ul></div>
+  <div class="solution"><h3>Solution <span class="badge">Reference</span></h3>
+  <p>Case facts are a Python dict rewritten into the system prompt every turn. The summary never holds amounts. process_refund is rejected in code unless verified is true.</p>
+  <h4>support_agent.py</h4>
+<pre>import json
+CASE_FIELDS = ("customer_id", "verified", "order_id", "amount", "currency", "order_date")
+
+SYSTEM = """You are a support resolver. Address every concern in the message, in order.
+Escalate immediately — call escalate_to_human and stop — when:
+- the customer asks for a human, agent, or manager (do not try to solve it first)
+- policy does not cover the request
+- you cannot make progress after one failed tool retry
+Few-shot:
+User: "Just get me a person." -> escalate_to_human only.
+User: "Refund order 1009 and also where is order 1008?" -> handle both.
+Never invent an order amount. Amounts come only from CASE FACTS."""
+
+def render_system(case, summary):
+    return SYSTEM + "\\n\\nCASE FACTS (authoritative):\\n" + json.dumps(case) + \\
+           "\\n\\nHISTORY SUMMARY (no amounts):\\n" + summary
+
+def trim_tool(name, payload):
+    if name == "lookup_order":
+        return {k: payload.get(k) for k in ("order_id", "amount", "currency", "status", "order_date")}
+    if name == "get_customer":
+        return {k: payload.get(k) for k in ("customer_id", "verified", "email_masked")}
+    return {"ok": payload.get("ok"), "error": payload.get("error")}
+
+def dispatch(name, args, case, tools):
+    if name == "process_refund" and not case.get("verified"):
+        return {"ok": False, "error": {
+            "failure_type": "prerequisite",
+            "attempted": "process_refund",
+            "partial_results": [],
+            "description": "Blocked: get_customer has not returned a verified customer_id.",
+            "is_retryable": False,
+        }}
+    try:
+        return tools[name](**args)
+    except TimeoutError:
+        return {"ok": False, "error": {
+            "failure_type": "timeout",
+            "attempted": name + "(" + str(args) + ")",
+            "partial_results": [],
+            "is_retryable": True,
+        }}
+
+def asks_for_human(text):
+    t = text.lower()
+    return any(p in t for p in ("real person", "human", "manager", "talk to someone"))
+
+def turn(client, case, summary, history, user_text, tools):
+    if asks_for_human(user_text):
+        dispatch("escalate_to_human", {"reason": "explicit human request"}, case, tools)
+        return case, summary, "Connecting you to a person now."
+    history.append({"role": "user", "content": user_text})
+    client.messages.create(
+        model="claude-sonnet-4-5", max_tokens=800,
+        system=render_system(case, summary),
+        tools=TOOL_SCHEMAS,
+        messages=history[-8:],
+    )
+    # tool loop: trim_tool, write kept fields back into case, then dispatch
+    return case, summary, "reply"</pre>
+  <h4>Self-check tests</h4>
+<pre>def test_refund_blocked():
+    out = dispatch("process_refund", {"order_id": "1009"}, {"verified": None}, tools)
+    assert out["error"]["failure_type"] == "prerequisite"
+
+def test_facts_survive_summary():
+    case = {"order_id": "1009", "amount": 42.5, "currency": "USD", "verified": True,
+            "customer_id": "C1", "order_date": "2026-01-02"}
+    summary = "Customer asked about a late package. " * 20
+    assert "42.5" in render_system(case, summary)
+    assert "42.5" not in summary</pre>
+  <p class="note">After 15 chat turns, ask for the order amount. It must match CASE FACTS. If the model quotes another number, the summary leaked an amount or the case block was not reattached that turn.</p>
+  </div>`;
+
+const nav = document.getElementById("nav");
+const main = document.getElementById("main");
+PAGES.forEach(p => {
+  const b = document.createElement("button");
+  b.dataset.id = p.id;
+  b.innerHTML = '<span class="dot"></span><span>' + p.title + (p.sub ? '<small>' + p.sub + '</small>' : '') + '</span>';
+  b.onclick = () => show(p.id);
+  nav.appendChild(b);
+});
+function doneSet() { return new Set(JSON.parse(localStorage.getItem("ccar-done") || "[]")); }
+function paintProgress() {
+  const n = [...doneSet()].filter(id => id !== "overview").length;
+  document.getElementById("progLabel").textContent = n + " OF 5 COMPLETE";
+  document.getElementById("progBar").style.width = (n / 5 * 100) + "%";
+  document.querySelectorAll("#nav button").forEach(b => {
+    const on = doneSet().has(b.dataset.id);
+    const dot = b.querySelector(".dot");
+    dot.style.background = on ? "#7ddec8" : "transparent";
+    dot.style.borderColor = on ? "#7ddec8" : "rgba(255,255,255,.45)";
+  });
+}
+function show(id) {
+  const idx = PAGES.findIndex(p => p.id === id);
+  const prev = PAGES[idx - 1], next = PAGES[idx + 1];
+  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.id === id));
+  const mark = id === "overview" ? "" : '<button class="mark" id="markBtn">' + (doneSet().has(id) ? "Completed" : "Mark assignment complete") + '</button>';
+  main.innerHTML = '<article class="page">' + content[id] +
+    '<div class="pager"><button id="prevBtn"' + (prev ? "" : " disabled") + '>' + (prev ? "← " + prev.title.split("·")[0] : "") + '</button><span>' + mark + '</span><button id="nextBtn"' + (next ? "" : " disabled") + '>' + (next ? next.title.split("·")[0] + " →" : "") + '</button></div></article>';
+  if (prev) document.getElementById("prevBtn").onclick = () => show(prev.id);
+  if (next) document.getElementById("nextBtn").onclick = () => show(next.id);
+  const mb = document.getElementById("markBtn");
+  if (mb) mb.onclick = () => {
+    const s = doneSet(); s.add(id);
+    localStorage.setItem("ccar-done", JSON.stringify([...s]));
+    mb.textContent = "Completed"; paintProgress();
+  };
+  location.hash = id; paintProgress(); window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", () => { const id = location.hash.slice(1); if (content[id]) show(id); });
+show(content[location.hash.slice(1)] ? location.hash.slice(1) : "overview");
+</script>
+</body>
+</html>

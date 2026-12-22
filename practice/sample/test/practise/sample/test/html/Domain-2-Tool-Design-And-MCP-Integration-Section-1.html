@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Domain 2 - Tool Design &amp; MCP Integration | CCAR-F Certification</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{--ink:#003b4b;--teal:#0a7e8c;--bg:#eef2f5;--line:#dfe7ec;--body:#2b3b42}
+body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--body);line-height:1.6;font-size:15px}
+code{font-family:Consolas,Menlo,monospace;font-size:.86em;background:#e3f3f5;color:#0b5566;padding:1px 6px;border-radius:4px}
+a{color:#1e6fa8}
+/* sidebar */
+.sidebar{position:fixed;inset:0 auto 0 0;z-index:30;width:315px;background:var(--ink);overflow-y:auto;color:#d0e0e6;transition:transform .25s;scrollbar-width:thin;scrollbar-color:#237083 var(--ink)}
+.side-h{padding:19px 18px 14px}
+.brand{color:#a6bec6;font-size:12px;font-weight:700;letter-spacing:.4px;margin-bottom:9px}
+.dt{color:#f1f7fa;font-size:16px;line-height:21px;font-weight:700;margin-bottom:9px}
+.badges{display:flex;gap:9px;flex-wrap:wrap}
+.badge{padding:5px 13px;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap;color:#fff}
+.b1{background:#464bc1}.b2{background:#00a5b2}
+.ov{margin-top:24px;padding:12px 18px;background:#034657;color:#91abb5;font-size:12px;font-weight:700;letter-spacing:.8px}
+.sec{padding-top:17px}.sec:last-child{padding-bottom:25px}
+.st{padding:0 18px;margin-bottom:10px;color:#91aeb8;font-size:12px;font-weight:700;letter-spacing:.7px}
+.nav{display:flex;align-items:center;gap:12px;min-height:35px;padding:8px 30px 8px 30px;border-left:3px solid transparent;color:#c3d7df;font-size:13px;line-height:18px;text-decoration:none}
+.nav:hover{background:#075263;color:#fff}
+.nav.active{background:#07596a;border-left-color:#00a9b8;color:#f1f7fa;font-weight:700}
+.nav i{font-style:normal;width:14px;text-align:center;font-size:12px}
+/* shell */
+.content{margin-left:315px;min-height:100vh}
+.menu{display:none;position:fixed;top:10px;left:10px;z-index:40;border:0;border-radius:8px;background:var(--ink);color:#fff;font-size:20px;width:42px;height:42px;cursor:pointer}
+.ovl{display:none;position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45)}
+header.top{background:var(--ink);color:#fff;padding:34px max(4vw,24px) 30px}
+header.top .eb{color:#a6bec6;font-size:12px;font-weight:700;letter-spacing:.8px;margin-bottom:10px}
+header.top h1{font-size:clamp(24px,3.4vw,36px);line-height:1.2;margin-bottom:14px}
+.plabel{max-width:960px;margin:0 auto;padding:18px 18px 0;display:flex;align-items:center;gap:12px;color:#5d7780;font-size:12px;font-weight:700}
+.plabel span{background:#dbe7ec;color:#0b4a5d;padding:4px 12px;border-radius:999px;white-space:nowrap}
+.plabel em{font-style:normal;font-weight:600;font-size:13px}
+.plabel:after{content:"";flex:1;height:1px;background:#cfdde3}
+.pg{max-width:960px;margin:0 auto;padding:18px}
+.end{text-align:center;padding:26px 16px 40px;color:#64767b;font-size:13px}
+/* page parts */
+.pt{font-size:26px;line-height:1.25;color:var(--ink);margin:14px 0 4px}
+.sub{color:var(--teal);font-size:13.5px;font-weight:600;margin-bottom:14px}
+.pill{display:inline-block;font-size:12px;font-weight:600;color:#b4540a;background:#fff2dc;border:1px solid #f4c27a;border-radius:999px;padding:3px 12px;margin-bottom:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px 28px;margin-bottom:20px;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.card h3,.h3{font-size:16px;color:#0b6a79;margin-bottom:12px}
+.card p{margin-bottom:10px}
+.card ol{margin:0 0 12px 22px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0 14px}
+th{background:var(--ink);color:#fff;text-align:left;font-size:11.5px;letter-spacing:.4px;padding:11px 12px;text-transform:uppercase}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#f7fafb}
+.tw{overflow-x:auto}
+pre{background:#0f1b2a;color:#e8eef5;border-radius:10px;padding:18px 20px;font:12.5px/1.6 Consolas,Menlo,monospace;overflow-x:auto;margin:10px 0 14px}
+pre .c{color:#fff;font-weight:700}pre mark{background:#1d3b4d;color:#e8eef5;padding:0 2px}
+.co{border-left:4px solid;border-radius:8px;padding:12px 16px;margin:12px 0;font-size:14px}
+.key{background:#fff8e1;border-color:#f2a81d}.key b:first-child{color:#c2620a}
+.tip{background:#e6f2fb;border-color:#2d86c9}.tip b:first-child{color:#1a5f98}
+.bad{background:#ffeeea;border-color:#ee6a5a}.bad b:first-child{color:#c23a2b}
+.dots{background:#ece8f7;border-color:#5a4fcf;font-size:13.5px}.dots .l{font-size:11.5px;font-weight:700;letter-spacing:.5px;color:#4b45a8;margin-bottom:4px;text-transform:uppercase}
+.nb,.sc{position:relative;border-radius:12px;padding:22px 20px 14px;margin:22px 0 14px;font-size:14px}
+.nb{background:#fff8e1;border:1px solid #f1d98a}.sc{background:#eef9fa;border:1px solid #1b9aa8}
+.nb:before,.sc:before{position:absolute;top:-11px;left:16px;font-size:10.5px;font-weight:700;letter-spacing:.5px;padding:3px 12px;border-radius:999px;color:#fff;text-transform:uppercase}
+.nb:before{content:"📝 Architect's Notebook";background:#f2a81d}.sc:before{content:"🎬 Production Scenario";background:#0f9aa8}
+.sc p{margin-bottom:9px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;border:1px solid #cbd9df;border-radius:12px;overflow:hidden;margin-bottom:20px;font-size:13.5px}
+.cmp>div{padding:16px 18px}.cmp .n{background:#ffeeea}.cmp .y{background:#e3f6ea}
+.cmp h4{font-size:11.5px;letter-spacing:.5px;margin-bottom:6px;text-transform:uppercase}.n h4{color:#d4483a}.y h4{color:#1b8a55}
+details{border:1px solid #cfdbe1;border-radius:10px;margin:10px 0;background:#fff}
+summary{cursor:pointer;padding:13px 16px;font-weight:600;font-size:14px;color:var(--ink);list-style:none;display:flex;justify-content:space-between}
+summary:after{content:"▶";font-size:11px;transition:transform .15s}details[open] summary:after{transform:rotate(90deg)}
+summary::-webkit-details-marker{display:none}
+details>div{padding:0 16px 14px;font-size:14px}
+.hero{background:linear-gradient(180deg,#e4f5f7,#fff);border:1px solid #bfe3e8;border-radius:14px;padding:26px;text-align:center;margin-bottom:20px}
+.hero .badges{justify-content:center;margin-bottom:14px}.hero .b1{background:#464bc1}.hero .b2{background:#0f7d8a}
+.hero h2{font-size:30px;color:var(--ink)}.hero p.s{color:var(--teal);font-weight:600;font-size:14px;margin:6px 0 20px}
+.tasks{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left}
+.task{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;font-size:13px}.task b{color:#0b6a79}
+.vgrid,.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:6px}
+.v{display:block;border:1px solid #cfdbe1;border-radius:10px;overflow:hidden;text-decoration:none;color:inherit;background:#fff}
+.v .th{height:66px;background:#141b34;display:flex;align-items:center;justify-content:center;position:relative}
+.v .th b{width:34px;height:34px;border-radius:50%;background:#eceff3;color:#141b34;display:grid;place-items:center;font-size:13px}
+.v .th s{position:absolute;right:8px;bottom:6px;background:#000;color:#fff;font-size:10.5px;padding:1px 6px;border-radius:4px;text-decoration:none}
+.v div.tx{padding:10px 12px}.tx strong{display:block;font-size:13px;color:#1a2b33}.tx small{font-size:11.5px;color:#6b7b82}
+.r{display:flex;gap:10px;border:1px solid #cfdbe1;border-radius:10px;padding:12px;text-decoration:none;color:inherit;background:#fff}
+.r span{font-size:18px;opacity:.6}.r strong{display:block;font-size:13px;color:#1a2b33}.r small{font-size:11.5px;color:#6b7b82}
+.v:hover,.r:hover{border-color:#0a7e8c}
+.chk{background:#e3f6ea;border:1px solid #9bd7b4;border-radius:10px;padding:14px 18px;text-align:center;font-size:14px;margin-bottom:20px}.chk b{display:block;color:#17794c}
+.src{margin-top:4px;font-size:12.5px}.src ul{list-style:none;margin:6px 0 0;word-break:break-all}.src li{margin-bottom:3px}
+@media(max-width:900px){.sidebar{transform:translateX(-100%);width:min(315px,86vw)}body.open .sidebar{transform:none}body.open .ovl{display:block}.content{margin-left:0}.menu{display:block}header.top{padding-left:64px}.tasks,.vgrid,.rgrid,.cmp{grid-template-columns:1fr}.card{padding:18px}}
+@media print{.sidebar,.menu,.ovl{display:none!important}.content{margin:0}body{background:#fff}.pgw{break-after:page}.plabel{display:none}}
+</style>
+</head>
+<body>
+<button class="menu" id="menu" aria-label="Open navigation">&#9776;</button><div class="ovl" id="ovl"></div>
+
+<aside class="sidebar" id="sb" aria-label="Course navigation">
+<div class="side-h"><div class="brand">CCAR-F CERTIFICATION</div><div class="dt">Domain 2: Tool Design &amp; MCP Integration</div><div class="badges"><span class="badge b1">📖 Deep Reading</span><span class="badge b2">18% · ~11 Qs</span></div></div>
+<div class="ov">OVERVIEW</div>
+<a class="nav" href="#guide"><i>📋</i>Reading Guide</a>
+<div class="sec"><div class="st">1 - TOOL DESCRIPTIONS</div>
+<a class="nav" href="#routing"><i>📘</i>Descriptions as Routing</a>
+<a class="nav" href="#anatomy"><i>⚙️</i>Anatomy of a Good Description</a>
+<a class="nav" href="#misrouting"><i>🎯</i>Misrouting Anti-Patterns</a>
+<a class="nav" href="#beforeafter"><i>🔬</i>The Before/After Fix</a>
+<a class="nav" href="#res1"><i>📚</i>Watch &amp; Read Resources</a></div>
+<div class="sec"><div class="st">2 - ERROR HANDLING</div>
+<a class="nav" href="#structured"><i>📘</i>Structured Error Responses</a>
+<a class="nav" href="#iserror"><i>⚙️</i>The is_error Flag &amp; Categories</a>
+<a class="nav" href="#recovery"><i>🎯</i>Recovery Logic Patterns</a>
+<a class="nav" href="#silent"><i>🔬</i>Silent Failure Debugging</a>
+<a class="nav" href="#res2"><i>📚</i>Watch &amp; Read Resources</a></div>
+<div class="sec"><div class="st">3 - MCP ARCHITECTURE</div>
+<a class="nav" href="#primitives"><i>📘</i>Three Primitives</a>
+<a class="nav" href="#scoping"><i>⚙️</i>Config Scoping &amp; tool_choice</a>
+<a class="nav" href="#projuser"><i>🎯</i>Project vs User Scope</a>
+<a class="nav" href="#missing"><i>🔬</i>The Missing Tools Bug</a>
+<a class="nav" href="#res3"><i>📚</i>Watch &amp; Read Resources</a></div>
+<div class="sec"><div class="st">4 - BUILT-IN TOOLS &amp; SCHEMA</div>
+<a class="nav" href="#grep"><i>📘</i>Grep vs Glob vs Read</a>
+<a class="nav" href="#schema"><i>⚙️</i>JSON Schema Design</a>
+<a class="nav" href="#nullable"><i>🎯</i>Required vs Nullable Fields</a>
+<a class="nav" href="#failures"><i>🔬</i>Schema Failure Patterns</a>
+<a class="nav" href="#res4"><i>📚</i>Watch &amp; Read Resources</a></div>
+</aside>
+
+<div class="content">
+<header class="top"><div class="eb">CCAR-F CERTIFICATION</div><h1>Domain 2: Tool Design &amp; MCP Integration</h1><div class="badges"><span class="badge b1">📖 Deep Reading</span><span class="badge b2">18% · ~11 Qs</span></div></header>
+
+<!-- ============ PAGE 1 ============ -->
+<section class="pgw" id="page-1"><div class="plabel"><span>Page 1 of 5</span><em>Overview &amp; Reading Guide</em></div><div class="pg">
+<div class="hero" id="guide">
+<div class="badges"><span class="badge b2">Domain 2 · 18% of Exam · ~11 of 60 Questions</span><span class="badge b1">📖 Deep Reading Companion</span></div>
+<h2>Tool Design &amp; MCP Integration</h2><p class="s">How to define tools Claude can select accurately, handle errors correctly, and integrate via MCP</p>
+<div class="tasks">
+<div class="task"><b>Task 2.1</b> — Design tool interfaces with descriptions precise enough that Claude consistently picks the right tool, even when two tools look similar</div>
+<div class="task"><b>Task 2.2</b> — Implement structured error responses with <code>is_error</code>, <code>errorCategory</code>, and <code>isRetryable</code> that enable intelligent agent recovery</div>
+<div class="task"><b>Task 2.3</b> — Distribute tools across agents (4-5 per agent) and configure <code>tool_choice</code> modes to constrain selection</div>
+<div class="task"><b>Task 2.4</b> — Configure MCP servers at project scope (<code>.mcp.json</code>) vs user scope (<code>~/.claude.json</code>) with correct credential handling</div>
+<div class="task"><b>Task 2.5</b> — Select the correct Claude Code built-in tool (Grep vs Glob vs Read vs Edit) and design JSON schemas with nullable fields to prevent fabrication</div>
+</div></div>
+<div class="card"><h3>📗 Reading Guide</h3><div class="tw"><table><tr><th>Task statement</th><th>Concept group</th><th>Exam heat</th></tr>
+<tr><td>2.1 — Tool Interface Design</td><td>1 · Tool Descriptions</td><td>🔥🔥🔥 High</td></tr>
+<tr><td>2.2 — Structured Error Responses</td><td>2 · Error Handling</td><td>🔥🔥 Medium</td></tr>
+<tr><td>2.3 — Tool Distribution &amp; Selection</td><td>1 + 3 · Cross-concept</td><td>🔥🔥🔥 High</td></tr>
+<tr><td>2.4 — MCP Server Configuration</td><td>3 · MCP Architecture</td><td>🔥🔥 Medium</td></tr>
+<tr><td>2.5 — Built-in Tools &amp; Schema</td><td>4 · Built-in Tools</td><td>🔥🔥🔥 High</td></tr></table></div>
+<p>⏱️ <b>Estimated reading time:</b> 40-55 minutes · With videos: +90 minutes</p></div>
+</div></section>
+
+<!-- ============ PAGE 2: CONCEPT 1 ============ -->
+<section class="pgw" id="page-2"><div class="plabel"><span>Page 2 of 5</span><em>Concept 1 — Tool Descriptions</em></div><div class="pg">
+<h1 class="pt" id="routing">Descriptions as the Routing Mechanism</h1><div class="sub">Task 2.1 — Tool Interface Design</div><span class="pill">●●● High exam frequency</span>
+<div class="card"><p>When Claude receives a list of tools, it has <b>zero access</b> to the source code behind them. It cannot look inside the function, inspect the database, or test what happens when it calls one. The <b>only</b> information Claude uses to decide which tool to call is the tool's <b>description text</b>, <b>parameter names</b>, and <b>parameter descriptions</b>.</p>
+<p>This is the single most important concept in Domain 2: <b>tool descriptions are the decision boundary.</b> They are not documentation for humans — they are routing instructions for the model. Every misrouted tool call traces back to a description that was too vague, too short, or too similar to another tool's description.</p>
+<div class="nb">Think of tool descriptions like address labels on packages. If two packages have nearly identical labels, the mail carrier will mix them up. You don't fix this by hiring a smarter mail carrier — you fix it by writing clearer labels. The same principle applies to Claude and tool descriptions.</div></div>
+<div class="card"><h3>The Five Components of an Effective Description</h3><div class="tw"><table><tr><th>#</th><th>Component</th><th>What it does</th></tr>
+<tr><td>1</td><td><b>Purpose statement</b></td><td>One sentence: what this tool does and when to use it</td></tr>
+<tr><td>2</td><td><b>Input format</b></td><td>Accepted identifier types (email, UUID, numeric ID), with examples</td></tr>
+<tr><td>3</td><td><b>Example queries</b></td><td>2-3 sample requests that would trigger this tool</td></tr>
+<tr><td>4</td><td><b>Boundary statement</b></td><td>"Do NOT use this tool for X — use [other_tool] instead"</td></tr>
+<tr><td>5</td><td><b>Edge cases</b></td><td>What happens with null input, empty results, or partial matches</td></tr></table></div></div>
+<div class="cmp"><div class="n"><h4>✗ Common belief</h4>"Tool descriptions are just API docs for developers reading the code."</div><div class="y"><h4>✓ Exam reality</h4>"Tool descriptions are the <b>primary routing mechanism</b> — they determine whether Claude picks the right tool. They are written <i>for the model</i>, not for humans."</div></div>
+
+<h1 class="pt" id="anatomy">Anatomy of a Good Tool Description</h1><div class="sub">How description quality directly controls selection accuracy</div>
+<div class="card"><h3>Before vs After: A Tool Description Rewrite</h3>
+<p>Here is a real-world pattern the exam tests. Two customer support tools overlap — <code>lookup_customer</code> and <code>lookup_order</code>. With vague descriptions, Claude picks the wrong one ~30% of the time:</p>
+<p><b>❌ Vague (Causes Misrouting)</b></p>
+<pre>{
+  "name": "lookup_customer",
+  "description": "Look up customer information"
+}</pre>
+<p><b>✓ Precise (Fixes Misrouting)</b></p>
+<pre>{
+  "name": "lookup_customer",
+  "description": "Retrieve a customer's profile by email address or customer ID (UUID format: 'cust_xxxx'). Returns name, account status, subscription tier, and contact details. Use for account-level queries like 'what plan is this customer on?' or 'is this account active?'. Do NOT use for order-specific queries — use lookup_order for those."
+}</pre>
+<div class="co key"><b>🔑 Key Insight:</b> The fix has no architectural changes — no new tools, no classifiers, no routing layer. It's <i>the same tool</i> with a better description. The exam always tests whether you recognise that description quality alone fixes misrouting.</div></div>
+<div class="card"><h3>Parameter Descriptions Matter Too</h3>
+<p>Each parameter's <code>description</code> field is also part of the routing signal. Compare:</p>
+<pre><span class="c">// ❌ Bare</span>
+"customer_id": { "type": "string" }
+
+<span class="c">// ✓ Descriptive</span>
+"customer_id": {
+  "type": "string",
+  <mark>"description": "UUID in format 'cust_xxxx' (e.g., 'cust_a1b2c3'). Find this in the customer's profile page or in a previous lookup_customer result."</mark>
+}</pre>
+<div class="nb">A description that tells Claude <i>where to find the value</i> is more useful than one that only says <i>what it is</i>. If Claude knows "find this in the previous lookup result," it can chain tools correctly without explicit orchestration.</div></div>
+<div class="card"><h3>System Prompt Conflicts — A Subtle Trap</h3>
+<p>Even with perfect descriptions, a system prompt can override them. If your system prompt says <code>"Always check customer details first"</code>, the keyword "customer" creates an unintended association that biases Claude toward <code>lookup_customer</code> for every query — even order queries.</p>
+<div class="co bad"><b>⚠️ Anti-Pattern:</b> System prompt keywords that accidentally match tool names. The exam tests this as a scenario where "improved descriptions still don't fix misrouting" — and the answer is always "check for system prompt conflicts."</div></div>
+
+<h1 class="pt" id="misrouting">Misrouting Anti-Patterns</h1><div class="sub">The three wrong answers the exam always offers</div><span class="pill">●●● Core exam trap</span>
+<div class="card"><h3>The Exam Pattern</h3>
+<p>Every D2 misrouting scenario presents the same structure: Claude is calling the wrong tool. The <b>correct answer</b> is always <i>improve the tool descriptions</i>. The three wrong answers follow a predictable pattern:</p>
+<details><summary>Wrong Answer 1: "Add a routing classifier"</summary><div>Adds new infrastructure for a problem that is caused by vague descriptions. The fix is the same tool with a better description — no classifier, no routing layer.</div></details>
+<details><summary>Wrong Answer 2: "Use tool_choice to force selection"</summary><div>Forcing a tool bypasses the problem rather than fixing it, and it removes Claude's ability to choose correctly on other turns. It does not improve the descriptions that cause the misrouting.</div></details>
+<details><summary>Wrong Answer 3: "Reduce to one tool"</summary><div>Removing tools removes capability. The overlap is solved by making each description precise, with boundary statements, not by deleting a tool.</div></details></div>
+<div class="card"><h3>tool_choice Modes — Know the Difference</h3><div class="tw"><table><tr><th>Mode</th><th>Behaviour</th><th>When to use</th></tr>
+<tr><td><code>auto</code></td><td>Claude decides whether to call a tool or respond directly</td><td>Default for most agents — flexible, model-driven</td></tr>
+<tr><td><code>any</code></td><td>Claude <b>must</b> call a tool (any tool) — cannot respond with text only</td><td>When every turn must produce a tool call</td></tr>
+<tr><td><code>tool</code></td><td>Claude <b>must</b> call the specified tool by name</td><td>Single-tool pipelines where the tool is known</td></tr>
+<tr><td><code>none</code></td><td>Claude cannot call any tools — text response only</td><td>Evaluation or analysis-only turns</td></tr></table></div></div>
+<div class="co dots"><div class="l">🔗 Connect the dots</div><b>Domain 1 Link:</b> Tool distribution (4-5 tools per agent) from Domain 1's multi-agent architecture directly reduces misrouting. Fewer tools per agent means less ambiguity in descriptions. The exam tests this cross-domain: "an agent has 18 tools and misroutes 30% of calls" — the answer is always distributing across subagents.</div>
+
+<h1 class="pt" id="beforeafter">The Before/After Fix</h1><div class="sub">A production scenario where description quality is the only variable</div>
+<div class="sc"><p><b>Scenario:</b> A customer support agent has two tools — <code>search_knowledge_base</code> and <code>search_tickets</code>. When users ask "how do I reset my password?", Claude calls <code>search_tickets</code> instead of <code>search_knowledge_base</code> about 40% of the time.</p>
+<p><b>Why:</b> Both descriptions say "search for information." The word "search" is the dominant signal, and "tickets" happens to match "how-to" queries because tickets often contain resolution steps.</p>
+<p><b>Fix:</b> Rewrite <code>search_knowledge_base</code> to say: "Search how-to articles, FAQs, and product documentation for self-service solutions. Use when the user asks a general question about features, setup, or troubleshooting." Rewrite <code>search_tickets</code> to say: "Search existing support tickets by ticket ID or customer email. Use when the user references a specific open case or needs status on a previous issue. Do NOT use for general how-to questions."</p>
+<p><b>Result:</b> Selection accuracy goes from ~60% to 95%+ — with zero architectural changes.</p></div>
+<div class="card"><h3>Measurement Protocol</h3><p>The exam expects you to know how to <i>measure</i> improvement, not just assert it. The measurement pattern is:</p>
+<ol><li>Create 10 test queries covering both tools' domains</li><li>Run them against the original descriptions — record accuracy</li><li>Rewrite descriptions using the 5-component framework</li><li>Re-run the same 10 queries — compare accuracy</li><li>The improvement should be measurable without architectural changes</li></ol>
+<div class="co" style="background:#e3f6ea;border-color:#2aa86b"><b style="color:#17794c">✓ Exam Insight:</b> "Measurable improvement without architectural changes" is the key phrase. If an answer option involves adding infrastructure, it's almost certainly wrong for a tool description question.</div></div>
+
+<h1 class="pt" id="res1">Watch &amp; Read: Tool Descriptions</h1><div class="sub">Videos, docs, and community resources for Concept 1</div>
+<div class="card"><h3>🎬 Video Resources</h3><div class="vgrid">
+<a class="v" href="https://www.youtube.com/watch?v=s1j1vTnCKns"><div class="th"><b>▶</b><s>~20 min</s></div><div class="tx"><strong>Ep 06: Tool Descriptions &amp; Misrouting</strong><small>Peace Of Code · Tool selection mechanics, before/after fixes</small></div></a>
+<a class="v" href="https://www.youtube.com/watch?v=eZj6FtTVV58"><div class="th"><b>▶</b><s>~20 min</s></div><div class="tx"><strong>Ep 07: Error Handling &amp; tool_choice</strong><small>Peace Of Code · tool_choice modes, is_error flag, recovery</small></div></a>
+<a class="v" href="https://www.youtube.com/watch?v=-NymqBcFy6E"><div class="th"><b>▶</b><s>~25 min</s></div><div class="tx"><strong>Exam Questions Solved — Bonus Episode</strong><small>Peace Of Code · Real exam traps with explanations</small></div></a>
+<a class="v" href="https://www.youtube.com/watch?v=kY9z4hiH4nk"><div class="th"><b>▶</b><s>~30 min</s></div><div class="tx"><strong>How I Passed CCAR-F — Exam Strategy</strong><small>Community · Real exam experience, study approach</small></div></a></div></div>
+<div class="card"><h3>📖 Reading Resources</h3><div class="rgrid">
+<a class="r" href="https://aicertguides.com/learn/2-tool-design-mcp/2-1-tool-schema-design"><span>📄</span><div><strong>Task 2.1 — Tool Interface Design</strong><small>Claude Certification Guide · Description anatomy, boundary statements</small></div></a>
+<a class="r" href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"><span>📄</span><div><strong>Define Tools — Official Docs</strong><small>Anthropic · Schema spec, description best practices, input_examples</small></div></a>
+<a class="r" href="https://claudecertifications.com/claude-certified-architect/domains/tool-design-mcp"><span>📄</span><div><strong>D2 Domain Guide</strong><small>claudecertifications.com · Anti-patterns, 25 practice questions</small></div></a>
+<a class="r" href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"><span>📄</span><div><strong>Tool Use Overview</strong><small>Anthropic Official · Client vs server tools, pricing, when Claude uses tools</small></div></a></div></div>
+<div class="chk"><b>✅ Concept 1 Checkpoint</b>Can you list the 5 components of an effective tool description? Can you explain why "add a routing classifier" is wrong?</div>
+</div></section>
+
+<!-- ============ PAGE 3: CONCEPT 2 ============ -->
+<section class="pgw" id="page-3"><div class="plabel"><span>Page 3 of 5</span><em>Concept 2 — Error Handling</em></div><div class="pg">
+<h1 class="pt" id="structured">Structured Error Responses</h1><div class="sub">Task 2.2 — How error metadata enables intelligent recovery</div><span class="pill">●●○ Medium exam frequency</span>
+<div class="card"><p>When a tool fails, the response it returns determines whether the agent can recover intelligently or flail blindly. A generic error message like <code>"Operation failed"</code> tells the agent nothing — it doesn't know if it should retry, reformulate, escalate, or give up.</p>
+<p>The exam tests a specific structured error format with three required metadata fields:</p>
+<div class="tw"><table><tr><th>Field</th><th>Type</th><th>Purpose</th></tr>
+<tr><td><code>is_error</code></td><td>boolean</td><td>Explicitly signals this is a failure, not a valid empty result</td></tr>
+<tr><td><code>errorCategory</code></td><td>string enum</td><td>Classifies the error into one of 4 categories (see below)</td></tr>
+<tr><td><code>isRetryable</code></td><td>boolean</td><td>Tells the agent whether retrying the same call might succeed</td></tr></table></div></div>
+<div class="card"><h3>The Four Error Categories</h3><p>Each category maps to a specific recovery action. The exam tests whether you know the correct recovery for each:</p>
+<div class="tw"><table><tr><th>Category</th><th>Meaning</th><th>Recovery action</th><th>Retryable?</th></tr>
+<tr><td><b>transient</b></td><td>Temporary failure — network timeout, rate limit, service unavailable</td><td>Retry with exponential backoff (3 attempts max)</td><td>✓ Yes</td></tr>
+<tr><td><b>validation</b></td><td>Input was malformed — wrong format, missing field, out of range</td><td>Reformulate the input and call again</td><td>✓ Yes (after fixing input)</td></tr>
+<tr><td><b>business</b></td><td>Business logic rejection — insufficient funds, item out of stock</td><td>Escalate to human or report to user</td><td>✗ No</td></tr>
+<tr><td><b>permission</b></td><td>Access denied — missing credentials, insufficient role</td><td>Request elevated credentials or escalate</td><td>✗ No (same credentials)</td></tr></table></div></div>
+
+<h1 class="pt" id="iserror">The is_error Flag &amp; Error Categories</h1><div class="sub">How tool_result blocks communicate failure to the model</div>
+<div class="card"><h3>Anatomy of a Structured Error Response</h3><p>When returning a <code>tool_result</code> in the Messages API, the <code>is_error</code> field signals failure:</p>
+<pre>{
+  "type": "tool_result",
+  "tool_use_id": "toolu_01abc...",
+  <mark>"is_error": true</mark>,
+  "content": {
+    <mark>"errorCategory": "transient"</mark>,
+    <mark>"isRetryable": true</mark>,
+    "message": "Database connection timed out after 5000ms",
+    "attempted": "SELECT * FROM orders WHERE id = 'ORD-1234'"
+  }
+}</pre>
+<p>Compare this to the <b>wrong</b> approach — returning an error as a normal result:</p>
+<pre><span class="c">// ❌ Claude will treat this as a valid response</span>
+{
+  "type": "tool_result",
+  "tool_use_id": "toolu_01abc...",
+  "content": "Error: something went wrong"
+}
+<span class="c">// Claude may tell the user: "The error message says something went wrong"
+// instead of retrying or escalating</span></pre></div>
+<div class="cmp"><div class="n"><h4>✗ Common belief</h4>"An empty result means the tool failed."</div><div class="y"><h4>✓ Exam reality</h4>"An empty result is a <b>valid response</b> — it means 'nothing found.' The <code>is_error</code> flag is the <i>only</i> reliable way to distinguish between 'no results' and 'the tool broke.'"</div></div>
+<div class="nb">The distinction between "no results found" and "the search failed" is one of the most commonly tested traps. Without <code>is_error: true</code>, Claude treats a failed database query the same as a query that correctly returned zero rows — and gives the user a confident "I checked and there are no matches" when the tool never actually checked.</div>
+
+<h1 class="pt" id="recovery">Recovery Logic Patterns</h1><div class="sub">What the exam tests about error handling decisions</div>
+<div class="card"><h3>The Silent Failure Scenario</h3><p>This is the highest-frequency error handling question on the exam:</p>
+<div class="sc"><p><b>Scenario:</b> An agent calls a database tool. The database is temporarily down. The tool returns <code>{ "results": [] }</code> (empty array) without any error flag.</p>
+<p><b>Problem:</b> The tool never actually checked — it failed silently. Claude interpreted the empty result as "no matches" rather than "failed to connect." Claude tells the user: "I checked and there are no matching records."</p>
+<p><b>Fix:</b> Return <code>is_error: true</code> with <code>errorCategory: "transient"</code> so the agent knows to retry instead of reporting false results.</p></div>
+<div class="co bad"><b>⚠️ The "No Results vs Error" Trap:</b> Whenever the exam presents a scenario where the agent gives a confidently wrong answer based on empty data, the answer is <i>always</i> about adding the <code>is_error</code> flag to distinguish "no results found" from "tool failed."</div></div>
+<div class="card"><h3>Error Handling Anti-Patterns</h3><div class="tw"><table><tr><th>Anti-pattern</th><th>Why it fails</th></tr>
+<tr><td>Generic <code>"Error occurred"</code> messages</td><td>Agent cannot determine if retry is appropriate</td></tr>
+<tr><td>Returning errors without <code>is_error: true</code></td><td>Claude treats the error text as a valid response</td></tr>
+<tr><td>Retrying business logic errors</td><td>"Insufficient funds" won't change on retry</td></tr>
+<tr><td>Swallowing errors and returning empty results</td><td>Causes silent failures — the most dangerous pattern</td></tr>
+<tr><td>Including stack traces in error responses</td><td>Leaks implementation details to the model unnecessarily</td></tr></table></div></div>
+<div class="co dots"><div class="l">🔗 Connect the dots</div><b>Domain 1 Link:</b> Error propagation in multi-agent systems (D1) maps directly here. When a subagent's tool fails, the structured error response propagates back to the coordinator, which decides whether to retry, assign to a different subagent, or escalate. Without structured errors, the coordinator has no information to make that decision.</div>
+<div class="card"><h3>Recovery Logic — The Agent Loop Branch</h3><p>An exam scenario may present a code snippet showing how the agent loop should handle each error category. The canonical pattern:</p>
+<pre>if (result.is_error) {
+  switch (result.content.errorCategory) {
+    case "transient":
+      <span class="c">// Retry up to 3 times with exponential backoff</span>
+      await retry(toolCall, { maxAttempts: 3, backoff: "exponential" });
+      break;
+    case "validation":
+      <span class="c">// Ask Claude to reformulate the input</span>
+      messages.push({ role: "user", content: [{
+        type: "tool_result", tool_use_id: id,
+        is_error: true, content: result.content
+      }]});
+      break;
+    case "business":
+      <span class="c">// Escalate — cannot be solved by retrying</span>
+      escalateToHuman(result.content);
+      break;
+    case "permission":
+      <span class="c">// Request elevated credentials</span>
+      requestCredentialUpgrade(result.content);
+      break;
+  }
+}</pre></div>
+<div class="co tip"><b>📋 Exam Tip:</b> The exam does not ask you to <i>write</i> this code. It asks you to <i>identify</i> which recovery action matches which error category. "A tool returns <code>errorCategory: 'validation'</code> — what should the agent do?" → Reformulate the input and retry.</div>
+
+<h1 class="pt" id="silent">Silent Failure Debugging</h1><div class="sub">A production debugging exercise in error classification</div>
+<div class="card"><h3>Error Classification Exercise</h3><p>For each scenario below, identify the correct <code>errorCategory</code> and whether it's retryable:</p>
+<details><summary>Scenario A: API returns HTTP 429 (Rate Limited)</summary><div><b>transient</b> — retryable. Retry with exponential backoff (3 attempts max).</div></details>
+<details><summary>Scenario B: Customer requests refund for item past 30-day window</summary><div><b>business</b> — not retryable. A business-logic rejection won't change on retry; escalate to a human or report to the user.</div></details>
+<details><summary>Scenario C: Tool receives date "2024-13-45" (invalid date)</summary><div><b>validation</b> — retryable after fixing the input. Reformulate the date and call again.</div></details>
+<details><summary>Scenario D: API key lacks "admin" scope for delete operation</summary><div><b>permission</b> — not retryable with the same credentials. Request elevated credentials or escalate.</div></details></div>
+<div class="nb"><b>The key distinction:</b> <b>transient</b> and <b>validation</b> errors are retryable (the former automatically, the latter after fixing input). <b>Business</b> and <b>permission</b> errors are NOT retryable with the same parameters — they require human intervention or credential changes.</div>
+
+<h1 class="pt" id="res2">Watch &amp; Read: Error Handling</h1><div class="sub">Videos and reading for Concept 2</div>
+<div class="card"><h3>🎬 Video Resources</h3><div class="vgrid">
+<a class="v" href="https://www.youtube.com/watch?v=vizgFWixquE"><div class="th"><b>▶</b><s>~20 min</s></div><div class="tx"><strong>Ep 07: Error Handling &amp; tool_choice</strong><small>Peace Of Code · is_error, 4 error categories, recovery</small></div></a>
+<a class="v" href="https://www.youtube.com/watch?v=eZj6FtTVV58"><div class="th"><b>▶</b><s>~39 min</s></div><div class="tx"><strong>Claude Architect Guide in 39 Minutes</strong><small>Community · All domains overview with D2 error section</small></div></a></div></div>
+<div class="card"><h3>📖 Reading Resources</h3><div class="rgrid">
+<a class="r" href="https://aicertguides.com/learn/2-tool-design-mcp/2-2-structured-error-responses"><span>📄</span><div><strong>Task 2.2 — Structured Error Responses</strong><small>Claude Certification Guide · is_error, categories, recovery loops</small></div></a>
+<a class="r" href="https://www.anthropic.com/research/building-effective-agents"><span>📄</span><div><strong>Building Effective Agents</strong><small>Anthropic Engineering · Error handling patterns for agents</small></div></a></div></div>
+</div></section>
+
+<!-- ============ PAGE 4: CONCEPT 3 ============ -->
+<section class="pgw" id="page-4"><div class="plabel"><span>Page 4 of 5</span><em>Concept 3 — MCP Architecture</em></div><div class="pg">
+<h1 class="pt" id="primitives">MCP: Three Primitives</h1><div class="sub">Task 2.4 — Model Context Protocol architecture and configuration</div><span class="pill">●●○ Medium exam frequency</span>
+<div class="card"><p>The <b>Model Context Protocol (MCP)</b> is an open standard for connecting Claude to external data sources and tools. Think of it as a universal adapter — instead of building custom integrations for every system, you build one MCP server and any MCP-compatible client can use it.</p>
+<h3>The Three Primitives</h3><div class="tw"><table><tr><th>Primitive</th><th>What it is</th><th>Analogy</th></tr>
+<tr><td><b>Tools</b></td><td>Executable functions Claude can call (like API endpoints)</td><td>Verbs — actions the agent can perform</td></tr>
+<tr><td><b>Resources</b></td><td>Read-only data Claude can access (like files, database rows)</td><td>Nouns — information the agent can read</td></tr>
+<tr><td><b>Prompts</b></td><td>Reusable prompt templates the server exposes</td><td>Recipes — pre-built instructions for common tasks</td></tr></table></div>
+<div class="co key"><b>🔑 Exam Distinction:</b> Tools are <i>executed</i> (they do something). Resources are <i>read</i> (they provide context). The exam tests whether you know which primitive to use: "The agent needs customer data before making a decision" → Resource. "The agent needs to create a ticket" → Tool.</div></div>
+<div class="card"><h3>MCP Architecture: Host → Client → Server</h3><p>The MCP architecture has three layers:</p>
+<div class="tw"><table><tr><th>Layer</th><th>Role</th><th>Example</th></tr>
+<tr><td><b>Host</b></td><td>The application the user interacts with</td><td>Claude Desktop, Claude Code, an IDE extension</td></tr>
+<tr><td><b>Client</b></td><td>Mediates between the model and MCP servers</td><td>Built into the host — handles connect/negotiate/close</td></tr>
+<tr><td><b>Server</b></td><td>Exposes tools, resources, and prompts via MCP</td><td>A custom server for your issue tracker, database, etc.</td></tr></table></div>
+<p>One host can connect to <b>multiple MCP servers simultaneously</b>. Claude Code discovers tools from all connected servers and presents them to the model together.</p></div>
+<div class="nb">MCP resources reduce token usage. Without resources, the agent might need to make 5 exploratory tool calls to gather context. With a resource that provides the relevant data upfront, the agent starts with that context already in the window — fewer tool calls, lower cost, faster responses.</div>
+
+<h1 class="pt" id="scoping">Config Scoping &amp; tool_choice</h1><div class="sub">Where MCP servers are configured and how tool selection is constrained</div>
+<div class="card"><h3>Two Configuration Scopes</h3><p>MCP servers can be configured at two scopes. The exam tests which scope is appropriate for which situation:</p>
+<div class="tw"><table><tr><th>Scope</th><th>File</th><th>Shared?</th><th>When to use</th></tr>
+<tr><td><b>Project</b></td><td><code>.mcp.json</code> (repo root)</td><td>✓ Committed to git, shared with team</td><td>Team-wide tools: issue tracker, CI/CD, shared databases</td></tr>
+<tr><td><b>User</b></td><td><code>~/.claude.json</code></td><td>✗ Personal, never committed</td><td>Personal tools: personal API keys, private services</td></tr></table></div>
+<div class="co key"><b>🔑 Key Rule:</b> API keys and credentials go in environment variables, never hardcoded in <code>.mcp.json</code>. The project-scoped config uses <code>$ENV_VAR</code> expansion syntax so each team member provides their own credentials locally.</div></div>
+<div class="card"><h3>Project-Scoped Configuration Example</h3>
+<pre>{
+  "mcpServers": {
+    "issue-tracker": {
+      "command": "npx",
+      "args": ["@company/mcp-jira"],
+      "env": {
+        <mark>"JIRA_TOKEN": "$JIRA_API_TOKEN"</mark>,
+        "JIRA_URL": "https://company.atlassian.net"
+      }
+    }
+  }
+}</pre>
+<p>The <code>$JIRA_API_TOKEN</code> reference means each developer sets their own token in their local environment. The config file is safe to commit because it contains no secrets.</p></div>
+<div class="card"><h3>Transport Types</h3><div class="tw"><table><tr><th>Transport</th><th>How it works</th><th>When to use</th></tr>
+<tr><td><b>stdio</b></td><td>Server runs as a child process, communicates via stdin/stdout</td><td>Local development, CLI tools, most common</td></tr>
+<tr><td><b>Streamable HTTP</b></td><td>Server runs remotely, communicates via HTTP with SSE streaming</td><td>Remote/cloud servers, production deployments</td></tr></table></div></div>
+<div class="cmp"><div class="n"><h4>✗ Common belief</h4>"Put API keys in .mcp.json so the whole team can use them."</div><div class="y"><h4>✓ Exam reality</h4>"Never hardcode credentials. Use environment variable expansion (<code>$VAR</code>) in .mcp.json and let each developer set credentials locally."</div></div>
+
+<h1 class="pt" id="missing">The Missing Tools Bug</h1><div class="sub">A production debugging scenario about configuration scoping</div>
+<div class="sc"><p><b>Scenario:</b> You build an MCP server for your team's internal issue tracker. It works perfectly on your machine — Claude can create tickets, search issues, and update status. You push the code to the team repo. Three teammates clone it. All three report: "Claude doesn't see any issue tracker tools."</p>
+<p><b>Root Cause:</b> You configured the server in <code>~/.claude.json</code> (user scope). This file is local to your machine and not in the repo.</p>
+<p><b>Fix:</b> Create <code>.mcp.json</code> at the repo root with the server config. Use <code>$JIRA_TOKEN</code> for credentials. Each teammate sets their own <code>JIRA_TOKEN</code> environment variable locally.</p></div>
+<div class="card" id="projuser"><h3>Configuration Decision Matrix</h3><div class="tw"><table><tr><th>Question</th><th>Project scope (.mcp.json)</th><th>User scope (~/.claude.json)</th></tr>
+<tr><td>Should teammates get this tool?</td><td>✓ Yes — commit to git</td><td>✗ No — personal only</td></tr>
+<tr><td>Does it use shared credentials?</td><td>✓ Via <code>$ENV_VAR</code> expansion</td><td>N/A — hardcode is OK here</td></tr>
+<tr><td>Is it project-specific?</td><td>✓ One project's tools</td><td>✗ Cross-project personal tools</td></tr>
+<tr><td>Example</td><td>Team Jira, project database</td><td>Personal calendar, private notes</td></tr></table></div></div>
+
+<h1 class="pt" id="res3">Watch &amp; Read: MCP Architecture</h1><div class="sub">Videos and reading for Concept 3</div>
+<div class="card"><h3>🎬 Video Resources</h3><div class="vgrid">
+<a class="v" href="https://www.youtube.com/watch?v=IVUxGTxSuH8"><div class="th"><b>▶</b><s>~25 min</s></div><div class="tx"><strong>Ep 08: MCP Servers, Config &amp; More</strong><small>Peace Of Code · .mcp.json, scoping, transport, credentials</small></div></a>
+<a class="v" href="https://www.youtube.com/watch?v=mVHpPVE3O70"><div class="th"><b>▶</b><s>~30 min</s></div><div class="tx"><strong>Claude Architect — Full Breakdown</strong><small>Community · Exam structure, all domains including MCP</small></div></a>
+<a class="v" href="https://www.youtube.com/playlist?list=PLviC8AFgAj5A9MHkRIn2fU5Ac2lEdJxNf"><div class="th"><b>▶</b><s>16 episodes</s></div><div class="tx"><strong>CCAR-F Full Course Playlist</strong><small>Peace Of Code · Complete playlist, all 5 domains</small></div></a>
+<a class="v" href="https://www.youtube.com/watch?v=CKQMKMG9NRo"><div class="th"><b>▶</b><s>~45 min</s></div><div class="tx"><strong>CCAR-F Certification Full Overview</strong><small>Community · All domains, practice questions, study plan</small></div></a></div></div>
+<div class="card"><h3>📖 Reading Resources</h3><div class="rgrid">
+<a class="r" href="https://platform.claude.com/docs/en/agents-and-tools/mcp-connector"><span>📄</span><div><strong>MCP Connector — Official Docs</strong><small>Anthropic · Configuration, transports, tool management</small></div></a>
+<a class="r" href="https://code.claude.com/docs/en/agent-sdk/mcp"><span>📄</span><div><strong>SDK MCP Configuration</strong><small>Anthropic · .mcp.json format, transport types, SDK integration</small></div></a>
+<a class="r" href="https://github.com/hamzafarooq/claude-certified-architect"><span>📄</span><div><strong>CCAR-F Study Materials</strong><small>GitHub · Practice exam, domain cheat sheets, MCP examples</small></div></a>
+<a class="r" href="https://www.anthropiccertifications.com/courses"><span>📄</span><div><strong>MCP Courses</strong><small>anthropiccertifications.com · Structured MCP course with exercises</small></div></a></div></div>
+</div></section>
+
+<!-- ============ PAGE 5: CONCEPT 4 ============ -->
+<section class="pgw" id="page-5"><div class="plabel"><span>Page 5 of 5</span><em>Concept 4 — Built-in Tools &amp; Schema</em></div><div class="pg">
+<h1 class="pt" id="grep">Grep vs Glob vs Read vs Edit</h1><div class="sub">Task 2.5 — Choosing the right Claude Code built-in tool</div><span class="pill">●●● High exam frequency</span>
+<div class="card"><p>Claude Code has built-in tools for file system operations. The exam's most-tested distinction in all of Domain 2 is: <b>Grep searches file CONTENTS. Glob searches file PATHS.</b></p>
+<div class="tw"><table><tr><th>Tool</th><th>What it searches</th><th>Use when</th><th>Example</th></tr>
+<tr><td><b>Grep</b></td><td>Inside file contents</td><td>Finding text patterns, function calls, error messages, imports</td><td><code>Grep: "processLegacyOrder"</code></td></tr>
+<tr><td><b>Glob</b></td><td>File paths/names</td><td>Finding files by extension, directory structure, naming pattern</td><td><code>Glob: "**/*.test.ts"</code></td></tr>
+<tr><td><b>Read</b></td><td>Entire file content</td><td>Reading a known file to understand its full content</td><td><code>Read: "src/auth/login.ts"</code></td></tr>
+<tr><td><b>Edit</b></td><td>N/A (modifies)</td><td>Making targeted changes using unique text matching</td><td>Replace a specific function signature</td></tr></table></div>
+<div class="co key"><b>🔑 The #1 Exam Trap:</b> "Find all files that call <code>processPayment()</code>" → <b>Grep</b> (you're searching <i>contents</i>). "Find all TypeScript test files" → <b>Glob</b> (you're searching <i>paths</i>). Getting this distinction wrong is the most common way to lose marks in Domain 2.</div></div>
+<div class="card"><h3>The Edit Fallback Pattern</h3><p>The <code>Edit</code> tool works by matching a unique string in the file and replacing it. But what if the string isn't unique — it appears in multiple places?</p>
+<div class="co bad"><b>⚠️ Edit Failure:</b> When <code>Edit</code> fails due to non-unique text, the fallback is <code>Read</code> the file (to see the full content and context), then <code>Write</code> the entire file with the modification. This is the exam's tested fallback pattern.</div></div>
+<div class="cmp"><div class="n"><h4>✗ Common confusion</h4>"Use Grep to find all test files in the project."</div><div class="y"><h4>✓ Correct approach</h4>"Use <b>Glob</b> to find test files (<code>**/*.test.*</code>) — you're matching file <i>paths</i>, not searching <i>contents</i>."</div></div>
+
+<h1 class="pt" id="schema">JSON Schema Design for Tools</h1><div class="sub">How schema design prevents fabrication and syntax errors</div>
+<div class="card"><h3>Required vs Optional vs Nullable</h3><p>JSON schema design for tool parameters directly impacts output quality. The exam tests one critical principle:</p>
+<div class="co key"><b>🔑 Core Principle: Required fields pressure the model to fabricate data.</b> If a field is required but the information isn't available, Claude will invent a plausible-looking value rather than leaving it empty. Use <code>nullable</code> fields for data that may not always be present.</div>
+<p><b>❌ Required field causes fabrication</b></p>
+<pre>{
+  "properties": {
+    "invoice_date": { "type": "string", "format": "date" }
+  },
+  <mark>"required": ["invoice_date"]</mark>
+}
+<span class="c">// If the document doesn't have a date, Claude invents one: "2024-03-15"</span></pre>
+<p><b>✓ Nullable field returns null safely</b></p>
+<pre>{
+  "properties": {
+    "invoice_date": {
+      <mark>"type": ["string", "null"]</mark>,
+      "format": "date"
+    }
+  }
+}
+<span class="c">// If the document doesn't have a date, Claude returns: null</span></pre></div>
+<div class="card"><h3>Enums Eliminate Syntax Errors</h3><p>For fields with a known set of valid values, use <code>enum</code> to prevent the model from generating invalid options:</p>
+<pre>{
+  "status": {
+    "type": "string",
+    <mark>"enum": ["pending", "approved", "rejected", "expired"]</mark>,
+    "description": "Current approval status of the document"
+  }
+}
+<span class="c">// Without enum, Claude might generate "Approved" (capitalised) or "in_review" (invalid)</span></pre>
+<div class="nb"><b>Syntax errors vs semantic errors:</b> JSON Schema eliminates <i>syntax</i> errors (wrong types, invalid values). It does NOT eliminate <i>semantic</i> errors (extracting the wrong date from the right field, or misinterpreting context). The exam tests this distinction — schema validation catches format issues, not meaning issues.</div></div>
+
+<h1 class="pt" id="nullable">Required vs Nullable Fields</h1><div class="sub">The exam's favourite schema design question</div><span class="pill">●●● Core exam trap</span>
+<div class="card"><h3>The Document Extraction Scenario</h3><p>This is one of the six exam scenarios — Structured Data Extraction:</p>
+<div class="sc"><p><b>Scenario:</b> An agent processes 5 invoices. 3 have all fields (date, amount, vendor). 2 are missing the date field. The schema marks <code>invoice_date</code> as <code>required</code>.</p>
+<p><b>Problem:</b> For the 2 invoices without dates, Claude fabricates realistic-looking dates that are completely wrong.</p>
+<p><b>Fix:</b> Change <code>invoice_date</code> to <code>type: ["string", "null"]</code> (nullable). Remove it from <code>required</code>. Now Claude returns <code>null</code> for missing dates instead of inventing them.</p></div></div>
+<div class="card"><h3>Schema Design Decision Tree</h3><div class="tw"><table><tr><th>Situation</th><th>Schema choice</th><th>Rationale</th></tr>
+<tr><td>Field is always present in source data</td><td><code>required</code></td><td>Safe — data exists, no fabrication risk</td></tr>
+<tr><td>Field may be absent in some documents</td><td><code>nullable</code> (not required)</td><td>Returns <code>null</code> instead of fabricating</td></tr>
+<tr><td>Field has known valid values</td><td><code>enum</code></td><td>Prevents invalid value generation</td></tr>
+<tr><td>Field is numeric with constraints</td><td><code>minimum</code> / <code>maximum</code></td><td>Prevents out-of-range values</td></tr>
+<tr><td>Field has a specific format</td><td><code>pattern</code> or <code>format</code></td><td>Enforces format (email, date, UUID)</td></tr></table></div></div>
+<div class="co dots"><div class="l">🔗 Connect the dots</div><b>Domain 4 Link:</b> Schema design for tool parameters overlaps heavily with Domain 4's structured output topic. The same nullable-vs-required principle applies when designing extraction schemas for the Structured Data Extraction exam scenario. If you master it here, you've already covered that D4 scenario.</div>
+
+<h1 class="pt" id="failures">Schema Failure Patterns</h1><div class="sub">Real-world tool schema failures and their fixes</div>
+<div class="card"><h3>Pattern 1: The Fabrication Cascade</h3><details><summary>Agent extracts wrong dates from invoices</summary><div><b>Cause:</b> <code>invoice_date</code> is marked <code>required</code>, so Claude invents dates for invoices that have none. <b>Fix:</b> make the field nullable (<code>["string", "null"]</code>) and remove it from <code>required</code>.</div></details></div>
+<div class="card"><h3>Pattern 2: The Grep vs Glob Confusion</h3><details><summary>Agent can't find test files in a large codebase</summary><div><b>Cause:</b> Grep searches file <i>contents</i>, not file names. <b>Fix:</b> use Glob with a path pattern such as <code>**/*.test.ts</code>.</div></details></div>
+<div class="card"><h3>Pattern 3: Edit Fails on Non-Unique Match</h3><details><summary>Edit tool modifies the wrong occurrence</summary><div><b>Cause:</b> the text being matched appears in multiple places, so it isn't unique. <b>Fix:</b> fall back to <code>Read</code> the file, then <code>Write</code> the whole file with the modification.</div></details></div>
+<div class="card"><h3>Incremental Codebase Exploration Pattern</h3><p>The exam tests the correct order for exploring an unfamiliar codebase:</p>
+<ol><li><b>Glob</b> — Find entry points by file naming convention (<code>*.config.*</code>, <code>main.*</code>)</li><li><b>Grep</b> — Search for specific function names, imports, or patterns</li><li><b>Read</b> — Read the specific files identified in steps 1-2</li><li><b>Edit/Write</b> — Modify only after understanding the codebase</li></ol>
+<div class="co bad"><b>⚠️ Anti-Pattern:</b> Reading every file upfront. This wastes context window tokens and dilutes attention. The exam favours the incremental approach: start narrow (Glob), get targeted (Grep), then read specific files (Read).</div></div>
+
+<h1 class="pt" id="res4">Watch &amp; Read: Built-in Tools &amp; Schema</h1><div class="sub">Videos and reading for Concept 4</div>
+<div class="card"><h3>🎬 Video Resources</h3><div class="vgrid">
+<a class="v" href="https://www.youtube.com/watch?v=s1j1vTnCKns"><div class="th"><b>▶</b><s>~20 min</s></div><div class="tx"><strong>Ep 06: Tool Descriptions &amp; Misrouting</strong><small>Peace Of Code · Includes built-in tool selection</small></div></a>
+<a class="v" href="https://www.youtube.com/watch?v=-NymqBcFy6E"><div class="th"><b>▶</b><s>~25 min</s></div><div class="tx"><strong>Exam Questions Solved — Bonus</strong><small>Peace Of Code · Schema design traps, Grep/Glob</small></div></a>
+<a class="v" href="https://www.coursera.org/learn/building-with-the-claude-api"><div class="th"><b>▶</b><s>Course</s></div><div class="tx"><strong>Building with the Claude API</strong><small>Anthropic · Official course — tools, schemas, structured output</small></div></a>
+<a class="v" href="https://www.youtube.com/watch?v=-D0PSFelnNs"><div class="th"><b>▶</b><s>~15 min</s></div><div class="tx"><strong>D2 Practice Questions</strong><small>Community · Tool design exam-style questions</small></div></a></div></div>
+<div class="card"><h3>📖 Reading Resources</h3><div class="rgrid">
+<a class="r" href="https://aicertguides.com/learn/2-tool-design-mcp/2-5-built-in-tools"><span>📄</span><div><strong>Task 2.5 — Built-in Tools</strong><small>Claude Certification Guide · Grep vs Glob, Read vs Edit, fallback</small></div></a>
+<a class="r" href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"><span>📄</span><div><strong>Define Tools — Official Docs</strong><small>Anthropic · input_schema, enums, nullable, parameter design</small></div></a>
+<a class="r" href="https://github.com/hamzafarooq/claude-certified-architect"><span>📄</span><div><strong>Unofficial Study Guide</strong><small>GitHub · Detailed explanations, schema examples, anti-patterns</small></div></a>
+<a class="r" href="https://aicertguides.com/mock-exam"><span>📄</span><div><strong>Full Mock Exam</strong><small>Claude Certification Guide · Timed practice, all 5 domains</small></div></a></div></div>
+</div></section>
+
+<div class="end">End of Domain 2 &mdash; Tool Design &amp; MCP Integration</div>
+</div>
+
+<script>
+(function(){
+var links=[].slice.call(document.querySelectorAll('.nav')),sb=document.getElementById('sb');
+function el(l){return document.getElementById(l.getAttribute('href').slice(1))}
+function active(l){links.forEach(function(x){x.classList.toggle('active',x===l)});var t=l.offsetTop,b=t+l.offsetHeight;if(t<sb.scrollTop+60)sb.scrollTop=Math.max(0,t-120);else if(b>sb.scrollTop+sb.clientHeight-20)sb.scrollTop=b-sb.clientHeight+80}
+function close(){document.body.classList.remove('open')}
+links.forEach(function(l){l.addEventListener('click',function(e){e.preventDefault();var t=el(l);t.style.scrollMarginTop='16px';t.scrollIntoView({behavior:'smooth',block:'start'});active(l);close()})});
+document.getElementById('menu').onclick=function(){document.body.classList.toggle('open')};
+document.getElementById('ovl').onclick=close;
+var tk=false;function spy(){tk=false;var best=null,bt=-1e9;links.forEach(function(l){var t=el(l).getBoundingClientRect().top;if(t<=140&&t>bt){best=l;bt=t}});active(best||links[0])}
+addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(spy)}},{passive:true});spy();
+})();
+</script>
+</body>
+</html>

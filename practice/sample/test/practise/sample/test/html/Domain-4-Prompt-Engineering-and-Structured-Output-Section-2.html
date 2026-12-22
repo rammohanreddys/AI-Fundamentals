@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Domain 4 - Prompt Engineering &amp; Structured Output | CCAR-F Certification</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;background:#eef2f5;color:#24343a}
+
+/* ---------- Sidebar ---------- */
+.sidebar{position:fixed;top:0;left:0;z-index:30;width:315px;height:100vh;background:#003b4b;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#237083 #003b4b;color:#d0e0e6;transition:transform .25s ease}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-track{background:#003b4b}
+.sidebar::-webkit-scrollbar-thumb{background:#267286;border-radius:5px}
+.side-header{padding:19px 18px 14px;background:#003b4b}
+.brand{color:#a6bec6;font-size:12px;font-weight:bold;letter-spacing:.4px;margin-bottom:9px}
+.domain-title{color:#f1f7fa;font-size:16px;line-height:21px;font-weight:bold;margin-bottom:9px}
+.badges{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.badge{padding:5px 13px;border-radius:20px;font-size:12px;font-weight:bold;white-space:nowrap}
+.badge-reading{background:#464bc1;color:#fff}
+.badge-progress{background:#00a5b2;color:#e9ffff}
+.overview{margin-top:22px;padding:12px 18px;background:#034657;color:#91abb5;font-size:12px;font-weight:bold;letter-spacing:.8px}
+.nav-top,.nav-item{text-decoration:none;display:flex;align-items:center}
+.nav-top{gap:13px;padding:11px 18px;border-left:3px solid transparent;color:#c3d7df;font-size:13px;font-weight:bold}
+.nav-top.active{background:#07596a;border-left-color:#00a9b8;color:#f1f7fa}
+.section{padding-top:15px}
+.section:last-child{padding-bottom:25px}
+.section-title{padding:0 18px;margin-bottom:10px;color:#91aeb8;font-size:12px;font-weight:bold;letter-spacing:.7px}
+.nav-item{gap:12px;min-height:34px;padding:7px 28px 7px 30px;border-left:3px solid transparent;color:#c3d7df;font-size:13px;line-height:18px;cursor:pointer;transition:background .2s}
+.nav-item:hover,.nav-top:hover{background:#075263;color:#fff}
+.nav-item.active{background:#07596a;border-left-color:#00a9b8;color:#f1f7fa;font-weight:bold}
+.nav-icon{width:16px;min-width:16px;text-align:center;font-size:12px}
+
+/* ---------- Content ---------- */
+.content{margin-left:315px;min-height:100vh}
+.menu-btn{display:none;position:fixed;top:10px;left:10px;z-index:40;border:0;border-radius:8px;background:#003b4b;color:#fff;font-size:20px;line-height:1;width:42px;height:42px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.overlay{display:none;position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45)}
+.course-header{background:#003b4b;color:#fff;padding:34px max(4vw,24px) 30px}
+.course-header .eyebrow{color:#a6bec6;font-size:12px;font-weight:bold;letter-spacing:.8px;margin-bottom:10px}
+.course-header h1{font-size:clamp(24px,3.4vw,36px);line-height:1.2;margin-bottom:14px}
+.course-header .badge{font-size:12px}
+.page-label{max-width:1050px;margin:0 auto;padding:22px 18px 0;display:flex;align-items:center;gap:12px;color:#5d7780;font-size:12px;font-weight:bold;letter-spacing:.06em;text-transform:uppercase}
+.page-label span{background:#dbe7ec;color:#0b4a5d;padding:4px 12px;border-radius:999px;white-space:nowrap}
+.page-label em{font-style:normal;font-weight:600;text-transform:none;letter-spacing:0;font-size:13px}
+.page-label:after{content:"";flex:1;height:1px;background:#cfdde3}
+.doc-page{border-bottom:1px solid transparent}
+.page-host{display:block}
+.end-note{text-align:center;padding:26px 16px 40px;color:#64767b;font-size:13px}
+
+@media (max-width:900px){
+  .sidebar{transform:translateX(-100%);width:min(315px,86vw)}
+  body.nav-open .sidebar{transform:none}
+  body.nav-open .overlay{display:block}
+  .content{margin-left:0}
+  .menu-btn{display:block}
+  .course-header{padding-left:64px}
+}
+@media print{
+  .sidebar,.menu-btn,.overlay{display:none!important}
+  .content{margin:0}
+  body{background:#fff}
+  .doc-page{break-after:page;page-break-after:always}
+  .page-label{display:none}
+}
+</style>
+</head>
+<body>
+
+<button class="menu-btn" id="menuBtn" aria-label="Open navigation">&#9776;</button>
+<div class="overlay" id="overlay"></div>
+
+<aside class="sidebar" id="sidebar" aria-label="Course navigation">
+  <div class="side-header">
+    <div class="brand">CCAR-F CERTIFICATION</div>
+    <div class="domain-title">Domain 4: Prompt Engineering &amp; Structured Output</div>
+    <div class="badges">
+      <span class="badge badge-progress">20% · ~12 Questions</span>
+    </div>
+  </div>
+  <div class="overview">OVERVIEW</div>
+  <a class="nav-top" href="#" data-host="p1" data-find="Prompt Engineering"><span class="nav-icon">📋</span><span>Learning Outcomes</span></a>
+
+  <div class="section"><div class="section-title">1 - EXPLICIT CRITERIA</div>
+    <a class="nav-item" href="#" data-host="p2" data-find="Explicit Criteria in System Prompts"><span class="nav-icon">📘</span><span>Definition</span></a>
+    <a class="nav-item" href="#" data-host="p2" data-find="System Prompt Architecture"><span class="nav-icon">⚙️</span><span>Technical</span></a>
+    <a class="nav-item" href="#" data-host="p2" data-find="Explicit Criteria — Exam Patterns"><span class="nav-icon">🎯</span><span>Certification</span></a>
+    <a class="nav-item" href="#" data-host="p2" data-find="Before/After Prompt Comparison"><span class="nav-icon">🔬</span><span>Before/After Prompt</span></a>
+    <a class="nav-item" href="#" data-host="p2" data-find="Criteria Builder"><span class="nav-icon">🧩</span><span>Apply: Criteria Builder</span></a>
+  </div>
+
+  <div class="section"><div class="section-title">2 - FEW-SHOT &amp; REVIEW</div>
+    <a class="nav-item" href="#" data-host="p3" data-find="Few-Shot Examples &amp; Multi-Instance Review"><span class="nav-icon">📘</span><span>Definition</span></a>
+    <a class="nav-item" href="#" data-host="p3" data-find="Few-Shot Design Patterns"><span class="nav-icon">⚙️</span><span>Technical</span></a>
+    <a class="nav-item" href="#" data-host="p3" data-find="Review Strategies — Exam Patterns"><span class="nav-icon">🎯</span><span>Certification</span></a>
+    <a class="nav-item" href="#" data-host="p3" data-find="Quick-Fire: Review Strategy"><span class="nav-icon">🔬</span><span>Quick-Fire Reviews</span></a>
+    <a class="nav-item" href="#" data-host="p3" data-find="Review Quality Investigator"><span class="nav-icon">🧩</span><span>Apply: Review Strategy</span></a>
+  </div>
+
+  <div class="section"><div class="section-title">3 - STRUCTURED OUTPUT</div>
+    <a class="nav-item" href="#" data-host="p4" data-find="Structured Output &amp; JSON Schema"><span class="nav-icon">📘</span><span>Definition</span></a>
+    <a class="nav-item" href="#" data-host="p4" data-find="tool_use for Structured Output"><span class="nav-icon">⚙️</span><span>Technical</span></a>
+    <a class="nav-item" href="#" data-host="p4" data-find="Structured Output — Exam Patterns"><span class="nav-icon">🎯</span><span>Certification</span></a>
+    <a class="nav-item" href="#" data-host="p4" data-find="Syntax vs Semantic Error Triage"><span class="nav-icon">🔬</span><span>Syntax vs Semantic</span></a>
+    <a class="nav-item" href="#" data-host="p4" data-find="Schema Builder — Fix the Schema"><span class="nav-icon">🧩</span><span>Apply: Schema Builder</span></a>
+  </div>
+
+  <div class="section"><div class="section-title">4 - EVAL SUITES</div>
+    <a class="nav-item" href="#" data-host="p5" data-find="Evaluation Suites &amp; Prompt Iteration"><span class="nav-icon">📘</span><span>Definition</span></a>
+    <a class="nav-item" href="#" data-host="p5" data-find="Eval Suite Design"><span class="nav-icon">⚙️</span><span>Technical</span></a>
+    <a class="nav-item" href="#" data-host="p5" data-find="Eval Suites — Exam Patterns"><span class="nav-icon">🎯</span><span>Certification</span></a>
+    <a class="nav-item" href="#" data-host="p5" data-find="Eval Triage Console"><span class="nav-icon">🔬</span><span>Eval Triage Console</span></a>
+    <a class="nav-item" href="#" data-host="p5" data-find="Eval Design Investigator"><span class="nav-icon">🧩</span><span>Apply: Eval Investigator</span></a>
+  </div>
+
+  <div class="section"><div class="section-title">CHECK</div>
+    <a class="nav-item" href="#" data-host="p6" data-find="Assessment"><span class="nav-icon">✅</span><span>Assessment (6 Qs)</span></a>
+  </div>
+</aside>
+
+<div class="content">
+  <header class="course-header">
+    <div class="eyebrow">CCAR-F CERTIFICATION</div>
+    <h1>Domain 4: Prompt Engineering &amp; Structured Output</h1>
+    <div class="badges">
+      <span class="badge badge-progress">20% of Exam · ~12 of 60 Questions</span>
+    </div>
+  </header>
+
+  <section class="doc-page" id="page-1"><div class="page-label"><span>Page 1 of 6</span><em>Overview &amp; Learning Outcomes</em></div><div class="page-host" id="p1"></div></section>
+  <section class="doc-page" id="page-2"><div class="page-label"><span>Page 2 of 6</span><em>1 - Explicit Criteria</em></div><div class="page-host" id="p2"></div></section>
+  <section class="doc-page" id="page-3"><div class="page-label"><span>Page 3 of 6</span><em>2 - Few-Shot &amp; Review</em></div><div class="page-host" id="p3"></div></section>
+  <section class="doc-page" id="page-4"><div class="page-label"><span>Page 4 of 6</span><em>3 - Structured Output</em></div><div class="page-host" id="p4"></div></section>
+  <section class="doc-page" id="page-5"><div class="page-label"><span>Page 5 of 6</span><em>4 - Eval Suites</em></div><div class="page-host" id="p5"></div></section>
+  <section class="doc-page" id="page-6"><div class="page-label"><span>Page 6 of 6</span><em>Assessment (6 Questions · 70% to Pass)</em></div><div class="page-host" id="p6"></div></section>
+
+  <div class="end-note">End of Domain 4 &mdash; Prompt Engineering &amp; Structured Output</div>
+</div>
+
+<!-- Shared Styles Template inserted into each shadow root -->
+<template id="shared-css">
+<style>
+:host{
+  --bg-page:#f5f7fa;
+  --bg-card:#ffffff;
+  --text-primary:#0f172a;
+  --text-body:#334155;
+  --text-accent:#0e7a8c;
+  --teal:#005f73;
+  --teal-dark:#004452;
+  --border-light:#e2e8f0;
+  --row-alt:#f8fafc;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+.pg{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text-body);line-height:1.6;padding:1.75rem 1.25rem 2.25rem}
+.container{max-width:960px;margin:0 auto}
+.section-block{margin-bottom:2rem}
+.card{background:var(--bg-card);border:1px solid var(--border-light);border-radius:12px;padding:1.75rem 2rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.hero-card{background:linear-gradient(180deg,#eef7fa 0%,#ffffff 100%);text-align:center;padding:2.5rem 2rem}
+.pill{display:inline-block;padding:.28rem .85rem;border-radius:999px;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.75rem}
+.pill-teal{background:#007382;color:#fff;font-size:.82rem;text-transform:none;letter-spacing:0;padding:.4rem 1.1rem}
+.pill-def{background:#e0f2fe;color:#0369a1}
+.pill-tech{background:#e0e7ff;color:#4338ca}
+.pill-cert{background:#fef3c7;color:#b45309}
+.pill-sim{background:#f3e8ff;color:#7e22ce}
+.pill-apply{background:#dcfce7;color:#15803d}
+.pill-assess{background:#fee2e2;color:#b91c1c}
+h1{font-size:1.9rem;font-weight:700;color:#0b2a35;margin-bottom:.35rem;line-height:1.25}
+h2{font-size:1.55rem;font-weight:700;color:#0b2a35;margin-bottom:.3rem;line-height:1.3}
+h3{font-size:1.05rem;font-weight:700;color:#00697a;margin-bottom:.65rem}
+.subtitle{color:var(--text-accent);font-size:.95rem;font-weight:600;margin-bottom:1.25rem}
+p{font-size:.95rem;margin-bottom:.8rem}
+p:last-child{margin-bottom:0}
+strong{color:var(--text-primary)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;background:#e6f0f3;color:#0a5463;padding:.12rem .38rem;border-radius:4px;font-size:.86em}
+.task-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;text-align:left;margin-top:1.5rem}
+.task-item{background:#f8fafc;border:1px solid var(--border-light);border-radius:10px;padding:1.1rem 1.25rem;font-size:.9rem}
+.task-item strong{color:#00697a}
+.def-box{background:#eff7ff;border-left:4px solid #0b6ec7;border-radius:0 8px 8px 0;padding:1.15rem 1.35rem;margin-bottom:1.25rem}
+.def-box h3{color:#0b4f8c;margin-bottom:.35rem}
+.vague-box{background:#fef2f2;border-left:4px solid #ef4444;border-radius:0 8px 8px 0;padding:.95rem 1.25rem;margin:.85rem 0;font-size:.92rem}
+.vague-box strong{color:#b91c1c}
+.explicit-box{background:#f0fdf4;border-left:4px solid #16a34a;border-radius:0 8px 8px 0;padding:.95rem 1.25rem;margin:.85rem 0;font-size:.92rem}
+.explicit-box strong{color:#15803d}
+.code-block{background:#0b1724;color:#e6edf3;border-radius:10px;padding:1.2rem 1.35rem;overflow-x:auto;font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;margin:.85rem 0}
+.note-yellow{background:#fffbeb;border-left:4px solid #f59e0b;border-radius:0 8px 8px 0;padding:.95rem 1.25rem;margin:1rem 0;font-size:.92rem}
+.note-yellow strong{color:#b45309}
+.pattern-box{background:#f0f8ff;border-left:4px solid #0b6ec7;border-radius:0 8px 8px 0;padding:1rem 1.25rem;margin:.85rem 0;font-size:.92rem}
+.pattern-box strong{color:#075985}
+.trap-box{background:#fef2f2;border-left:4px solid #dc2626;border-radius:0 8px 8px 0;padding:1rem 1.25rem;margin:.85rem 0;font-size:.92rem}
+.trap-box strong{color:#b91c1c}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.compare-card{border-radius:10px;padding:1.15rem}
+.compare-bad{background:#fef2f2;border:1.5px solid #fca5a5}
+.compare-bad .label{color:#b91c1c;font-weight:700;font-size:.92rem;margin-bottom:.6rem}
+.compare-good{background:#f0fdf4;border:1.5px solid #86efac}
+.compare-good .label{color:#15803d;font-weight:700;font-size:.92rem;margin-bottom:.6rem}
+.compare-card .code-block{margin:0;font-size:12.5px}
+.table-wrap{overflow-x:auto;border:1px solid var(--border-light);border-radius:8px;margin:.75rem 0}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+thead{background:#004b5c;color:#fff}
+th{text-align:left;padding:.75rem 1rem;font-size:.76rem;letter-spacing:.05em;text-transform:uppercase}
+td{padding:.8rem 1rem;border-bottom:1px solid var(--border-light);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:var(--row-alt)}
+ul.clean{padding-left:1.35rem;margin:.5rem 0 .85rem}
+ul.clean li{margin:.4rem 0;font-size:.93rem}
+.interactive-group{background:#fff;border:1px solid var(--border-light);border-radius:10px;padding:1.15rem 1.25rem;margin-bottom:1rem}
+.interactive-group .prompt-title{font-weight:700;color:#0f172a;font-size:.94rem;margin-bottom:.75rem}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.btn-col{display:flex;flex-direction:column;gap:.55rem}
+button.choice{display:block;width:100%;text-align:center;background:#fff;border:1.5px solid #cbd5e1;border-radius:8px;padding:.72rem .9rem;font:inherit;font-size:.88rem;color:#1e293b;cursor:pointer;transition:all .15s}
+button.choice.left{text-align:left}
+button.choice:hover{background:#f0f9ff;border-color:#0284c7}
+button.choice.correct{background:#dcfce7;border-color:#16a34a;color:#14532d;font-weight:600}
+button.choice.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.fb{margin-top:.55rem;font-size:.85rem;font-weight:600;min-height:1.1em}
+.fb.ok{color:#15803d}
+.fb.no{color:#b91c1c}
+.case-box{background:#fffbeb;border:1.5px solid #f59e0b;border-radius:10px;padding:1.1rem 1.25rem;margin-bottom:1rem}
+.case-box .case-title{color:#c2410c;font-weight:700;font-size:.95rem;margin-bottom:.3rem}
+.btn-primary{display:inline-block;background:#007382;color:#fff;border:0;border-radius:8px;padding:.65rem 1.35rem;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;transition:background .15s}
+.btn-primary:hover{background:#005a66}
+.btn-submit{display:inline-block;background:#00875a;color:#fff;border:0;border-radius:8px;padding:.75rem 1.75rem;font:inherit;font-size:.95rem;font-weight:700;cursor:pointer;transition:background .15s}
+.btn-submit:hover{background:#006c48}
+.q-card{background:#fff;border:1px solid var(--border-light);border-radius:12px;padding:1.4rem 1.6rem;margin-bottom:1.15rem}
+.q-tag{color:#008194;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.5rem}
+.q-stem{background:#f1f5f9;border-left:3px solid #008194;border-radius:0 6px 6px 0;padding:.85rem 1.05rem;font-size:.92rem;margin-bottom:.9rem}
+.q-prompt{font-weight:700;color:#0f172a;margin-bottom:.7rem;font-size:.95rem}
+.score-bar{text-align:center;margin-top:1.25rem}
+.score-msg{font-weight:700;font-size:1rem;margin-top:.8rem;color:#0f172a}
+@media(max-width:700px){
+  .task-grid,.compare-grid,.btn-row{grid-template-columns:1fr}
+  .card{padding:1.3rem 1.2rem}
+  h1{font-size:1.55rem}
+  h2{font-size:1.3rem}
+}
+</style>
+</template>
+
+<!-- PAGE 1: OVERVIEW -->
+<template id="tpl-p1">
+<div class="pg"><div class="container">
+  <section class="card hero-card">
+    <span class="pill pill-teal">Domain 4 · 20% of Exam · ~12 of 60 Questions</span>
+    <h1>Prompt Engineering &amp; Structured Output</h1>
+    <p class="subtitle">Design system prompts with explicit criteria, use few-shot examples, enforce structured outputs, and build evaluation suites</p>
+    <div class="task-grid">
+      <div class="task-item"><strong>Explicit Criteria</strong> &mdash; Replace vague instructions with measurable, enumerated criteria that eliminate ambiguity</div>
+      <div class="task-item"><strong>Few-Shot &amp; Review</strong> &mdash; Use concrete I/O examples for consistency and independent multi-instance review to catch blind spots</div>
+      <div class="task-item"><strong>Structured Output</strong> &mdash; Understand that <code>tool_use</code> eliminates SYNTAX errors but NOT semantic errors; design robust schemas</div>
+      <div class="task-item"><strong>Eval Suites</strong> &mdash; Build evaluation frameworks that measure prompt changes against regression, not just improvement on target cases</div>
+    </div>
+  </section>
+</div></div>
+</template>
+
+<!-- PAGE 2: 1 - EXPLICIT CRITERIA -->
+<template id="tpl-p2">
+<div class="pg"><div class="container">
+
+  <div class="section-block">
+    <span class="pill pill-def">Definition</span>
+    <h2>Explicit Criteria in System Prompts</h2>
+    <p class="subtitle">Replace vague qualifiers with enumerated, testable criteria</p>
+    <div class="def-box">
+      <h3>Explicit Criteria</h3>
+      <p>Specific, measurable conditions that define what the model should produce. Instead of "be conservative," list the exact conditions under which each action should be taken. Explicit criteria eliminate ambiguity and make evaluation possible &mdash; you can verify whether each criterion was met.</p>
+    </div>
+    <div class="card">
+      <h3>The "Be Conservative" Trap</h3>
+      <p>The exam's most tested D4 concept: <strong>"be conservative" does NOT reduce false positives.</strong> It's vague &mdash; the model interprets "conservative" differently each time. Sometimes it over-flags (more false positives), sometimes it under-flags (misses issues).</p>
+      <div class="vague-box"><strong>Vague:</strong> "Be conservative when flagging code issues. Only report serious problems."</div>
+      <div class="explicit-box"><strong>Explicit:</strong> "Flag an issue ONLY when ALL of these conditions are met: (1) the pattern matches a known vulnerability from the OWASP Top 10, (2) the vulnerable code path is reachable from a public endpoint, (3) no existing mitigation is present in the same file."</div>
+      <p>The explicit version gives Claude three testable gates. Every flagged issue must pass all three &mdash; reducing false positives deterministically, not probabilistically.</p>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <span class="pill pill-tech">Technical Deep-Dive</span>
+    <h2>System Prompt Architecture</h2>
+    <div class="card">
+      <h3>System Prompt Structure</h3>
+      <pre class="code-block"># Role
+You are a senior code reviewer for a fintech application.
+
+# Criteria (explicit, enumerated)
+Flag a security issue ONLY when ALL conditions are met:
+1. Pattern matches OWASP Top 10
+2. Code path reachable from public endpoint
+3. No existing mitigation in same file
+
+# Severity Mapping (no ambiguity)
+- CRITICAL: SQL injection, auth bypass
+- HIGH: XSS, CSRF without token
+- MEDIUM: Info disclosure, verbose errors
+- LOW: Missing headers, deprecated functions
+
+# Output Format
+For each issue: file, line, severity, description, fix</pre>
+      <div class="note-yellow"><strong>Enumerated criteria &gt; qualitative guidance.</strong> "Be thorough" is untestable. "Check for: SQL injection, XSS, CSRF, auth bypass, info disclosure" is testable &mdash; you can verify each was checked.</div>
+    </div>
+    <div class="card">
+      <h3>Provenance Tracking in Multi-Source Synthesis</h3>
+      <p>When Claude synthesises information from multiple sources, each claim must include its source. Conflicting statistics must be annotated with both values and their sources. Publication dates should be required &mdash; a 2019 statistic and a 2024 statistic on the same metric tell different stories.</p>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <span class="pill pill-cert">Certification Focus</span>
+    <h2>Explicit Criteria &mdash; Exam Patterns</h2>
+    <div class="card">
+      <div class="pattern-box"><strong>#1 &mdash; "Be Conservative" Fails:</strong> Any answer suggesting vague qualifiers ("be careful," "be thorough," "be conservative") as the fix for false positives is WRONG. The correct answer always involves explicit, enumerated criteria.</div>
+      <div class="pattern-box"><strong>#2 &mdash; False Positive Reduction:</strong> The exam decision rule &mdash; false positives decrease when you replace vague instructions with specific gating conditions. Not "better model," not "more examples," not "temperature adjustment."</div>
+      <div class="pattern-box"><strong>#3 &mdash; Role Definition:</strong> System prompts should define the role, the domain, and the specific criteria. "You are a code reviewer" is insufficient &mdash; "You are a senior security reviewer for a fintech application specialising in OWASP Top 10 vulnerabilities" gives Claude the right frame.</div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <span class="pill pill-sim">Live Simulation</span>
+    <h2>Before/After Prompt Comparison</h2>
+    <p class="subtitle">Compare vague vs explicit prompts and their real-world impact.</p>
+    <div class="card">
+      <div class="compare-grid">
+        <div class="compare-card compare-bad">
+          <div class="label">&#10007; Vague Prompt</div>
+          <pre class="code-block">System Prompt:
+"You are a code reviewer. Be
+conservative. Only flag important
+security issues. Be thorough but
+don't over-flag."
+
+Result on 50 files:
+• 23 issues flagged
+• 14 are false positives (61%)
+• "Conservative" interpreted as
+  "flag everything that might be
+  a problem just to be safe"
+• Developers ignore all findings</pre>
+        </div>
+        <div class="compare-card compare-good">
+          <div class="label">&#10003; Explicit Prompt</div>
+          <pre class="code-block">System Prompt:
+"Flag ONLY when ALL conditions met:
+1. Matches OWASP Top 10
+2. Reachable from public endpoint
+3. No mitigation in same file
+
+Severity: CRITICAL=SQLi,auth bypass
+HIGH=XSS,CSRF. MEDIUM=info disc."
+
+Result on same 50 files:
+• 8 issues flagged
+• 1 false positive (12.5%)
+• Each issue cites the OWASP
+  category and code path
+• Developers act on every finding</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <span class="pill pill-apply">Apply</span>
+    <h2>Criteria Builder</h2>
+    <p class="subtitle">For each vague instruction, select the explicit replacement.</p>
+    <div class="card">
+      <div class="interactive-group" data-quiz>
+        <div class="prompt-title">Vague: "Be careful with customer data"</div>
+        <div class="btn-row">
+          <button class="choice" data-ok="0">A) "Be very careful with PII"</button>
+          <button class="choice" data-ok="1">B) "Never include: SSN, credit card numbers, full DOB. Mask email after @ sign. Redact phone numbers except last 4 digits."</button>
+        </div>
+        <div class="fb"></div>
+      </div>
+      <div class="interactive-group" data-quiz>
+        <div class="prompt-title">Vague: "Write high-quality code"</div>
+        <div class="btn-row">
+          <button class="choice" data-ok="1">A) "All functions must: have JSDoc comments, return typed values, handle null inputs, include at least one unit test"</button>
+          <button class="choice" data-ok="0">B) "Write professional, production-ready code"</button>
+        </div>
+        <div class="fb"></div>
+      </div>
+      <div class="interactive-group" data-quiz>
+        <div class="prompt-title">Vague: "Summarise this document well"</div>
+        <div class="btn-row">
+          <button class="choice" data-ok="0">A) "Provide a comprehensive summary"</button>
+          <button class="choice" data-ok="1">B) "Summary must include: (1) main thesis, (2) three key findings with data points, (3) methodology, (4) limitations. Max 200 words."</button>
+        </div>
+        <div class="fb"></div>
+      </div>
+    </div>
+  </div>
+
+</div></div>
+</template>
+
+<!-- PAGE 3: 2 - FEW-SHOT & REVIEW -->
+<template id="tpl-p3">
+<div class="pg"><div class="container">
+
+  <div class="section-block">
+    <span class="pill pill-def">Definition</span>
+    <h2>Few-Shot Examples &amp; Multi-Instance Review</h2>
+    <p class="subtitle">Use concrete examples for consistency; use independent reviewers for coverage</p>
+    <div class="def-box">
+      <h3>Few-Shot Prompting</h3>
+      <p>Providing concrete input/output examples within the prompt that demonstrate the exact format, tone, and reasoning expected. For code review, include examples WITH rationale &mdash; showing not just what to flag but WHY, so Claude generalises the reasoning pattern, not just the surface pattern.</p>
+    </div>
+    <div class="card">
+      <h3>Multi-Instance Review &mdash; Independent Review &gt; Self-Review</h3>
+      <p>The exam tests a specific principle: <strong>an independent Claude instance catches more issues than self-review.</strong> When the same instance that generated code reviews it, it inherits its own blind spots &mdash; it cannot see errors in reasoning it already committed to.</p>
+      <div class="note-yellow"><strong>Session Isolation:</strong> The reviewing instance must have NO access to the generation context. It evaluates the code fresh, as if seeing it for the first time. This is why CI/CD reviews must use separate Claude sessions &mdash; the generator and reviewer are different instances.</div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <span class="pill pill-tech">Technical Deep-Dive</span>
+    <h2>Few-Shot Design Patterns</h2>
+    <div class="card">
+      <h3>Example with Rationale</h3>
+      <pre class="code-block"># Example Review (with rationale)
+Input: user_id = request.params['id']
+       db.query("SELECT * FROM users WHERE id=" + user_id)
+
+Output: CRITICAL - SQL Injection
+File: auth.py, Line 42
+Rationale: User input concatenated directly into
+SQL query. Reachable from /api/users/:id (public).
+No parameterisation or sanitisation present.
+Fix: Use parameterised query: db.query(
+  "SELECT * FROM users WHERE id = %s", [user_id])</pre>
+      <div class="note-yellow"><strong>Why Rationale Matters:</strong> Without rationale, Claude mimics the surface pattern (flag string concatenation). With rationale, Claude learns the reasoning: (1) user input, (2) direct concatenation, (3) reachable endpoint, (4) no mitigation. It can then generalise to other injection patterns.</div>
+    </div>
+    <div class="card">
+      <h3>The Interview Pattern for Iterative Refinement</h3>
+      <p>For complex prompt development: (1) draft initial prompt, (2) test on representative inputs, (3) analyse failures, (4) add explicit criteria or examples for failure cases, (5) re-test. Iterate until the eval suite passes. This is test-driven prompt development.</p>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <span class="pill pill-cert">Certification Focus</span>
+    <h2>Review Strategies &mdash; Exam Patterns</h2>
+    <div class="card">
+      <div class="pattern-box"><strong>Independent Review &gt; Self-Review:</strong> When the exam asks "how to improve code review quality," the answer involving a separate, independent reviewer instance is always preferred over "ask the same instance to review its own work."</div>
+      <div class="pattern-box"><strong>Few-Shot with Rationale &gt; Few-Shot Without:</strong> Examples that include WHY something is flagged generalise better than examples showing only WHAT to flag.</div>
+      <div class="trap-box"><strong>Trap: "More examples = better":</strong> Adding many similar examples wastes context. Add diverse examples covering different failure modes. 3 well-chosen examples beat 10 redundant ones.</div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <span class="pill pill-sim">Live Simulation</span>
+    <h2>Quick-Fire: Review Strategy</h2>
+    <p class="subtitle">4 scenarios &mdash; select the best review approach for each.</p>
+    <div class="card">
+      <div class="interactive-group" data-quiz>
+        <div class="prompt-title">1/4: A CI pipeline generates code, then the same pipeline step reviews it. Developers report many bugs slip through.</div>
+        <div class="btn-row">
+          <button class="choice" data-ok="0">Add more review criteria to the same instance</button>
+          <button class="choice" data-ok="1">Use a separate Claude instance for review</button>
+        </div>
+        <div class="fb"></div>
+      </div>
+      <div class="interactive-group" data-quiz>
+        <div class="prompt-title">2/4: Code review flags SQL injection in 3 different patterns. You want Claude to catch a 4th pattern it keeps missing.</div>
+        <div class="btn-row">
+          <button class="choice" data-ok="1">Add a few-shot example of the 4th pattern WITH rationale</button>
+          <button class="choice" data-ok="0">Add "be more thorough" to the prompt</button>
+        </div>
+        <div class="fb"></div>
+      </div>
+      <div class="interactive-group" data-quiz>
+        <div class="prompt-title">3/4: A security review prompt has 15 examples, all showing XSS variations. It misses SQL injection and CSRF entirely.</div>
+        <div class="btn-row">
+          <button class="choice" data-ok="0">Add 15 more XSS examples for deeper coverage</button>
+          <button class="choice" data-ok="1">Replace some XSS examples with SQLi and CSRF examples</button>
+        </div>
+        <div class="fb"></div>
+      </div>
+      <div class="interactive-group" data-quiz>
+        <div class="prompt-title">4/4: A research synthesis agent mixes statistics from 2019 and 2024 without noting the difference.</div>
+        <div class="btn-row">
+          <button class="choice" data-ok="1">Add provenance tracking: require source + publication date for every statistic</button>
+          <button class="choice" data-ok="0">Tell Claude to "use recent sources"</button>
+        </div>
+        <div class="fb"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <span class="pill pill-apply">Apply</span>
+    <h2>Review Quality Investigator</h2>
+    <p class="subtitle">Diagnose why each review system underperforms.</p>
+    <div class="card">
+      <div class="interactive-group" data-quiz>
+        <div class="case-box">
+          <div class="case-title">Case 1: The Blind Spot</div>
+          <p>A code generation pipeline produces a function and immediately self-reviews it. The review says "no issues found." A human reviewer later finds an off-by-one error and a missing null check. The self-review missed both.</p>
+        </div>
+        <div class="btn-col">
+          <button class="choice left" data-ok="0">A) The prompt needs more review criteria</button>
+          <button class="choice left" data-ok="1">B) Self-review inherits generation blind spots &mdash; use a separate instance</button>
+          <button class="choice left" data-ok="0">C) The model is not capable enough for review</button>
+        </div>
+        <div class="fb"></div>
+      </div>
+      <div class="interactive-group" data-quiz>
+        <div class="case-box">
+          <div class="case-title">Case 2: The False Positive Flood</div>
+          <p>A security review prompt says "Be conservative and flag anything that might be a security concern." It flags 47 issues on a 200-line file. 39 are false positives. Developers ignore all findings.</p>
+        </div>
+        <div class="btn-col">
+          <button class="choice left" data-ok="1">A) Replace "be conservative" with explicit gating criteria (OWASP match + reachable + no mitigation)</button>
+          <button class="choice left" data-ok="0">B) Lower the model's temperature</button>
+          <button class="choice left" data-ok="0">C) Add more false-positive examples to the prompt</button>
+        </div>
+        <div class="fb"></div>
+      </div>
+    </div>
+  </div>
+
+</div></div>
+</template>
+
+<!-- PAGE 4: 3 - STRUCTURED OUTPUT -->
+<template id="tpl-p4">
+<div class="pg"><div class="container">
+
+  <div class="section-block">
+    <span class="pill pill-def">Definition</span>
+    <h2>Structured Output &amp; JSON Schema</h2>
+    <p class="subtitle">tool_use eliminates SYNTAX errors &mdash; not SEMANTIC errors</p>
+    <div class="def-box">
+      <h3>Syntax vs Semantic Errors</h3>
+      <p><strong>Syntax errors:</strong> Malformed JSON, missing brackets, wrong types (string where number expected). <code>tool_use</code> with JSON Schema eliminates these entirely &mdash; the output is guaranteed to be valid JSON matching the schema.</p>
+      <p><strong>Semantic errors:</strong> Valid JSON with wrong CONTENT. An invoice extraction returns <code>"amount": 150.00</code> when the actual amount is <code>1500.00</code> &mdash; a decimal place error. The JSON is syntactically valid but semantically wrong. <code>tool_use</code> cannot catch this.</p>
+    </div>
+    <div class="card">
+      <h3>Schema Design Best Practices</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Practice</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>Mark fields <code>required</code> ONLY if they're always present</td><td>Forcing required on optional fields causes fabrication &mdash; Claude invents a value rather than omitting it</td></tr>
+            <tr><td>Use <code>type: ["string", "null"]</code> for optional fields</td><td>Allows Claude to explicitly indicate "no value" rather than fabricating</td></tr>
+            <tr><td>Add <code>"unclear"</code> / <code>"other"</code> to enum values</td><td>Prevents forced categorisation &mdash; Claude can flag ambiguous cases</td></tr>
+            <tr><td>Include field-level descriptions</td><td>Disambiguation &mdash; "amount" could be pre-tax, post-tax, or total</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <span class="pill pill-tech">Technical Deep-Dive</span>
+    <h2>tool_use for Structured Output</h2>
+    <div class="card">
+      <h3>Extraction Schema Example</h3>
+      <pre class="code-block">{
+  "name": "extract_invoice",
+  "input_schema": {
+    "type": "object",
+    "required": ["vendor", "total"],
+    "properties": {
+      "vendor": {"type": "string"},
+      "total": {"type": "number"},
+      "po_number": {
+        "type": ["string", "null"],
+        // null = PO not found on invoice
+      },
+      "category": {
+        "type": "string",
+        "enum": ["supplies","services","equipment","other"]
+        // "other" prevents forced categorisation
+      }
+    }
+  }
+}</pre>
+      <div class="note-yellow"><strong>Validation-Retry Loop:</strong> Extract &rarr; validate against schema &rarr; if invalid, retry with error feedback. This catches mis-extraction (data read wrong). It does NOT catch absent data &mdash; no retry can extract what isn't in the source document.</div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <span class="pill pill-cert">Certification Focus</span>
+    <h2>Structured Output &mdash; Exam Patterns</h2>
+    <div class="card">
+      <div class="pattern-box"><strong>#1 &mdash; Syntax &ne; Semantic:</strong> "tool_use ensures correct output" is WRONG. It ensures correct FORMAT. Content accuracy is a separate concern requiring validation, human review, or field-level confidence scores.</div>
+      <div class="pattern-box"><strong>#2 &mdash; Required Field Fabrication:</strong> Making a field required when data is sometimes absent forces Claude to fabricate values. Use <code>type: ["string", "null"]</code> for fields that may not exist.</div>
+      <div class="pattern-box"><strong>#3 &mdash; Enum Without "Other":</strong> An enum of ["supplies","services","equipment"] forces every invoice into one of three categories. Add "other" or "unclear" to prevent forced categorisation of edge cases.</div>
+      <div class="pattern-box"><strong>#4 &mdash; Retry Limits:</strong> Validation-retry loops fix mis-extraction but cannot fix absent data. If the PO number isn't on the invoice, retrying won't find it. After 2-3 retries, accept the null value.</div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <span class="pill pill-sim">Live Simulation</span>
+    <h2>Syntax vs Semantic Error Triage</h2>
+    <p class="subtitle">4 extraction errors &mdash; classify each as Syntax (tool_use fixes) or Semantic (tool_use cannot fix).</p>
+    <div class="card">
+      <div class="interactive-group" data-quiz>
+        <div class="prompt-title">1/4: Output is <code>{"amount": "one hundred fifty"}</code> instead of <code>{"amount": 150}</code> &mdash; string where number expected</div>
+        <div class="btn-row">
+          <button class="choice" data-ok="1">Syntax (tool_use fixes)</button>
+          <button class="choice" data-ok="0">Semantic (tool_use cannot fix)</button>
+        </div>
+        <div class="fb"></div>
+      </div>
+      <div class="interactive-group" data-quiz>
+        <div class="prompt-title">2/4: Output is <code>{"amount": 150.00}</code> but invoice actually shows $1,500.00 &mdash; decimal place error</div>
+        <div class="btn-row">
+          <button class="choice" data-ok="0">Syntax (tool_use fixes)</button>
+          <button class="choice" data-ok="1">Semantic (tool_use cannot fix)</button>
+        </div>
+        <div class="fb"></div>
+      </div>
+      <div class="interactive-group" data-quiz>
+        <div class="prompt-title">3/4: Output is <code>{"vendor": "Acme",</code> &mdash; JSON terminates mid-object, missing closing brace</div>
+        <div class="btn-row">
+          <button class="choice" data-ok="1">Syntax (tool_use fixes)</button>
+          <button class="choice" data-ok="0">Semantic (tool_use cannot fix)</button>
+        </div>
+        <div class="fb"></div>
+      </div>
+      <div class="interactive-group" data-quiz>
+        <div class="prompt-title">4/4: Output correctly identifies vendor as "Acme Corp" but the invoice is actually from "Acme Industries" &mdash; entity confusion</div>
+        <div class="btn-row">
+          <button class="choice" data-ok="0">Syntax (tool_use fixes)</button>
+          <button class="choice" data-ok="1">Semantic (tool_use cannot fix)</button>
+        </div>
+        <div class="fb"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <span class="pill pill-apply">Apply</span>
+    <h2>Schema Builder &mdash; Fix the Schema</h2>
+    <p class="subtitle">3 schema problems &mdash; select the correct fix for each.</p>
+    <div class="card">
+      <div class="interactive-group" data-quiz>
+        <div class="prompt-title">Problem: <code>"po_number": {"type": "string"}</code> is required, but 30% of invoices don't have PO numbers. Claude fabricates "N/A" or "UNKNOWN".</div>
+        <div class="btn-row">
+          <button class="choice" data-ok="1">Change to type: ["string", "null"] and remove from required</button>
+          <button class="choice" data-ok="0">Add "If no PO, use 'none'" to the prompt</button>
+        </div>
+        <div class="fb"></div>
+      </div>
+      <div class="interactive-group" data-quiz>
+        <div class="prompt-title">Problem: <code>"category": {"enum": ["A","B","C"]}</code> &mdash; 5% of invoices don't fit any category. Claude picks the closest but wrong one.</div>
+        <div class="btn-row">
+          <button class="choice" data-ok="0">Add "try harder to classify" to the prompt</button>
+          <button class="choice" data-ok="1">Add "other" and "unclear" to the enum values</button>
+        </div>
+        <div class="fb"></div>
+      </div>
+      <div class="interactive-group" data-quiz>
+        <div class="prompt-title">Problem: <code>"amount": {"type": "number"}</code> &mdash; but "amount" is ambiguous. Pre-tax? Post-tax? Total?</div>
+        <div class="btn-row">
+          <button class="choice" data-ok="1">Rename to total_amount_including_tax and add a description field</button>
+          <button class="choice" data-ok="0">Keep "amount" but add "extract the total" to the prompt</button>
+        </div>
+        <div class="fb"></div>
+      </div>
+    </div>
+  </div>
+
+</div></div>
+</template>
+
+<!-- PAGE 5: 4 - EVAL SUITES -->
+<template id="tpl-p5">
+<div class="pg"><div class="container">
+
+  <div class="section-block">
+    <span class="pill pill-def">Definition</span>
+    <h2>Evaluation Suites &amp; Prompt Iteration</h2>
+    <p class="subtitle">Measure prompt changes against regression, not just target improvement</p>
+    <div class="def-box">
+      <h3>Eval Suite</h3>
+      <p>A structured set of test cases that measures prompt performance across multiple dimensions. Each test case has: an input, an expected output (or acceptable range), and evaluation criteria. The suite must cover both target cases (what you're trying to improve) AND regression cases (what must not break).</p>
+    </div>
+    <div class="card">
+      <h3>Test-Driven Prompt Development</h3>
+      <p>The same TDD loop that works for code works for prompts:</p>
+      <ul class="clean">
+        <li><strong>Define test cases</strong> &mdash; representative inputs with expected outputs across all important categories</li>
+        <li><strong>Run baseline</strong> &mdash; measure current prompt performance on all test cases</li>
+        <li><strong>Make a change</strong> &mdash; modify the prompt (add criteria, examples, constraints)</li>
+        <li><strong>Re-run</strong> &mdash; check that target cases improve WITHOUT regression on other cases</li>
+        <li><strong>Iterate</strong> &mdash; repeat until all test cases pass</li>
+      </ul>
+      <div class="trap-box"><strong>Trap:</strong> Measuring only the cases you're trying to fix. A prompt change that fixes 3 target cases but breaks 5 previously-working cases is a net regression.</div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <span class="pill pill-tech">Technical Deep-Dive</span>
+    <h2>Eval Suite Design</h2>
+    <div class="card">
+      <h3>Coverage Categories</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Category</th><th>Purpose</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Happy Path</strong></td><td>Standard inputs that should work</td><td>Well-formatted invoice with all fields</td></tr>
+            <tr><td><strong>Edge Cases</strong></td><td>Unusual but valid inputs</td><td>Invoice with no PO number, handwritten amounts</td></tr>
+            <tr><td><strong>Error Handling</strong></td><td>Invalid or malformed inputs</td><td>Corrupted PDF, image-only scan</td></tr>
+            <tr><td><strong>Adversarial</strong></td><td>Inputs designed to confuse</td><td>Invoice with two different totals</td></tr>
+            <tr><td><strong>Regression</strong></td><td>Previously-fixed cases</td><td>Cases from prior bug reports</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Field-Level Confidence for Human Review</h3>
+      <p>For production extraction, implement per-field confidence scores &mdash; not document-level. Route low-confidence fields (not entire documents) to human review. Track accuracy by document type (standard invoices vs handwritten receipts) to identify systematic weaknesses.</p>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <span class="pill pill-cert">Certification Focus</span>
+    <h2>Eval Suites &mdash; Exam Patterns</h2>
+    <div class="card">
+      <div class="pattern-box"><strong>#1 &mdash; Regression Testing:</strong> Every prompt change must be evaluated against the FULL eval suite, not just the cases it was designed to fix. The exam always prefers answers that include regression checking.</div>
+      <div class="pattern-box"><strong>#2 &mdash; Stratified Human Review:</strong> Route low-confidence FIELDS (not documents) to human review. Per-field confidence scores enable targeted review without bottlenecking on full-document review.</div>
+      <div class="pattern-box"><strong>#3 &mdash; Accuracy by Document Type:</strong> "90% accuracy" is misleading if it's 99% on standard invoices and 40% on handwritten receipts. Stratified accuracy reveals where the system actually struggles.</div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <span class="pill pill-sim">Live Simulation</span>
+    <h2>Eval Triage Console</h2>
+    <p class="subtitle">A prompt change improved target cases but may have caused regression. Analyse the results.</p>
+    <div class="card">
+      <div class="compare-grid" style="margin-bottom:1.1rem">
+        <div class="compare-card compare-bad">
+          <div class="label">Before Change</div>
+          <pre class="code-block">Test Suite Results (v1.0):
+Happy Path:     18/20 (90%)
+Edge Cases:     12/15 (80%)
+Error Handling:  8/10 (80%)
+Adversarial:     3/5  (60%)
+Regression:     10/10 (100%)
+────────────────────────────
+Total:          51/60 (85%)</pre>
+        </div>
+        <div class="compare-card compare-good">
+          <div class="label">After Change</div>
+          <pre class="code-block">Test Suite Results (v1.1):
+Happy Path:     19/20 (95%) ↑
+Edge Cases:     14/15 (93%) ↑
+Error Handling:  8/10 (80%) →
+Adversarial:     5/5  (100%) ↑
+Regression:      7/10 (70%) ↓↓
+────────────────────────────
+Total:          53/60 (88%)</pre>
+        </div>
+      </div>
+      <div class="interactive-group" data-quiz style="margin-bottom:0">
+        <div class="prompt-title">Should this prompt change be deployed?</div>
+        <div class="btn-row">
+          <button class="choice" data-ok="0">Yes &mdash; overall score improved from 85% to 88%</button>
+          <button class="choice" data-ok="1">No &mdash; regression score dropped from 100% to 70%, breaking 3 previously-fixed cases</button>
+        </div>
+        <div class="fb"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <span class="pill pill-apply">Apply</span>
+    <h2>Eval Design Investigator</h2>
+    <p class="subtitle">Diagnose eval suite design problems.</p>
+    <div class="card">
+      <div class="interactive-group" data-check-group data-answer="1">
+        <div class="case-box">
+          <div class="case-title">Case: The "90% Accuracy" Claim</div>
+          <p>An extraction system reports 90% accuracy. The team discovers: standard invoices (80% of volume) have 99% accuracy. Handwritten receipts (15% of volume) have 40% accuracy. Multi-page contracts (5% of volume) have 60% accuracy. The overall 90% masks critical failures on minority document types.</p>
+        </div>
+        <div class="btn-col">
+          <button class="choice left" data-idx="0">A) The system is fine &mdash; 90% overall is acceptable</button>
+          <button class="choice left" data-idx="1">B) Report accuracy stratified by document type and prioritise improving handwritten receipt handling</button>
+          <button class="choice left" data-idx="2">C) Remove handwritten receipts from the eval suite to improve the score</button>
+        </div>
+        <div style="margin-top:.85rem"><button class="btn-primary" data-check-btn>Check</button></div>
+        <div class="fb"></div>
+      </div>
+    </div>
+  </div>
+
+</div></div>
+</template>
+
+<!-- PAGE 6: ASSESSMENT -->
+<template id="tpl-p6">
+<div class="pg"><div class="container">
+  <div class="section-block">
+    <span class="pill pill-assess">Assessment</span>
+    <h2>Assessment</h2>
+    <p class="subtitle">6 questions · 70% to pass</p>
+
+    <div class="q-card" data-answer="B">
+      <div class="q-tag">Q1 · Explicit Criteria</div>
+      <div class="q-stem">A code review system using the prompt "be conservative and only flag serious issues" produces a 61% false positive rate. Developers ignore all findings.</div>
+      <div class="q-prompt">What is the correct fix?</div>
+      <div class="btn-col">
+        <button class="choice left" data-letter="A">A) Add "be even more conservative" to reduce false positives</button>
+        <button class="choice left" data-letter="B">B) Replace "be conservative" with explicit gating criteria: OWASP match + reachable path + no mitigation</button>
+        <button class="choice left" data-letter="C">C) Reduce temperature to make Claude less creative</button>
+        <button class="choice left" data-letter="D">D) Add more few-shot examples of correct reviews</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+
+    <div class="q-card" data-answer="A">
+      <div class="q-tag">Q2 · Multi-Instance Review</div>
+      <div class="q-stem">A CI pipeline generates code and immediately reviews it in the same step. Bugs consistently slip through. Adding more review criteria to the same prompt doesn't help.</div>
+      <div class="q-prompt">What architectural change improves review quality?</div>
+      <div class="btn-col">
+        <button class="choice left" data-letter="A">A) Use a separate, independent Claude instance for review with no access to the generation context</button>
+        <button class="choice left" data-letter="B">B) Add "review your own work carefully" to the generation prompt</button>
+        <button class="choice left" data-letter="C">C) Use a larger model for the review step</button>
+        <button class="choice left" data-letter="D">D) Add iteration caps to limit review time</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+
+    <div class="q-card" data-answer="B">
+      <div class="q-tag">Q3 · Syntax vs Semantic</div>
+      <div class="q-stem">An invoice extraction system uses tool_use with JSON Schema. The output is always valid JSON matching the schema. However, 12% of extracted amounts are wrong &mdash; decimal place errors, misread digits.</div>
+      <div class="q-prompt">What does tool_use guarantee in this scenario?</div>
+      <div class="btn-col">
+        <button class="choice left" data-letter="A">A) tool_use guarantees both correct format AND correct content</button>
+        <button class="choice left" data-letter="B">B) tool_use guarantees correct format (syntax) but NOT correct content (semantics)</button>
+        <button class="choice left" data-letter="C">C) tool_use provides no guarantees &mdash; JSON could still be malformed</button>
+        <button class="choice left" data-letter="D">D) tool_use guarantees content accuracy but may produce malformed JSON</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+
+    <div class="q-card" data-answer="B">
+      <div class="q-tag">Q4 · Schema Design</div>
+      <div class="q-stem">An extraction schema makes "po_number" required. 30% of invoices don't have PO numbers. Claude fabricates values like "N/A" or "UNKNOWN-001" for these invoices.</div>
+      <div class="q-prompt">What schema change prevents fabrication?</div>
+      <div class="btn-col">
+        <button class="choice left" data-letter="A">A) Add "never fabricate PO numbers" to the system prompt</button>
+        <button class="choice left" data-letter="B">B) Change po_number to type: ["string", "null"] and remove from required array</button>
+        <button class="choice left" data-letter="C">C) Add a validation step that rejects "N/A" values</button>
+        <button class="choice left" data-letter="D">D) Use a regex pattern to enforce PO number format</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+
+    <div class="q-card" data-answer="B">
+      <div class="q-tag">Q5 · Eval Regression</div>
+      <div class="q-stem">A prompt change improves accuracy on adversarial test cases from 60% to 100%. However, 3 previously-passing regression test cases now fail. Overall score improves from 85% to 88%.</div>
+      <div class="q-prompt">Should the change be deployed?</div>
+      <div class="btn-col">
+        <button class="choice left" data-letter="A">A) Yes &mdash; overall improvement from 85% to 88% justifies the change</button>
+        <button class="choice left" data-letter="B">B) No &mdash; regression failures mean previously-fixed bugs are reintroduced, even though overall score improved</button>
+        <button class="choice left" data-letter="C">C) Yes &mdash; adversarial cases are more important than regression cases</button>
+        <button class="choice left" data-letter="D">D) Deploy but monitor &mdash; the regression failures are acceptable</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+
+    <div class="q-card" data-answer="B">
+      <div class="q-tag">Q6 · Provenance</div>
+      <div class="q-stem">A research synthesis agent mixes a 2019 market size statistic ($2.3B) with a 2024 statistic ($8.7B) in the same paragraph without noting the difference. The reader assumes both are current.</div>
+      <div class="q-prompt">What prompt-level fix prevents this?</div>
+      <div class="btn-col">
+        <button class="choice left" data-letter="A">A) Add "use only recent sources" to the prompt</button>
+        <button class="choice left" data-letter="B">B) Require provenance tracking: every statistic must include source name and publication date</button>
+        <button class="choice left" data-letter="C">C) Limit the agent to only one source per topic</button>
+        <button class="choice left" data-letter="D">D) Add a PostToolUse hook to check dates</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+
+    <div class="score-bar">
+      <button class="btn-submit" id="submitAssessment" type="button">Submit Assessment</button>
+      <div class="score-msg" id="assessmentResult" aria-live="polite"></div>
+    </div>
+  </div>
+</div></div>
+</template>
+
+<script>
+(function () {
+  var sharedCss = document.getElementById('shared-css');
+
+  // 1. Mount each page into its own shadow root with shared styles
+  document.querySelectorAll('.page-host').forEach(function (host) {
+    var tpl = document.getElementById('tpl-' + host.id);
+    if (!tpl) return;
+    var root = host.attachShadow({ mode: 'open' });
+    root.appendChild(sharedCss.content.cloneNode(true));
+    root.appendChild(tpl.content.cloneNode(true));
+
+    // Wire instant interactive quizzes inside this shadow root
+    root.querySelectorAll('[data-quiz]').forEach(function (group) {
+      var btns = group.querySelectorAll('button.choice');
+      var fb = group.querySelector('.fb');
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btns.forEach(function (b) { b.classList.remove('correct', 'wrong'); });
+          if (btn.dataset.ok === '1') {
+            btn.classList.add('correct');
+            fb.textContent = 'Correct.';
+            fb.className = 'fb ok';
+          } else {
+            btn.classList.add('wrong');
+            var right = group.querySelector('button.choice[data-ok="1"]');
+            if (right) right.classList.add('correct');
+            fb.textContent = 'Not quite. Review the highlighted option.';
+            fb.className = 'fb no';
+          }
+        });
+      });
+    });
+
+    // Wire Check-button investigator cards
+    root.querySelectorAll('[data-check-group]').forEach(function (group) {
+      var selected = null;
+      var btns = group.querySelectorAll('button.choice');
+      var checkBtn = group.querySelector('[data-check-btn]');
+      var fb = group.querySelector('.fb');
+      var ans = group.dataset.answer;
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btns.forEach(function (b) { b.classList.remove('correct', 'wrong'); b.style.borderColor = ''; });
+          selected = btn.dataset.idx;
+          btn.style.borderColor = '#0284c7';
+        });
+      });
+      if (checkBtn) {
+        checkBtn.addEventListener('click', function () {
+          if (selected === null) {
+            fb.textContent = 'Please select an option first.';
+            fb.className = 'fb no';
+            return;
+          }
+          btns.forEach(function (b) { b.classList.remove('correct', 'wrong'); b.style.borderColor = ''; });
+          if (selected === ans) {
+            btns[selected].classList.add('correct');
+            fb.textContent = 'Correct — stratified accuracy reveals where the system struggles.';
+            fb.className = 'fb ok';
+          } else {
+            btns[selected].classList.add('wrong');
+            btns[ans].classList.add('correct');
+            fb.textContent = 'Not quite. The highlighted option is correct.';
+            fb.className = 'fb no';
+          }
+        });
+      }
+    });
+  });
+
+  // 2. Wire final Assessment (Page 6)
+  var p6 = document.getElementById('p6');
+  if (p6 && p6.shadowRoot) {
+    var root6 = p6.shadowRoot;
+    var qCards = Array.prototype.slice.call(root6.querySelectorAll('.q-card'));
+    var chosen = {};
+    qCards.forEach(function (card, idx) {
+      var btns = card.querySelectorAll('button.choice');
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btns.forEach(function (b) { b.classList.remove('correct', 'wrong'); b.style.borderColor = ''; b.style.background = ''; });
+          chosen[idx] = btn.dataset.letter;
+          btn.style.borderColor = '#007382';
+          btn.style.background = '#e6f6f8';
+        });
+      });
+    });
+    var submitBtn = root6.getElementById('submitAssessment');
+    var resultEl = root6.getElementById('assessmentResult');
+    if (submitBtn) {
+      submitBtn.addEventListener('click', function () {
+        var score = 0;
+        qCards.forEach(function (card, idx) {
+          var ans = card.dataset.answer;
+          var pick = chosen[idx];
+          var fb = card.querySelector('.fb');
+          var btns = card.querySelectorAll('button.choice');
+          btns.forEach(function (b) { b.style.borderColor = ''; b.style.background = ''; b.classList.remove('correct', 'wrong'); });
+          if (pick === ans) {
+            score++;
+            card.querySelector('button[data-letter="' + ans + '"]').classList.add('correct');
+            fb.textContent = 'Correct.';
+            fb.className = 'fb ok';
+          } else {
+            if (pick) card.querySelector('button[data-letter="' + pick + '"]').classList.add('wrong');
+            card.querySelector('button[data-letter="' + ans + '"]').classList.add('correct');
+            fb.textContent = pick ? 'Not quite — correct answer is ' + ans + '.' : 'Unanswered — correct answer is ' + ans + '.';
+            fb.className = 'fb no';
+          }
+        });
+        var pct = Math.round((score / qCards.length) * 100);
+        resultEl.textContent = 'Score: ' + score + '/' + qCards.length + ' (' + pct + '%) — ' + (pct >= 70 ? 'Pass!' : 'Not yet passed (70% required).');
+      });
+    }
+  }
+
+  // 3. Sidebar navigation & scroll-spy
+  function norm(s) { return s.replace(/\s+/g, ' ').trim().toLowerCase(); }
+  function resolve(link) {
+    var host = document.getElementById(link.dataset.host);
+    var find = link.dataset.find;
+    if (!host) return null;
+    if (!find) return host;
+    var root = host.shadowRoot, needle = norm(find);
+    var els = root.querySelectorAll('h1,h2,h3,h4');
+    for (var i = 0; i < els.length; i++) {
+      if (norm(els[i].textContent).indexOf(needle) !== -1) return els[i];
+    }
+    return host;
+  }
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-top, .nav-item'));
+  var sidebar = document.getElementById('sidebar');
+  function setActive(link) {
+    links.forEach(function (l) { l.classList.toggle('active', l === link); });
+    var top = link.offsetTop, bottom = top + link.offsetHeight;
+    if (top < sidebar.scrollTop + 60) sidebar.scrollTop = Math.max(0, top - 120);
+    else if (bottom > sidebar.scrollTop + sidebar.clientHeight - 20) sidebar.scrollTop = bottom - sidebar.clientHeight + 80;
+  }
+  function closeNav() { document.body.classList.remove('nav-open'); }
+
+  links.forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      var el = resolve(link);
+      if (el) {
+        el.style.scrollMarginTop = '16px';
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      setActive(link);
+      closeNav();
+    });
+  });
+
+  document.getElementById('menuBtn').addEventListener('click', function () { document.body.classList.toggle('nav-open'); });
+  document.getElementById('overlay').addEventListener('click', closeNav);
+
+  var targets = links.map(function (l) { return { link: l, el: resolve(l) }; });
+  var ticking = false;
+  function spy() {
+    ticking = false;
+    var best = null, bestTop = -Infinity;
+    targets.forEach(function (t) {
+      if (!t.el) return;
+      var top = t.el.getBoundingClientRect().top;
+      if (top <= 140 && top > bestTop) { best = t.link; bestTop = top; }
+    });
+    setActive(best || links[0]);
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(spy); }
+  }, { passive: true });
+  spy();
+})();
+</script>
+</body>
+</html>
